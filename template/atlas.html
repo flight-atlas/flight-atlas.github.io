@@ -340,7 +340,6 @@ const store = {
 
 const REGIONS = [
   { id: 'world', name: 'World' },
-  { id: 'mine', name: 'All flights' },
   { id: 'us', name: 'USA', box: [-125, 24, -66, 50] },   // framed on the lower 48; Alaska and Hawaii still count
   { id: 'na', name: 'North America', box: [-170, 14, -50, 72] },
   { id: 'ca', name: 'Central America & Caribbean', box: [-92, 7, -59, 27] },
@@ -621,13 +620,6 @@ function zoomToBox([w, s, e, n], maxK = 40) {
   const t = d3.zoomIdentity.translate(xForLon(lon, k), H / 2 - k * cy).scale(k);
   svg.transition().duration(reduced ? 0 : 900).ease(d3.easeCubicInOut).call(zoom.transform, t);
 }
-// Smallest longitude span covering a set of points, going round whichever way leaves the biggest gap.
-function lonSpan(lons) {
-  const l = lons.map((x) => ((x + 540) % 360) - 180).sort((a, b) => a - b);
-  let gap = l[0] + 360 - l[l.length - 1], start = l[0];
-  for (let i = 1; i < l.length; i++) if (l[i] - l[i - 1] > gap) { gap = l[i] - l[i - 1]; start = l[i]; }
-  return [start, start + 360 - gap];
-}
 const inBox = ([w, s, e, n]) => (a) => a.lon >= w && a.lon <= e && a.lat >= s && a.lat <= n;
 
 function regionStats(name, apTest) {
@@ -665,17 +657,6 @@ function goRegion(id) {
     const s = totals();
     $('#roTitle').textContent = 'World';
     $('#roBody').textContent = s.n ? `${plural(s.n, 'flight')} \u00b7 ${plural(s.aps, 'airport')} \u00b7 ${fmtDist(s.km)}` : 'No flights logged yet';
-    return;
-  }
-  if (id === 'mine') {
-    const used = apRows.map((d) => d.ap);
-    if (!used.length) return goRegion('world');
-    const [w, e] = lonSpan(used.map((a) => a.lon));
-    zoomToBox([w - 4, Math.max(-85, d3.min(used, (a) => a.lat) - 4), e + 4, Math.min(85, d3.max(used, (a) => a.lat) + 4)]);
-    clearFilter();
-    const s = totals();
-    $('#roTitle').textContent = 'All flights';
-    $('#roBody').textContent = `${plural(s.n, 'flight')} \u00b7 ${plural(s.aps, 'airport')} \u00b7 ${fmtDist(s.km)}`;
     return;
   }
   zoomToBox(r.box);
