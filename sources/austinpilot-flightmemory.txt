@@ -1,183 +1,183 @@
 no	date	from	to	airline	flight	aircraft	class	from_place	to_place
-1		VKO	SIP	SU		Â	Economy	Moscow / Russia / Vnukovo	Simferopol / Ukraine
-2		SIP	VKO	SU		Â	Economy	Simferopol / Ukraine	Moscow / Russia / Vnukovo
-3		VKO	AER	SU		Â	Economy	Moscow / Russia / Vnukovo	Sochi / Russia
-4		AER	VKO	SU		Â	Economy	Sochi / Russia	Moscow / Russia / Vnukovo
-5	1988	SUI	VKO	SU		Â	Economy	Sukhumi / Georgia / Sukhumi Dranda	Moscow / Russia / Vnukovo
+1		VKO	SIP	SU			Economy	Moscow / Russia / Vnukovo	Simferopol / Ukraine
+2		SIP	VKO	SU			Economy	Simferopol / Ukraine	Moscow / Russia / Vnukovo
+3		VKO	AER	SU			Economy	Moscow / Russia / Vnukovo	Sochi / Russia
+4		AER	VKO	SU			Economy	Sochi / Russia	Moscow / Russia / Vnukovo
+5	1988	SUI	VKO	SU			Economy	Sukhumi / Georgia / Sukhumi Dranda	Moscow / Russia / Vnukovo
 6	1992	SVO	SNN	SU		IL 86	Economy	Moscow / Russia / Sheremetyevo	Shannon / Ireland
 7	1992	SNN	YQX	SU		IL 86	Economy	Shannon / Ireland	Gander / Canada / International
 8	1992	YQX	JFK	SU		IL 86	Economy	Gander / Canada / International	New York / USA / John F. Kennedy
-9	1992	PVD	ORD	UA		Â	Economy	Providence / USA / Theodore Francis Green State	Chicago / USA / O'Hare
-10	1992	ORD	SEA	SU		Â	Economy	Chicago / USA / O'Hare	Seattle / USA / Seattle-Tacoma International
-11	1993	SEA	OAK	AS		Â	Economy	Seattle / USA / Seattle-Tacoma International	Oakland / USA / International
-12	1993	OAK	SEA	KN		Â	Economy	Oakland / USA / International	Seattle / USA / Seattle-Tacoma International
-13	1993	SEA	MCI	US		Â	Economy	Seattle / USA / Seattle-Tacoma International	Kansas City / USA / International
-14	1993	MCI	STL	US		Â	Economy	Kansas City / USA / International	St. Louis / USA / Lambert
-15	1993	STL	LGA	US		Â	Economy	St. Louis / USA / Lambert	New York / USA / LaGuardia
-16	1993	LGA	STL	US		Â	Economy	New York / USA / LaGuardia	St. Louis / USA / Lambert
-17	1993	STL	MCI	US		Â	Economy	St. Louis / USA / Lambert	Kansas City / USA / International
-18	1993	MCI	SEA	US		Â	Economy	Kansas City / USA / International	Seattle / USA / Seattle-Tacoma International
-19	1993	SEA	OAK	KN		Â	Economy	Seattle / USA / Seattle-Tacoma International	Oakland / USA / International
-20	1993	OAK	SEA	KN		Â	Economy	Oakland / USA / International	Seattle / USA / Seattle-Tacoma International
-21	1993	SEA	SFO	UA		Â	Economy	Seattle / USA / Seattle-Tacoma International	San Francisco / USA / International
-22	1994	SFO	SEA	UA		Â	Economy	San Francisco / USA / International	Seattle / USA / Seattle-Tacoma International
-23	1994	SEA	OAK	AS		Â	Economy	Seattle / USA / Seattle-Tacoma International	Oakland / USA / International
-24	1994	OAK	SEA	AS		Â	Economy	Oakland / USA / International	Seattle / USA / Seattle-Tacoma International
-25	1994	SEA	PIT	US		Â	Economy	Seattle / USA / Seattle-Tacoma International	Pittsburgh / USA / International
-26	1994	PIT	SEA	US		Â	Economy	Pittsburgh / USA / International	Seattle / USA / Seattle-Tacoma International
-27	1994	SEA	PIT	US		Â	Economy	Seattle / USA / Seattle-Tacoma International	Pittsburgh / USA / International
-28	1994	PIT	EWR	US		Â	Economy	Pittsburgh / USA / International	Newark / USA / Liberty
-29	1994	LGA	ITH	US		Â	Economy	New York / USA / LaGuardia	Ithaca / USA / Tompkins County
-30	1994	ITH	PIT	US		Â	Economy	Ithaca / USA / Tompkins County	Pittsburgh / USA / International
-31	1994	PIT	SEA	US		Â	Economy	Pittsburgh / USA / International	Seattle / USA / Seattle-Tacoma International
-32	1994	SEA	BOS	NW		Â	Economy	Seattle / USA / Seattle-Tacoma International	Boston / USA / Logan
-33	1994	BOS	MSP	NW		Â	Economy	Boston / USA / Logan	Minneapolis / USA / Wold Chamberlain Field
-34	1994	MSP	SEA	NW		Â	Economy	Minneapolis / USA / Wold Chamberlain Field	Seattle / USA / Seattle-Tacoma International
-35	1994	SEA	DENX	CO		Â	Economy	Seattle / USA / Seattle-Tacoma International	Denver / USA / Stapleton
-36	1994	DENX	EWR	CO		Â	Economy	Denver / USA / Stapleton	Newark / USA / Liberty
-37	1994	LGA	DENX	CO		Â	Economy	New York / USA / LaGuardia	Denver / USA / Stapleton
-38	1994	DENX	SEA	CO		Â	Economy	Denver / USA / Stapleton	Seattle / USA / Seattle-Tacoma International
-39	1994	SEA	MSP	NW		Â	Economy	Seattle / USA / Seattle-Tacoma International	Minneapolis / USA / Wold Chamberlain Field
-40	1994	MSP	ORD	NW		Â	Economy	Minneapolis / USA / Wold Chamberlain Field	Chicago / USA / O'Hare
-41	1994	ORD	EWR	CO		Â	Economy	Chicago / USA / O'Hare	Newark / USA / Liberty
-42	1994	EWR	ORD	CO		Â	Economy	Newark / USA / Liberty	Chicago / USA / O'Hare
-43	1994	ORD	AMS	KL		Â	Economy	Chicago / USA / O'Hare	Amsterdam / Netherlands / Schiphol
-44	1994	AMS	SVO	KL		Â	Economy	Amsterdam / Netherlands / Schiphol	Moscow / Russia / Sheremetyevo
-45	1994	SVO	AMS	KL		Â	Economy	Moscow / Russia / Sheremetyevo	Amsterdam / Netherlands / Schiphol
-46	1994	AMS	ORD	KL		Â	Economy	Amsterdam / Netherlands / Schiphol	Chicago / USA / O'Hare
-47	1994	ORD	MSP	NW		Â	Economy	Chicago / USA / O'Hare	Minneapolis / USA / Wold Chamberlain Field
-48	1994	MSP	SEA	NW		Â	Economy	Minneapolis / USA / Wold Chamberlain Field	Seattle / USA / Seattle-Tacoma International
-49	1994	SEA	OAK	WN		Â	Economy	Seattle / USA / Seattle-Tacoma International	Oakland / USA / International
-50	1994	SFO	AMS	KL		Â	Economy	San Francisco / USA / International	Amsterdam / Netherlands / Schiphol
-51	1994	AMS	FCO	KL		Â	Economy	Amsterdam / Netherlands / Schiphol	Roma / Italy / Leonardo da Vinci/Fiumicino
-52	1994	FCO	AMS	KL		Â	Economy	Roma / Italy / Leonardo da Vinci/Fiumicino	Amsterdam / Netherlands / Schiphol
-53	1994	AMS	SFO	KL		Â	Economy	Amsterdam / Netherlands / Schiphol	San Francisco / USA / International
-54	1995	SFO	SAN	UA		Â	Economy	San Francisco / USA / International	San Diego / USA / Lindbergh Field
-55	1995	SNA	SFO	UA		Â	Economy	Santa Ana / USA / John Wayne	San Francisco / USA / International
-56	1995	SFO	SEA	AS		Â	Economy	San Francisco / USA / International	Seattle / USA / Seattle-Tacoma International
-57	1995	SEA	SFO	AS		Â	Economy	Seattle / USA / Seattle-Tacoma International	San Francisco / USA / International
-58	1995	SFO	PIT	US		Â	Economy	San Francisco / USA / International	Pittsburgh / USA / International
-59	1995	PIT	HPN	US		Â	Economy	Pittsburgh / USA / International	White Plains / USA / Westchester
-60	1995	HPN	PIT	US		Â	Economy	White Plains / USA / Westchester	Pittsburgh / USA / International
-61	1995	PIT	LAX	US		Â	Economy	Pittsburgh / USA / International	Los Angeles / USA / International
-62	1995	LAX	SFO	US		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-63	1995	SFO	DTW	NW		Â	Economy	San Francisco / USA / International	Detroit / USA / Metropolitan Wayne County
-64	1995	DTW	AMS	NW		Â	Business	Detroit / USA / Metropolitan Wayne County	Amsterdam / Netherlands / Schiphol
-65	1995	AMS	SVO	KL		Â	Economy	Amsterdam / Netherlands / Schiphol	Moscow / Russia / Sheremetyevo
-66	1995	SVO	AMS	KL		Â	Economy	Moscow / Russia / Sheremetyevo	Amsterdam / Netherlands / Schiphol
-67	1995	AMS	SFO	KL		Â	Economy	Amsterdam / Netherlands / Schiphol	San Francisco / USA / International
-68	1995	SFO	EWR	UA		Â	Economy	San Francisco / USA / International	Newark / USA / Liberty
-69	1995	EWR	SFO	UA		Â	Economy	Newark / USA / Liberty	San Francisco / USA / International
-70	1995	SFO	LAX	UA		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
+9	1992	PVD	ORD	UA			Economy	Providence / USA / Theodore Francis Green State	Chicago / USA / O'Hare
+10	1992	ORD	SEA	SU			Economy	Chicago / USA / O'Hare	Seattle / USA / Seattle-Tacoma International
+11	1993	SEA	OAK	AS			Economy	Seattle / USA / Seattle-Tacoma International	Oakland / USA / International
+12	1993	OAK	SEA	KN			Economy	Oakland / USA / International	Seattle / USA / Seattle-Tacoma International
+13	1993	SEA	MCI	US			Economy	Seattle / USA / Seattle-Tacoma International	Kansas City / USA / International
+14	1993	MCI	STL	US			Economy	Kansas City / USA / International	St. Louis / USA / Lambert
+15	1993	STL	LGA	US			Economy	St. Louis / USA / Lambert	New York / USA / LaGuardia
+16	1993	LGA	STL	US			Economy	New York / USA / LaGuardia	St. Louis / USA / Lambert
+17	1993	STL	MCI	US			Economy	St. Louis / USA / Lambert	Kansas City / USA / International
+18	1993	MCI	SEA	US			Economy	Kansas City / USA / International	Seattle / USA / Seattle-Tacoma International
+19	1993	SEA	OAK	KN			Economy	Seattle / USA / Seattle-Tacoma International	Oakland / USA / International
+20	1993	OAK	SEA	KN			Economy	Oakland / USA / International	Seattle / USA / Seattle-Tacoma International
+21	1993	SEA	SFO	UA			Economy	Seattle / USA / Seattle-Tacoma International	San Francisco / USA / International
+22	1994	SFO	SEA	UA			Economy	San Francisco / USA / International	Seattle / USA / Seattle-Tacoma International
+23	1994	SEA	OAK	AS			Economy	Seattle / USA / Seattle-Tacoma International	Oakland / USA / International
+24	1994	OAK	SEA	AS			Economy	Oakland / USA / International	Seattle / USA / Seattle-Tacoma International
+25	1994	SEA	PIT	US			Economy	Seattle / USA / Seattle-Tacoma International	Pittsburgh / USA / International
+26	1994	PIT	SEA	US			Economy	Pittsburgh / USA / International	Seattle / USA / Seattle-Tacoma International
+27	1994	SEA	PIT	US			Economy	Seattle / USA / Seattle-Tacoma International	Pittsburgh / USA / International
+28	1994	PIT	EWR	US			Economy	Pittsburgh / USA / International	Newark / USA / Liberty
+29	1994	LGA	ITH	US			Economy	New York / USA / LaGuardia	Ithaca / USA / Tompkins County
+30	1994	ITH	PIT	US			Economy	Ithaca / USA / Tompkins County	Pittsburgh / USA / International
+31	1994	PIT	SEA	US			Economy	Pittsburgh / USA / International	Seattle / USA / Seattle-Tacoma International
+32	1994	SEA	BOS	NW			Economy	Seattle / USA / Seattle-Tacoma International	Boston / USA / Logan
+33	1994	BOS	MSP	NW			Economy	Boston / USA / Logan	Minneapolis / USA / Wold Chamberlain Field
+34	1994	MSP	SEA	NW			Economy	Minneapolis / USA / Wold Chamberlain Field	Seattle / USA / Seattle-Tacoma International
+35	1994	SEA	DENX	CO			Economy	Seattle / USA / Seattle-Tacoma International	Denver / USA / Stapleton
+36	1994	DENX	EWR	CO			Economy	Denver / USA / Stapleton	Newark / USA / Liberty
+37	1994	LGA	DENX	CO			Economy	New York / USA / LaGuardia	Denver / USA / Stapleton
+38	1994	DENX	SEA	CO			Economy	Denver / USA / Stapleton	Seattle / USA / Seattle-Tacoma International
+39	1994	SEA	MSP	NW			Economy	Seattle / USA / Seattle-Tacoma International	Minneapolis / USA / Wold Chamberlain Field
+40	1994	MSP	ORD	NW			Economy	Minneapolis / USA / Wold Chamberlain Field	Chicago / USA / O'Hare
+41	1994	ORD	EWR	CO			Economy	Chicago / USA / O'Hare	Newark / USA / Liberty
+42	1994	EWR	ORD	CO			Economy	Newark / USA / Liberty	Chicago / USA / O'Hare
+43	1994	ORD	AMS	KL			Economy	Chicago / USA / O'Hare	Amsterdam / Netherlands / Schiphol
+44	1994	AMS	SVO	KL			Economy	Amsterdam / Netherlands / Schiphol	Moscow / Russia / Sheremetyevo
+45	1994	SVO	AMS	KL			Economy	Moscow / Russia / Sheremetyevo	Amsterdam / Netherlands / Schiphol
+46	1994	AMS	ORD	KL			Economy	Amsterdam / Netherlands / Schiphol	Chicago / USA / O'Hare
+47	1994	ORD	MSP	NW			Economy	Chicago / USA / O'Hare	Minneapolis / USA / Wold Chamberlain Field
+48	1994	MSP	SEA	NW			Economy	Minneapolis / USA / Wold Chamberlain Field	Seattle / USA / Seattle-Tacoma International
+49	1994	SEA	OAK	WN			Economy	Seattle / USA / Seattle-Tacoma International	Oakland / USA / International
+50	1994	SFO	AMS	KL			Economy	San Francisco / USA / International	Amsterdam / Netherlands / Schiphol
+51	1994	AMS	FCO	KL			Economy	Amsterdam / Netherlands / Schiphol	Roma / Italy / Leonardo da Vinci/Fiumicino
+52	1994	FCO	AMS	KL			Economy	Roma / Italy / Leonardo da Vinci/Fiumicino	Amsterdam / Netherlands / Schiphol
+53	1994	AMS	SFO	KL			Economy	Amsterdam / Netherlands / Schiphol	San Francisco / USA / International
+54	1995	SFO	SAN	UA			Economy	San Francisco / USA / International	San Diego / USA / Lindbergh Field
+55	1995	SNA	SFO	UA			Economy	Santa Ana / USA / John Wayne	San Francisco / USA / International
+56	1995	SFO	SEA	AS			Economy	San Francisco / USA / International	Seattle / USA / Seattle-Tacoma International
+57	1995	SEA	SFO	AS			Economy	Seattle / USA / Seattle-Tacoma International	San Francisco / USA / International
+58	1995	SFO	PIT	US			Economy	San Francisco / USA / International	Pittsburgh / USA / International
+59	1995	PIT	HPN	US			Economy	Pittsburgh / USA / International	White Plains / USA / Westchester
+60	1995	HPN	PIT	US			Economy	White Plains / USA / Westchester	Pittsburgh / USA / International
+61	1995	PIT	LAX	US			Economy	Pittsburgh / USA / International	Los Angeles / USA / International
+62	1995	LAX	SFO	US			Economy	Los Angeles / USA / International	San Francisco / USA / International
+63	1995	SFO	DTW	NW			Economy	San Francisco / USA / International	Detroit / USA / Metropolitan Wayne County
+64	1995	DTW	AMS	NW			Business	Detroit / USA / Metropolitan Wayne County	Amsterdam / Netherlands / Schiphol
+65	1995	AMS	SVO	KL			Economy	Amsterdam / Netherlands / Schiphol	Moscow / Russia / Sheremetyevo
+66	1995	SVO	AMS	KL			Economy	Moscow / Russia / Sheremetyevo	Amsterdam / Netherlands / Schiphol
+67	1995	AMS	SFO	KL			Economy	Amsterdam / Netherlands / Schiphol	San Francisco / USA / International
+68	1995	SFO	EWR	UA			Economy	San Francisco / USA / International	Newark / USA / Liberty
+69	1995	EWR	SFO	UA			Economy	Newark / USA / Liberty	San Francisco / USA / International
+70	1995	SFO	LAX	UA			Economy	San Francisco / USA / International	Los Angeles / USA / International
 71	1995	LAX	SVO	SU		IL 96	Economy	Los Angeles / USA / International	Moscow / Russia / Sheremetyevo
-72	1996	SVO	JFK	SU		Â	Economy	Moscow / Russia / Sheremetyevo	New York / USA / John F. Kennedy
-73	1996	LGA	BOS	US		Â	Economy	New York / USA / LaGuardia	Boston / USA / Logan
-74	1996	BOS	PIT	US		Â	First	Boston / USA / Logan	Pittsburgh / USA / International
-75	1996	PIT	SFO	US		Â	First	Pittsburgh / USA / International	San Francisco / USA / International
-76	1996	SFO	PIT	US		Â	Economy	San Francisco / USA / International	Pittsburgh / USA / International
-77	1996	PIT	DCA	US		Â	Economy	Pittsburgh / USA / International	Washington / USA / National
-78	1996	DCA	CLT	US		Â	Economy	Washington / USA / National	Charlotte / USA / Charlotte/Douglas International
-79	1996	CLT	SFO	US		Â	Economy	Charlotte / USA / Charlotte/Douglas International	San Francisco / USA / International
-80	1996	SFO	JFK	TW		Â	Economy	San Francisco / USA / International	New York / USA / John F. Kennedy
-81	1996	EWR	SFO	UA		Â	Economy	Newark / USA / Liberty	San Francisco / USA / International
-82	1996	SFO	CLE	CO		Â	Economy	San Francisco / USA / International	Cleveland / USA / Hopkins International Airport
-83	1996	CLE	DCA	CO		Â	Economy	Cleveland / USA / Hopkins International Airport	Washington / USA / National
-84	1996	DCA	CLE	CO		Â	Economy	Washington / USA / National	Cleveland / USA / Hopkins International Airport
-85	1996	CLE	IAH	CO		Â	Economy	Cleveland / USA / Hopkins International Airport	Houston / USA / George Bush Intercontinental
-86	1996	IAH	SFO	CO		Â	Economy	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
-87	1996	SFO	EWR	CO		Â	Economy	San Francisco / USA / International	Newark / USA / Liberty
-88	1996	EWR	DCA	CO		Â	Economy	Newark / USA / Liberty	Washington / USA / National
-89	1996	DCA	CLE	CO		Â	Economy	Washington / USA / National	Cleveland / USA / Hopkins International Airport
-90	1996	CLE	SFO	CO		Â	Economy	Cleveland / USA / Hopkins International Airport	San Francisco / USA / International
-91	1996	SFO	EWR	CO		Â	Economy	San Francisco / USA / International	Newark / USA / Liberty
-92	1996	EWR	YUL	AC		Â	Economy	Newark / USA / Liberty	Montreal / Canada / Pierre Elliott Trudeau/Dorval
-93	1996	YUL	EWR	AC		Â	Economy	Montreal / Canada / Pierre Elliott Trudeau/Dorval	Newark / USA / Liberty
-94	1996	EWR	SFO	CO		Â	Economy	Newark / USA / Liberty	San Francisco / USA / International
-95	1996	SFO	LAS	UA		Â	Economy	San Francisco / USA / International	Las Vegas / USA / McCarran International
-96	1996	SFO	PHL	US		Â	Economy	San Francisco / USA / International	Philadelphia / USA / International
-97	1996	PHL	LHR	BA		Â	Economy	Philadelphia / USA / International	London / United Kingdom / Heathrow
-98	1996	LHR	SVO	BA		Â	Economy	London / United Kingdom / Heathrow	Moscow / Russia / Sheremetyevo
-99	1997	SVO	LGW	BA		Â	Economy	Moscow / Russia / Sheremetyevo	London / United Kingdom / Gatwick
-100	1997	LHR	SFO	BA		Â	Economy	London / United Kingdom / Heathrow	San Francisco / USA / International
-101	1997	SFO	LAX	UA		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-102	1997	LAX	SFO	UA		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-103	1997	SFO	LAX	UA		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-104	1997	LAX	SFO	UA		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-105	1997	SFO	LAX	CO		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-106	1997	LAX	SFO	CO		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-107	1997	SFO	LAX	CO		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-108	1997	LAX	SFO	CO		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-109	1997	SFO	LAX	CO		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-110	1997	LAX	SFO	CO		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-111	1997	SFO	LAX	CO		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-112	1997	LAX	SFO	CO		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-113	1997	SFO	LAX	CO		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-114	1997	LAX	SFO	CO		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-115	1997	SFO	LAX	CO		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-116	1997	LAX	SFO	UA		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-117	1997	SFO	LAX	UA		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-118	1997	LAX	SFO	CO		Â	First	Los Angeles / USA / International	San Francisco / USA / International
-119	1997	SFO	LAX	CO		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-120	1997	LAX	SFO	UA		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-121	1997	SFO	LAX	UA		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-122	1997	LGB	PHX	HP		Â	Economy	Long Beach / USA	Phoenix / USA / Sky Harbor Airport
-123	1997	PHX	SLC	HP		Â	First	Phoenix / USA / Sky Harbor Airport	Salt Lake City / USA / International
-124	1997	SLC	PHX	HP		Â	First	Salt Lake City / USA / International	Phoenix / USA / Sky Harbor Airport
-125	1997	PHX	LGB	HP		Â	Economy	Phoenix / USA / Sky Harbor Airport	Long Beach / USA
-126	1997	LAX	SFO	CO		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-127	1997	SFO	LAX	CO		Â	First	San Francisco / USA / International	Los Angeles / USA / International
-128	1997	LAX	SFO	CO		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-129	1997	SFO	LAX	CO		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-130	1997	LAX	SFO	CO		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-131	1997	SFO	CLE	CO		Â	Economy	San Francisco / USA / International	Cleveland / USA / Hopkins International Airport
-132	1997	CLE	EWR	CO		Â	Economy	Cleveland / USA / Hopkins International Airport	Newark / USA / Liberty
-133	1997	EWR	LAX	CO		Â	Economy	Newark / USA / Liberty	Los Angeles / USA / International
-134	1997	LAX	SFO	UA		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-135	1997	SFO	LAX	UA		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-136	1997	LAX	OAK	UA		Â	Economy	Los Angeles / USA / International	Oakland / USA / International
-137	1997	OAK	LAX	UA		Â	Economy	Oakland / USA / International	Los Angeles / USA / International
-138	1997	LAX	SFO	CO		Â	Economy	Los Angeles / USA / International	San Francisco / USA / International
-139	1997	SFO	LAX	CO		Â	Economy	San Francisco / USA / International	Los Angeles / USA / International
-140	1997	SFO	EWR	CO		Â	Economy	San Francisco / USA / International	Newark / USA / Liberty
-141	1997	EWR	SFO	CO		Â	Economy	Newark / USA / Liberty	San Francisco / USA / International
-142	1997	SFO	PHX	HP		Â	Economy	San Francisco / USA / International	Phoenix / USA / Sky Harbor Airport
-143	1997	PHX	SFO	HP		Â	Economy	Phoenix / USA / Sky Harbor Airport	San Francisco / USA / International
-144	1997	SFO	EWR	CO		Â	Economy	San Francisco / USA / International	Newark / USA / Liberty
-145	1997	EWR	DUS	CO		Â	Economy	Newark / USA / Liberty	Dusseldorf / Germany / International
-146	1997	DUS	EWR	CO		Â	Economy	Dusseldorf / Germany / International	Newark / USA / Liberty
-147	1997	EWR	SFO	CO		Â	Economy	Newark / USA / Liberty	San Francisco / USA / International
-148	1998	SFO	LHR	VS		Â	Economy	San Francisco / USA / International	London / United Kingdom / Heathrow
-149	1998	LHR	SFO	VS		Â	Economy	London / United Kingdom / Heathrow	San Francisco / USA / International
-150	1998	SFO	EWR	CO		Â	First	San Francisco / USA / International	Newark / USA / Liberty
-151	1998	EWR	PHL	CO		Â	Economy	Newark / USA / Liberty	Philadelphia / USA / International
-152	1998	PHL	EWR	CO		Â	Economy	Philadelphia / USA / International	Newark / USA / Liberty
-153	1998	EWR	SFO	CO		Â	First	Newark / USA / Liberty	San Francisco / USA / International
-154	1998	SFO	EWR	CO		Â	First	San Francisco / USA / International	Newark / USA / Liberty
-155	1998	EWR	CDG	AF		Â	Economy	Newark / USA / Liberty	Paris / France / Charles de Gaulle
-156	1998	CDG	SVO	AF		Â	Economy	Paris / France / Charles de Gaulle	Moscow / Russia / Sheremetyevo
-157	1998	SVO	CDG	AF		Â	Economy	Moscow / Russia / Sheremetyevo	Paris / France / Charles de Gaulle
-158	1998	CDG	SFO	AF		Â	Economy	Paris / France / Charles de Gaulle	San Francisco / USA / International
-159	1998	SFO	EWR	CO		Â	First	San Francisco / USA / International	Newark / USA / Liberty
-160	1998	EWR	BOS	CO		Â	First	Newark / USA / Liberty	Boston / USA / Logan
-161	1998	PVD	CLE	CO		Â	Economy	Providence / USA / Theodore Francis Green State	Cleveland / USA / Hopkins International Airport
-162	1998	CLE	SFO	CO		Â	Economy	Cleveland / USA / Hopkins International Airport	San Francisco / USA / International
-163	1998	SFO	IAH	CO		Â	Economy	San Francisco / USA / International	Houston / USA / George Bush Intercontinental
-164	1998	IAH	SAT	CO		Â	Economy	Houston / USA / George Bush Intercontinental	San Antonio / USA / International
-165	1998	SAT	IAH	CO		Â	Economy	San Antonio / USA / International	Houston / USA / George Bush Intercontinental
-166	1998	IAH	SFO	CO		Â	First	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
-167	1998	SFO	LAX	CO		Â	First	San Francisco / USA / International	Los Angeles / USA / International
-168	1998	LAX	EWR	CO		Â	Economy	Los Angeles / USA / International	Newark / USA / Liberty
-169	1998	EWR	SFO	CO		Â	Economy	Newark / USA / Liberty	San Francisco / USA / International
-170	1998	SFO	EWR	CO		Â	Economy	San Francisco / USA / International	Newark / USA / Liberty
-171	1998	EWR	SFO	CO		Â	Economy	Newark / USA / Liberty	San Francisco / USA / International
-172	1999	SFO	IAH	CO		Â	Economy	San Francisco / USA / International	Houston / USA / George Bush Intercontinental
-173	1999	IAH	SFO	CO		Â	First	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
-174	1999	SJC	SEA	AS		Â	Economy	San Jose / USA / Norman Y. Mineta	Seattle / USA / Seattle-Tacoma International
-175	1999	SEA	SJC	AS		Â	Economy	Seattle / USA / Seattle-Tacoma International	San Jose / USA / Norman Y. Mineta
-176	1999	RNO	LAS	HP		Â	First	Reno / USA / Tahoe International	Las Vegas / USA / McCarran International
-177	1999	LAS	LAX	HP		Â	First	Las Vegas / USA / McCarran International	Los Angeles / USA / International
-178	1999	LAX	LAS	HP		Â	First	Los Angeles / USA / International	Las Vegas / USA / McCarran International
-179	1999	LAS	RNO	HP		Â	First	Las Vegas / USA / McCarran International	Reno / USA / Tahoe International
+72	1996	SVO	JFK	SU			Economy	Moscow / Russia / Sheremetyevo	New York / USA / John F. Kennedy
+73	1996	LGA	BOS	US			Economy	New York / USA / LaGuardia	Boston / USA / Logan
+74	1996	BOS	PIT	US			First	Boston / USA / Logan	Pittsburgh / USA / International
+75	1996	PIT	SFO	US			First	Pittsburgh / USA / International	San Francisco / USA / International
+76	1996	SFO	PIT	US			Economy	San Francisco / USA / International	Pittsburgh / USA / International
+77	1996	PIT	DCA	US			Economy	Pittsburgh / USA / International	Washington / USA / National
+78	1996	DCA	CLT	US			Economy	Washington / USA / National	Charlotte / USA / Charlotte/Douglas International
+79	1996	CLT	SFO	US			Economy	Charlotte / USA / Charlotte/Douglas International	San Francisco / USA / International
+80	1996	SFO	JFK	TW			Economy	San Francisco / USA / International	New York / USA / John F. Kennedy
+81	1996	EWR	SFO	UA			Economy	Newark / USA / Liberty	San Francisco / USA / International
+82	1996	SFO	CLE	CO			Economy	San Francisco / USA / International	Cleveland / USA / Hopkins International Airport
+83	1996	CLE	DCA	CO			Economy	Cleveland / USA / Hopkins International Airport	Washington / USA / National
+84	1996	DCA	CLE	CO			Economy	Washington / USA / National	Cleveland / USA / Hopkins International Airport
+85	1996	CLE	IAH	CO			Economy	Cleveland / USA / Hopkins International Airport	Houston / USA / George Bush Intercontinental
+86	1996	IAH	SFO	CO			Economy	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
+87	1996	SFO	EWR	CO			Economy	San Francisco / USA / International	Newark / USA / Liberty
+88	1996	EWR	DCA	CO			Economy	Newark / USA / Liberty	Washington / USA / National
+89	1996	DCA	CLE	CO			Economy	Washington / USA / National	Cleveland / USA / Hopkins International Airport
+90	1996	CLE	SFO	CO			Economy	Cleveland / USA / Hopkins International Airport	San Francisco / USA / International
+91	1996	SFO	EWR	CO			Economy	San Francisco / USA / International	Newark / USA / Liberty
+92	1996	EWR	YUL	AC			Economy	Newark / USA / Liberty	Montreal / Canada / Pierre Elliott Trudeau/Dorval
+93	1996	YUL	EWR	AC			Economy	Montreal / Canada / Pierre Elliott Trudeau/Dorval	Newark / USA / Liberty
+94	1996	EWR	SFO	CO			Economy	Newark / USA / Liberty	San Francisco / USA / International
+95	1996	SFO	LAS	UA			Economy	San Francisco / USA / International	Las Vegas / USA / McCarran International
+96	1996	SFO	PHL	US			Economy	San Francisco / USA / International	Philadelphia / USA / International
+97	1996	PHL	LHR	BA			Economy	Philadelphia / USA / International	London / United Kingdom / Heathrow
+98	1996	LHR	SVO	BA			Economy	London / United Kingdom / Heathrow	Moscow / Russia / Sheremetyevo
+99	1997	SVO	LGW	BA			Economy	Moscow / Russia / Sheremetyevo	London / United Kingdom / Gatwick
+100	1997	LHR	SFO	BA			Economy	London / United Kingdom / Heathrow	San Francisco / USA / International
+101	1997	SFO	LAX	UA			Economy	San Francisco / USA / International	Los Angeles / USA / International
+102	1997	LAX	SFO	UA			Economy	Los Angeles / USA / International	San Francisco / USA / International
+103	1997	SFO	LAX	UA			Economy	San Francisco / USA / International	Los Angeles / USA / International
+104	1997	LAX	SFO	UA			Economy	Los Angeles / USA / International	San Francisco / USA / International
+105	1997	SFO	LAX	CO			Economy	San Francisco / USA / International	Los Angeles / USA / International
+106	1997	LAX	SFO	CO			Economy	Los Angeles / USA / International	San Francisco / USA / International
+107	1997	SFO	LAX	CO			Economy	San Francisco / USA / International	Los Angeles / USA / International
+108	1997	LAX	SFO	CO			Economy	Los Angeles / USA / International	San Francisco / USA / International
+109	1997	SFO	LAX	CO			Economy	San Francisco / USA / International	Los Angeles / USA / International
+110	1997	LAX	SFO	CO			Economy	Los Angeles / USA / International	San Francisco / USA / International
+111	1997	SFO	LAX	CO			Economy	San Francisco / USA / International	Los Angeles / USA / International
+112	1997	LAX	SFO	CO			Economy	Los Angeles / USA / International	San Francisco / USA / International
+113	1997	SFO	LAX	CO			Economy	San Francisco / USA / International	Los Angeles / USA / International
+114	1997	LAX	SFO	CO			Economy	Los Angeles / USA / International	San Francisco / USA / International
+115	1997	SFO	LAX	CO			Economy	San Francisco / USA / International	Los Angeles / USA / International
+116	1997	LAX	SFO	UA			Economy	Los Angeles / USA / International	San Francisco / USA / International
+117	1997	SFO	LAX	UA			Economy	San Francisco / USA / International	Los Angeles / USA / International
+118	1997	LAX	SFO	CO			First	Los Angeles / USA / International	San Francisco / USA / International
+119	1997	SFO	LAX	CO			Economy	San Francisco / USA / International	Los Angeles / USA / International
+120	1997	LAX	SFO	UA			Economy	Los Angeles / USA / International	San Francisco / USA / International
+121	1997	SFO	LAX	UA			Economy	San Francisco / USA / International	Los Angeles / USA / International
+122	1997	LGB	PHX	HP			Economy	Long Beach / USA	Phoenix / USA / Sky Harbor Airport
+123	1997	PHX	SLC	HP			First	Phoenix / USA / Sky Harbor Airport	Salt Lake City / USA / International
+124	1997	SLC	PHX	HP			First	Salt Lake City / USA / International	Phoenix / USA / Sky Harbor Airport
+125	1997	PHX	LGB	HP			Economy	Phoenix / USA / Sky Harbor Airport	Long Beach / USA
+126	1997	LAX	SFO	CO			Economy	Los Angeles / USA / International	San Francisco / USA / International
+127	1997	SFO	LAX	CO			First	San Francisco / USA / International	Los Angeles / USA / International
+128	1997	LAX	SFO	CO			Economy	Los Angeles / USA / International	San Francisco / USA / International
+129	1997	SFO	LAX	CO			Economy	San Francisco / USA / International	Los Angeles / USA / International
+130	1997	LAX	SFO	CO			Economy	Los Angeles / USA / International	San Francisco / USA / International
+131	1997	SFO	CLE	CO			Economy	San Francisco / USA / International	Cleveland / USA / Hopkins International Airport
+132	1997	CLE	EWR	CO			Economy	Cleveland / USA / Hopkins International Airport	Newark / USA / Liberty
+133	1997	EWR	LAX	CO			Economy	Newark / USA / Liberty	Los Angeles / USA / International
+134	1997	LAX	SFO	UA			Economy	Los Angeles / USA / International	San Francisco / USA / International
+135	1997	SFO	LAX	UA			Economy	San Francisco / USA / International	Los Angeles / USA / International
+136	1997	LAX	OAK	UA			Economy	Los Angeles / USA / International	Oakland / USA / International
+137	1997	OAK	LAX	UA			Economy	Oakland / USA / International	Los Angeles / USA / International
+138	1997	LAX	SFO	CO			Economy	Los Angeles / USA / International	San Francisco / USA / International
+139	1997	SFO	LAX	CO			Economy	San Francisco / USA / International	Los Angeles / USA / International
+140	1997	SFO	EWR	CO			Economy	San Francisco / USA / International	Newark / USA / Liberty
+141	1997	EWR	SFO	CO			Economy	Newark / USA / Liberty	San Francisco / USA / International
+142	1997	SFO	PHX	HP			Economy	San Francisco / USA / International	Phoenix / USA / Sky Harbor Airport
+143	1997	PHX	SFO	HP			Economy	Phoenix / USA / Sky Harbor Airport	San Francisco / USA / International
+144	1997	SFO	EWR	CO			Economy	San Francisco / USA / International	Newark / USA / Liberty
+145	1997	EWR	DUS	CO			Economy	Newark / USA / Liberty	Dusseldorf / Germany / International
+146	1997	DUS	EWR	CO			Economy	Dusseldorf / Germany / International	Newark / USA / Liberty
+147	1997	EWR	SFO	CO			Economy	Newark / USA / Liberty	San Francisco / USA / International
+148	1998	SFO	LHR	VS			Economy	San Francisco / USA / International	London / United Kingdom / Heathrow
+149	1998	LHR	SFO	VS			Economy	London / United Kingdom / Heathrow	San Francisco / USA / International
+150	1998	SFO	EWR	CO			First	San Francisco / USA / International	Newark / USA / Liberty
+151	1998	EWR	PHL	CO			Economy	Newark / USA / Liberty	Philadelphia / USA / International
+152	1998	PHL	EWR	CO			Economy	Philadelphia / USA / International	Newark / USA / Liberty
+153	1998	EWR	SFO	CO			First	Newark / USA / Liberty	San Francisco / USA / International
+154	1998	SFO	EWR	CO			First	San Francisco / USA / International	Newark / USA / Liberty
+155	1998	EWR	CDG	AF			Economy	Newark / USA / Liberty	Paris / France / Charles de Gaulle
+156	1998	CDG	SVO	AF			Economy	Paris / France / Charles de Gaulle	Moscow / Russia / Sheremetyevo
+157	1998	SVO	CDG	AF			Economy	Moscow / Russia / Sheremetyevo	Paris / France / Charles de Gaulle
+158	1998	CDG	SFO	AF			Economy	Paris / France / Charles de Gaulle	San Francisco / USA / International
+159	1998	SFO	EWR	CO			First	San Francisco / USA / International	Newark / USA / Liberty
+160	1998	EWR	BOS	CO			First	Newark / USA / Liberty	Boston / USA / Logan
+161	1998	PVD	CLE	CO			Economy	Providence / USA / Theodore Francis Green State	Cleveland / USA / Hopkins International Airport
+162	1998	CLE	SFO	CO			Economy	Cleveland / USA / Hopkins International Airport	San Francisco / USA / International
+163	1998	SFO	IAH	CO			Economy	San Francisco / USA / International	Houston / USA / George Bush Intercontinental
+164	1998	IAH	SAT	CO			Economy	Houston / USA / George Bush Intercontinental	San Antonio / USA / International
+165	1998	SAT	IAH	CO			Economy	San Antonio / USA / International	Houston / USA / George Bush Intercontinental
+166	1998	IAH	SFO	CO			First	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
+167	1998	SFO	LAX	CO			First	San Francisco / USA / International	Los Angeles / USA / International
+168	1998	LAX	EWR	CO			Economy	Los Angeles / USA / International	Newark / USA / Liberty
+169	1998	EWR	SFO	CO			Economy	Newark / USA / Liberty	San Francisco / USA / International
+170	1998	SFO	EWR	CO			Economy	San Francisco / USA / International	Newark / USA / Liberty
+171	1998	EWR	SFO	CO			Economy	Newark / USA / Liberty	San Francisco / USA / International
+172	1999	SFO	IAH	CO			Economy	San Francisco / USA / International	Houston / USA / George Bush Intercontinental
+173	1999	IAH	SFO	CO			First	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
+174	1999	SJC	SEA	AS			Economy	San Jose / USA / Norman Y. Mineta	Seattle / USA / Seattle-Tacoma International
+175	1999	SEA	SJC	AS			Economy	Seattle / USA / Seattle-Tacoma International	San Jose / USA / Norman Y. Mineta
+176	1999	RNO	LAS	HP			First	Reno / USA / Tahoe International	Las Vegas / USA / McCarran International
+177	1999	LAS	LAX	HP			First	Las Vegas / USA / McCarran International	Los Angeles / USA / International
+178	1999	LAX	LAS	HP			First	Los Angeles / USA / International	Las Vegas / USA / McCarran International
+179	1999	LAS	RNO	HP			First	Las Vegas / USA / McCarran International	Reno / USA / Tahoe International
 180	1999-04-17	SFO	IAH	CO	1016	McDonnell Douglas-81	First	San Francisco / USA / International	Houston / USA / George Bush Intercontinental
 181	1999-04-17	IAH	BOS	CO	188	McDonnell Douglas-82	First	Houston / USA / George Bush Intercontinental	Boston / USA / Logan
 182	1999-04-20	BOS	EWR	CO	337	McDonnell Douglas-82	First	Boston / USA / Logan	Newark / USA / Liberty
