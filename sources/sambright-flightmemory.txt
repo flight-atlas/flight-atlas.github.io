@@ -1,0 +1,479 @@
+1 2009-06-07 AUS HRL Southwest Airlines 1156 Boeing 737-300 Economy
+2 2009-06-10 HRL AUS Southwest Airlines 2558 Boeing 737-500 Economy
+3 2009-07-12 AUS ATL Delta Airlines 919 CRJ-900 Economy
+4 2009-07-12 ATL SVO Delta Airlines 46 Boeing 767-300 Economy
+5 2009-07-26 SVO ATL Delta Airlines 47 Boeing 767-300 Economy
+6 2009-07-26 ATL AUS Delta Airlines 1689 McDonnell Douglas-88 Economy
+7 2009-09-25 AUS FLL Southwest Airlines 393 Boeing 737-300 Economy
+8 2009-09-28 FLL AUS Southwest Airlines 3430 Boeing 737-300 Economy
+9 2009-12-04 AUS CLT US Airways 2672 CRJ-900 Economy
+10 2009-12-04 CLT STT US Airways 1040 Boeing 767-200 Economy
+11 2009-12-07 STT CLT US Airways 1188 Boeing 767-200 Economy
+12 2009-12-08 CLT AUS US Airways 2663 CRJ-900 Economy
+13 2010-03-18 AUS EWR Continental Airlines 852 Boeing 737-500 Economy
+14 2010-03-18 EWR AUA Continental Airlines 1640 Boeing 737-700 Economy
+15 2010-03-23 AUA EWR Continental Airlines 1643 Boeing 737-800 Economy
+16 2010-03-23 EWR AUS Continental Airlines 806 Boeing 737-500 Economy
+17 2010-05-17 AUS OAK Southwest Airlines 1201 Boeing 737-500 Economy
+18 2010-05-21 SFO DEN United Airlines 318 Boeing 757-200 Economy
+19 2010-05-21 DEN AUS United Airlines 7632 Embraer 170 Economy
+20 2010-06-26 AUS IAH Continental Airlines 34 Boeing 737-800 Economy
+21 2010-06-26 IAH DME Singapore Airlines 61 Boeing 777-300 Economy
+22 2010-07-25 DME IAH Singapore Airlines 62 Boeing 777-300 Economy
+23 2010-07-28 AUS OAK Southwest Airlines 1201 Boeing 737-500 Economy
+24 2010-08-01 OAK AUS Southwest Airlines 43 Boeing 737-700 Economy
+25 2010-10-04 AUS MDW Southwest Airlines 879 Boeing 737-300 Economy
+26 2010-12-05 AUS EWR Continental Airlines 651 Boeing 737-500 Economy
+27 2010-12-06 EWR STT Continental Airlines 1884 Boeing 737-700 Economy
+28 2010-12-10 STT SJU Cape Air 826 Cessna 402 Economy
+29 2010-12-11 SJU IAH Continental Airlines 1617 Boeing 737-900 Economy
+30 2010-12-11 IAH AUS Continental Airlines 1541 Boeing 737-500 Economy
+31 2011-02-11 AUS DEN United Airlines 7415 CRJ-700
+32 2011-02-15 DEN AUS Southwest Airlines 3474 Boeing 737-300 Economy
+33 2011-05-22 AUS OAK Southwest Airlines 747 Boeing 737-700 Economy
+34 2011-05-26 SJC AUS Southwest Airlines 1015 Boeing 737-700 Economy
+35 2011-05-28 AUS TPA Southwest Airlines 1665 Boeing 737-700 Economy
+36 2011-06-02 TPA AUS Southwest Airlines 1110 Boeing 737-300 Economy
+37 2011-06-18 AUS IAD United Airlines 766 Airbus 320 First
+38 2011-06-18 IAD LHR Virgin Atlantic 22 Airbus 340-600 Business
+39 2011-06-22 LHR DME BMI British Midland 895 Airbus 320 Business
+40 2011-08-02 DME IAH Singapore Airlines 62 Boeing 777-300 Economy
+41 2011-08-02 IAH AUS Continental Airlines 35 Boeing 737-900 Economy
+42 2011-10-16 AUS MDW Southwest Airlines 2350 Boeing 737-700 Economy
+43 2011-10-20 ORD AUS United Airlines 3476 Embraer 170
+44 2011-12-05 DFW CLT US Airways 996 Boeing 737-400 Economy
+45 2011-12-05 CLT STT US Airways 1042 Boeing 757-200 Economy
+46 2011-12-09 STT CLT US Airways 1080 Boeing 757-200 Economy
+47 2011-12-09 CLT DFW US Airways 373 Airbus 320 Economy
+48 2012-01-03 AUS IAH Continental Airlines 4863 Dash 8-Q400 Economy
+49 2012-01-03 IAH LGA Continental Airlines 1451 Boeing 737-700 Economy
+50 2012-01-05 EWR AUS Continental Airlines 1522 Boeing 737-700 Economy
+51 2012-03-13 AUS LAX American Airlines 813 Boeing 737-800 Economy
+52 2012-03-13 LAX OGG American Airlines 161 Boeing 767-300 Economy
+53 2012-03-19 OGG LAX American Airlines 14 Boeing 767-300 Economy
+54 2012-03-20 LAX AUS American Airlines 1182 Boeing 737-800 Economy
+55 2012-05-19 AUS SFO United Airlines 5610 CRJ-700 First
+56 2012-05-23 SFO AUS United Airlines 5476 CRJ-700
+57 2012-06-07 AUS EWR United Airlines 1646 Boeing 737-500 Economy
+58 2012-06-10 EWR AUS United Airlines 1116 Boeing 737-900 First
+59 2012-06-19 AUS ORD United Airlines 3651 CRJ-700 First
+60 2012-06-19 ORD LHR United Airlines 938 Boeing 767-300 Business
+61 2012-06-24 LHR DME BMI British Midland 895 Airbus 321 Business
+62 2012-09-08 DME IAH Singapore Airlines 62 Boeing 777-300 Economy
+63 2012-09-08 IAH AUS United Airlines 1737 Boeing 737-800
+64 2012-12-15 AUS IAD United Airlines 3472 Embraer 170
+65 2012-12-15 IAD GVA United Airlines 974 Boeing 767-300 Business
+66 2012-12-22 GVA DME SWISS 1336 Airbus 320 Economy
+67 2013-01-19 DME FRA Lufthansa 1447 Airbus 321 Economy
+68 2013-01-20 FRA ORD United Airlines 945 Boeing 777-200 Business
+69 2013-01-20 ORD AUS United Airlines 3629 CRJ-700 First
+70 2013-02-22 AUS SAN Southwest Airlines 1695 Boeing 737-700 Economy
+71 2013-02-22 SAN OAK Southwest Airlines 1695 Boeing 737-700 Economy
+72 2013-02-26 SFO IAH United Airlines 262 Boeing 757-200
+73 2013-02-26 IAH AUS United Airlines 1233 Boeing 737-500 Economy
+74 2013-03-03 AUS IAH United Airlines 4104 ERJ-145 Economy
+75 2013-03-03 IAH LGA United Airlines 720 Airbus 320
+76 2013-03-09 EWR AUS United Airlines 1416 Boeing 737-800
+77 2013-03-14 AUS DEN Southwest Airlines 2954 Boeing 737-500 Economy
+78 2013-03-18 DEN AUS Southwest Airlines 370 Boeing 737-700 Economy
+79 2013-05-18 AUS SFO United Airlines 6529 CRJ-700
+80 2013-05-23 SFO AUS United Airlines 1292 Boeing 737-700 First
+81 2013-06-06 AUS TPA Southwest Airlines 1983 Boeing 737-700 Economy
+82 2013-06-09 RSW ATL AirTran Airways 503 Boeing 717 Economy
+83 2013-06-09 ATL AUS AirTran Airways 1016 Boeing 737-700 Economy
+84 2013-06-19 IAH DME Singapore Airlines 61 Boeing 777-300 Business
+85 2013-08-22 VKO FRA Lufthansa 1473 Airbus 320 Business
+86 2013-08-22 FRA CLT US Airways 705 Airbus 330-200 Business
+87 2013-08-22 CLT AUS US Airways 2875 CRJ-900 First
+88 2013-12-13 AUS SFO United Airlines 6255 CRJ-700
+89 2013-12-15 SFO AUS United Airlines 699 Airbus 319 First
+90 2013-12-23 IAH FRA United Airlines 46 Boeing 767-400 Business
+91 2013-12-24 FRA DME Lufthansa 1450 Airbus 321 Business
+92 2014-01-07 DME VIE Austrian Airlines 607 Airbus 321 Business
+93 2014-01-07 VIE AMS Austrian Airlines 377 Airbus 319 Business
+94 2014-01-08 AMS IAH United Airlines 59 Boeing 777-200 Business
+95 2014-01-08 IAH AUS United Airlines 706 Airbus 320
+96 2014-02-14 AUS IAH United Airlines 214 Airbus 319
+97 2014-02-14 IAH LGA United Airlines 1541 Boeing 737-800
+98 2014-02-17 EWR AUS United Airlines 3469 Embraer 170
+99 2014-02-21 AUS SAN Southwest Airlines 144 Boeing 737-700 Economy
+100 2014-02-23 CLD LAX United Airlines 5294 Embraer 120 Economy
+101 2014-02-23 LAX AUS United Airlines 6448 CRJ-700
+102 2014-03-11 AUS DEN United Airlines 775 Airbus 320
+103 2014-03-17 DEN AUS United Airlines 1700 Boeing 737-800 First
+104 2014-05-16 AUS SFO United Airlines 234 Airbus 319
+105 2014-05-18 SFO AUS United Airlines 5529 CRJ-700
+106 2014-07-05 AUS EWR United Airlines 3564 Embraer 170
+107 2014-07-11 EWR AUS United Airlines 3469 Embraer 170
+108 2014-11-18 JFK SFO United Airlines 514 Boeing 757-200
+109 2014-11-20 SFO JFK United Airlines 704 Boeing 757-200 Business
+110 2015-02-17 EWR EGE United Airlines 1279 Boeing 737-700
+111 2015-02-24 HDN IAH United Airlines 1292 Boeing 737-800
+112 2015-02-24 IAH EWR United Airlines 1675 Boeing 737-800
+113 2015-04-01 JFK ANU American Airlines 978 Boeing 737-800 Economy
+114 2015-04-05 ANU JFK American Airlines 978 Boeing 737-800
+115 2015-05-15 JFK SFO United Airlines 514 Boeing 757-200
+116 2015-05-17 SFO JFK JetBlue 616 Airbus 321 Economy
+117 2015-05-20 JFK FRA Lufthansa 405 Boeing 747-8 Economy
+118 2015-05-21 FRA PSA Lufthansa 314 Embraer 190 Economy
+119 2015-05-26 FLR FRA Lufthansa 311 Embraer 190 Business
+120 2015-05-26 FRA JFK Lufthansa 404 Boeing 747-8 Business
+121 2015-07-15 JFK BDA American Airlines 1416 Boeing 737-800 Economy
+122 2015-07-19 BDA JFK American Airlines 1443 Boeing 737-800 Economy
+123 2015-08-28 EWR HNL United Airlines 15 Boeing 767-400 First
+124 2015-08-28 HNL JHM Mokulele Airlines 1798 Cessna 208 Economy
+125 2015-09-03 JHM KOA Mokulele Airlines 1718 Cessna 208 Economy
+126 2015-09-05 KOA DEN United Airlines 631 Boeing 757-200 First
+127 2015-09-06 DEN EWR United Airlines 1021 Boeing 737-900
+128 2015-09-11 LGA IAH United Airlines 303 Airbus 320
+129 2015-09-11 IAH AUS United Airlines 3453 Embraer 170
+130 2015-09-15 AUS IAH United Airlines 4146 ERJ-145 Economy
+131 2015-09-15 IAH LGA United Airlines 528 Airbus 320
+132 2015-10-09 LGA DEN United Airlines 1835 Boeing 737-700
+133 2015-10-12 DEN LGA Southwest Airlines 1570 Boeing 737-700 Economy
+134 2016-02-16 EWR YVR Air Canada 549 Airbus 319 Economy
+135 2016-02-23 YVR EWR Air Canada 548 Airbus 319 Business
+136 2016-03-21 EWR SFO United Airlines 1836 Boeing 757-200
+137 2016-03-21 SFO OGG United Airlines 1749 Boeing 757-300 First
+138 2016-03-28 OGG SFO United Airlines 1580 Boeing 737-800 First
+139 2016-03-29 SFO EWR United Airlines 994 Boeing 757-200 Business
+140 2016-06-24 JFK HKG Cathay Pacific 841 Boeing 777-300 Business
+141 2016-06-26 HKG DPS Cathay Dragon 360 Airbus 330-300 Business
+142 2016-07-01 DPS LBJ Wings Air 1898 ATR 72 Economy
+143 2016-07-06 LBJ DPS Garuda Indonesia 7027 ATR 72 Economy
+144 2016-07-06 DPS JOG Garuda Indonesia 255 Boeing 737-800 Economy
+145 2016-07-09 JOG SIN SilkAir 151 Airbus 320 Economy
+146 2016-07-12 SIN REP Jetstar Asia 601 Airbus 320 Economy
+147 2016-07-14 REP ICN Asiana 738 Airbus 321 Business
+148 2016-07-15 ICN JFK Asiana 222 Airbus 380 Business
+149 2016-08-26 JFK BDA Delta Airlines 437 Airbus 319 Economy
+150 2016-08-29 BDA JFK Delta Airlines 1773 Airbus 319 Economy
+151 2017-02-18 EWR DEN United Airlines 1262 Boeing 737-800
+152 2017-02-26 DEN EWR Southwest Airlines 4993 Boeing 737-700 Economy
+153 2017-04-07 JFK FLL Virgin America 501 Airbus 320
+154 2017-04-08 MIA VVI American Airlines 922 Boeing 757-200 Economy
+155 2017-04-09 VVI LPB Boliviana de Aviacion 667 Boeing 737-700 Economy
+156 2017-04-10 LPB UYU Amaszonas 308 CRJ-200 Economy
+157 2017-04-13 UYU LPB Amaszonas 309 CRJ-200 Economy
+158 2017-04-14 LPB CUZ Peruvian Airlines 330 Boeing 737-500 Economy
+159 2017-04-17 CUZ BOG Avianca 144 Airbus 319 Business
+160 2017-04-17 BOG JFK Avianca 20 Airbus 330-200 Business
+161 2017-05-25 JFK MAD Iberia 6252 Airbus 340-600
+162 2017-05-26 MAD OPO Iberia 8726 CRJ-1000 Economy
+163 2017-05-30 OPO EWR TAP Air Portugal 213 Airbus 330-200 Economy
+164 2017-07-02 YYZ YYC Air Canada 137 Boeing 787-8 Business
+165 2017-07-06 YYC EWR Air Canada 584 Airbus 319 Economy
+166 2017-08-28 EWR FRA Lufthansa 403 Boeing 747-8 Business
+167 2017-08-29 FRA BLQ Lufthansa 284 Airbus 320 Business
+168 2017-09-04 BLQ MUC Air Dolomiti 8239 Embraer 195 Economy
+169 2017-09-04 MUC EWR United Airlines 31 Boeing 767-300
+170 2017-09-20 EWR AUS United Airlines 1837 Airbus 320
+171 2017-09-24 AUS EWR Southwest Airlines 3497 Boeing 737-700 Economy
+172 2017-11-08 EWR LAS United Airlines 1194 Boeing 737-800
+173 2017-11-12 PHX EWR United Airlines 1976 Boeing 737-800
+174 2017-12-20 JFK DOH Qatar Airways 702 Boeing 777-300 Business
+175 2017-12-22 DOH SEZ Qatar Airways 678 Airbus 330-200 Business
+176 2017-12-27 SEZ ADD Ethiopian Airlines 878 Boeing 737-800 Economy
+177 2017-12-28 ADD MQX Ethiopian Airlines 102 Dash 8-Q400 Economy
+178 2018-01-01 MQX ADD Ethiopian Airlines 109 Dash 8-Q400 Economy
+179 2018-01-01 ADD CAI Ethiopian Airlines 452 Boeing 737-800 Economy
+180 2018-01-04 CAI LXR EgyptAir 363 Embraer 170 Economy
+181 2018-01-07 LXR CAI EgyptAir 61 Boeing 737-800 Business
+182 2018-01-07 CAI JFK EgyptAir 985 Boeing 777-300 Business
+183 2018-02-17 EWR BZN United Airlines 1745 Boeing 737-700
+184 2018-02-26 BZN EWR United Airlines 1719 Boeing 737-700
+185 2018-04-01 EWR LHR United Airlines 934 Boeing 767-400
+186 2018-04-09 LHR EWR United Airlines 883 Boeing 767-400
+187 2018-05-26 LGA DEN United Airlines 561 Boeing 737-900 First
+188 2018-05-26 DEN PSP United Airlines 1416 Airbus 319
+189 2018-05-28 LAX CLE United Airlines 1786 Boeing 737-800
+190 2018-05-29 CLE LGA United Airlines 4365 ERJ-145 Economy
+191 2018-07-04 JFK ISL Turkish Airlines 4 Airbus 330-300 Business
+192 2018-07-05 ISL KGL Turkish Airlines 612 Boeing 737-900 Business
+193 2018-07-09 KGL NBO Kenya Airways 444 Embraer 190 Economy
+194 2018-07-09 NBO ZNZ Kenya Airways 492 Embraer 190 Economy
+195 2018-07-13 ZNZ ADD Ethiopian Airlines 822 Boeing 737-800 Economy
+196 2018-07-14 ADD VFA Ethiopian Airlines 829 Boeing 737-800 Economy
+197 2018-07-17 LVI JNB British Airways 6292 Boeing 737-400 Economy
+198 2018-07-17 JNB CPT South African Airways 377 Airbus 320 Business
+199 2018-07-23 CPT JNB South African Airways 346 Airbus 330-300 Business
+200 2018-07-23 JNB JFK South African Airways 203 Airbus 340-600 Business
+201 2018-09-01 LGA IAH United Airlines 2098 Boeing 737-700 First
+202 2018-09-01 IAH CRP United Airlines 6059 Embraer 175 First
+203 2018-09-04 CRP HOU Southwest Airlines 40 Boeing 737-700 Economy
+204 2018-09-04 HOU LGA Southwest Airlines 3817 Boeing 737-700 Economy
+205 2018-10-07 JFK BTV Delta Airlines 3393 CRJ-900
+206 2018-10-13 EWR STL United Airlines 4932 ERJ-145 Economy
+207 2018-10-14 STL EWR Southwest Airlines 3225 Boeing 737-700 Economy
+208 2018-11-03 LGA IAH United Airlines 1973 Boeing 737-700 First
+209 2018-11-03 IAH MID United Airlines 1426 Boeing 737-800 Business
+210 2018-11-11 MID MEX Aeromexico 526 Embraer 190 Economy
+211 2018-11-11 MEX JFK Aeromexico 400 Boeing 737-800 Economy
+212 2018-11-20 JFK BDA American Airlines 1416 Boeing 737-800 Economy
+213 2018-11-24 BDA JFK American Airlines 1443 Boeing 737-800 Economy
+214 2018-12-23 EWR CPH SAS 910 Airbus 340-300 Business
+215 2018-12-24 CPH CDG SAS 565 Airbus 320neo Economy
+216 2019-01-05 GVA BRU Brussels Airlines 2720 Airbus 319 Business
+217 2019-01-06 BRU EWR United Airlines 998 Boeing 777-200 Business
+218 2019-01-18 EWR SJU United Airlines 1543 Boeing 737-900 Business
+219 2019-01-22 SJU EWR United Airlines 1803 Boeing 737-900 Business
+220 2019-02-17 EWR JAC United Airlines 1458 Boeing 737-700 Economy
+221 2019-02-25 SLC DEN Southwest Airlines 2288 Boeing 737-700 Economy
+222 2019-02-25 DEN EWR Southwest Airlines 724 Boeing 737-700 Economy
+223 2019-04-13 EWR TLV United Airlines 84 Boeing 787-10
+224 2019-04-22 TLV EWR United Airlines 91 Boeing 777-300 Business
+225 2019-05-10 LGA FLL Delta Airlines 2173 Airbus 320 Economy
+226 2019-05-12 FLL LGA Southwest Airlines 3613 Boeing 737-700 Economy
+227 2019-08-02 JFK BUD LOT 34 Boeing 787-8 Business
+228 2019-08-03 BUD VIE Austrian Airlines 714 Dash 8-Q400 Business
+229 2019-08-06 VIE DME Austrian Airlines 601 Airbus 320 Business
+230 2019-08-19 DME BCN S7 Airlines 891 Airbus 321 Business
+231 2019-08-23 BCN LIS TAP Air Portugal 1035 Airbus 320 Business
+232 2019-08-23 LIS JFK TAP Air Portugal 209 Airbus 330-900 Business
+233 2019-08-31 EWR ORF United Airlines 4949 ERJ-145 Economy
+234 2019-09-03 ORF EWR United Airlines 4924 ERJ-145 Economy
+235 2019-09-28 EWR AUS Southwest Airlines 4109 Boeing 737-700 Economy
+236 2019-10-01 AUS JFK Delta Airlines 797 Airbus 320 Economy
+237 2019-11-23 JFK MEX Aeromexico 401 Boeing 737-800
+238 2019-11-23 MEX VSA Aeromexico 507 Embraer 190 Economy
+239 2019-11-30 MID MEX Aeromexico 526 Boeing 737-800 Economy
+240 2019-11-30 MEX JFK Aeromexico 400 Boeing 737-800
+241 2019-12-18 JFK LIS TAP Air Portugal 208 Airbus 330-900 Business
+242 2019-12-19 LIS RAK TAP Air Portugal 1454 Embraer 190 Business
+243 2019-12-30 FEZ LIS TAP Air Portugal 1447 ATR 72 Economy
+244 2020-01-04 LIS EWR TAP Air Portugal 201 Airbus 330-900 Business
+245 2020-01-18 LGA MKE Southwest Airlines 4882 Boeing 737-700 Economy
+246 2020-01-18 MKE DEN Southwest Airlines 4882 Boeing 737-700 Economy
+247 2020-01-20 DEN LGA Southwest Airlines 343 Boeing 737-700 Economy
+248 2020-02-16 EWR SLC United Airlines 758 Airbus 320
+249 2020-02-22 SLC EWR United Airlines 994 Airbus 320
+250 2020-07-19 LGA STL Southwest Airlines 2085 Boeing 737-800 Economy
+251 2020-07-19 STL PDX Southwest Airlines 2101 Boeing 737-800 Economy
+252 2020-07-26 PDX DEN Southwest Airlines 327 Boeing 737-700 Economy
+253 2020-07-26 DEN LGA Southwest Airlines 2186 Boeing 737-800 Economy
+254 2020-08-28 LGA DEN Southwest Airlines 1706 Boeing 737-800 Economy
+255 2020-08-31 DEN LGA Southwest Airlines 810 Boeing 737-800 Economy
+256 2020-10-09 EWR LAX United Airlines 554 Boeing 787-10 Business
+257 2020-10-12 SFO EWR United Airlines 2160 Boeing 777-300 Business
+258 2020-12-18 JFK SJD American Airlines 496 Boeing 737-800 Economy
+259 2020-12-22 SJD IAH United Airlines 2103 Airbus 320 First
+260 2020-12-22 IAH EWR United Airlines 1520 Airbus 320 First
+261 2021-03-27 EWR DEN United Airlines 1486 Boeing 737-900
+262 2021-04-02 DEN EWR United Airlines 2153 Boeing 737 MAX 9
+263 2021-05-29 EWR HHH United Airlines 3552 Embraer 170 Economy
+264 2021-05-31 SAV BNA Southwest Airlines 407 Boeing 737-700 Economy
+265 2021-05-31 BNA LGA Southwest Airlines 1287 Boeing 737-700 Economy
+266 2021-07-07 EWR TVC United Airlines 4965 ERJ-145 Economy
+267 2021-07-11 CMX ORD United Airlines 5044 CRJ-200 Economy
+268 2021-07-11 ORD EWR United Airlines 1747 Boeing 757-200
+269 2021-07-22 JFK BZN JetBlue 947 Airbus 320 Economy
+270 2021-08-03 BZN EWR United Airlines 308 Airbus 320
+271 2021-08-08 JFK CDG Air France 7 Boeing 777-300 Business
+272 2021-08-09 CDG SVO Air France 1154 Airbus 330-200 Business
+273 2021-08-28 SVO AMS KLM 900 Boeing 737-900 Business
+274 2021-08-28 AMS JFK KLM 641 Airbus 330-300 Business
+275 2021-09-02 LGA ATL Southwest Airlines 787 Boeing 737-700 Economy
+276 2021-09-02 ATL MIA Southwest Airlines 641 Boeing 737-800 Economy
+277 2021-09-07 MIA EWR United Airlines 708 Boeing 757-200
+278 2021-09-15 JFK PHX JetBlue 135 Airbus 321 Economy
+279 2021-09-19 PHX JFK JetBlue 2236 Airbus 320 Economy
+280 2021-10-08 EWR LAX United Airlines 628 Boeing 777-200
+281 2021-10-11 LAX EWR United Airlines 479 Boeing 757-200
+282 2021-11-21 JFK DOH Qatar Airways 704 Airbus 350-1000 Business
+283 2021-11-22 DOH MLE Qatar Airways 674 Boeing 777-300 Business
+284 2021-11-27 MLE IST Turkish Airlines 731 Boeing 777-300 Business
+285 2021-11-28 IST JFK Turkish Airlines 11 Boeing 777-300 Business
+286 2022-01-14 JFK SLC JetBlue 71 Airbus 320 Economy
+287 2022-01-18 SLC JFK JetBlue 72 Airbus 320 Economy
+288 2022-02-19 LGA DEN United Airlines 2628 Airbus 320
+289 2022-02-19 DEN GJT United Airlines 5488 CRJ-200 Economy
+290 2022-02-27 MTJ DFW American Airlines 665 Boeing 737-800 Economy
+291 2022-02-27 DFW LGA American Airlines 1726 Boeing 737-800 Economy
+292 2022-03-18 EWR DEN United Airlines 2444 Boeing 757-200
+293 2022-03-20 DEN JFK JetBlue 98 Airbus 320 Economy
+294 2022-04-09 EWR BNA United Airlines 3415 Embraer 170
+295 2022-04-17 MEM EWR United Airlines 3712 Embraer 175 First
+296 2022-05-27 EWR SFO United Airlines 395 Boeing 777-200 Business
+297 2022-05-30 ACV SFO United Airlines 4655 Embraer 175 First
+298 2022-05-30 SFO EWR United Airlines 213 Boeing 777-200 Business
+299 2022-06-17 LGA MCI American Airlines 4592 Embraer 175 First
+300 2022-06-20 MCI LGA Southwest Airlines 263 Boeing 737-800 Economy
+301 2022-06-28 EWR LHR United Airlines 934 Boeing 767-300
+302 2022-07-03 LHR JFK Virgin Atlantic 25 Airbus 350-1000 Business
+303 2022-07-22 JFK BOG Avianca 211 Airbus 319 Business
+304 2022-07-22 BOG GYE Avianca 123 Airbus 320 Business
+305 2022-07-27 CUE UIO Avianca 1605 Airbus 320 Business
+306 2022-07-28 UIO GYE Avianca 1638 Airbus 320 Business
+307 2022-07-28 GYE GPS Avianca 1638 Airbus 320 Business
+308 2022-08-03 GPS GYE Avianca 1633 Airbus 320 Business
+309 2022-08-03 GYE BOG Avianca 8382 Airbus 320 Business
+310 2022-08-03 BOG JFK Avianca 20 Airbus 320neo Business
+311 2022-08-10 JFK WAW LOT 27 Boeing 787-8 Business
+312 2022-08-11 WAW EVN LOT 1727 Boeing 787-8 Business
+313 2022-08-19 EVN FRA Lufthansa 1561 Airbus 320 Economy
+314 2022-08-19 FRA BOS Lufthansa 420 Boeing 747-400 Business
+315 2022-08-31 LGA ILM American Airlines 4792 Embraer 175 Economy
+316 2022-09-04 ILM LGA Delta Airlines 4727 CRJ-900
+317 2022-09-24 EWR SEA United Airlines 1969 Boeing 737-700
+318 2022-09-27 SEA EWR United Airlines 2092 Boeing 737-800
+319 2022-10-07 EWR SFO United Airlines 1257 Boeing 757-200
+320 2022-10-10 SFO EWR United Airlines 2059 Boeing 777-300 Business
+321 2022-11-11 LGA ORD United Airlines 1878 Airbus 319
+322 2022-11-13 MDW LGA Southwest Airlines 1956 Boeing 737-800 Economy
+323 2022-11-19 JFK LAX Delta Airlines 351 Boeing 767-300 Business
+324 2022-11-20 LAX PPT Air France 78 Boeing 777-200 Business
+325 2022-11-26 PPT LAX Air Tahiti Nui 102 Boeing 787-9 Business
+326 2022-11-27 LAX JFK American Airlines 24 Airbus 321 Business
+327 2022-12-23 JFK DOH American Airlines 120 Boeing 777-200 Business
+328 2022-12-24 DOH AUH Qatar Airways 1040 Airbus 320 Economy
+329 2022-12-27 DXB MCT Oman Air 610 Boeing 737 MAX 8 Business
+330 2023-01-02 MCT DOH Qatar Airways 1149 Boeing 777-200 First
+331 2023-01-02 DOH JFK Qatar Airways 705 Boeing 777-200 Business
+332 2023-01-13 LGA DEN United Airlines 2466 Boeing 737-800
+333 2023-01-16 DEN LGA Southwest Airlines 1340 Boeing 737-700 Economy
+334 2023-02-18 LGA YYZ Air Canada 8983 CRJ-900 Economy
+335 2023-02-18 YYZ YYC Air Canada 145 Boeing 787-8 Economy
+336 2023-02-26 YYC YYZ Air Canada 136 Airbus 321 Economy
+337 2023-02-26 YYZ LGA Air Canada 8996 Embraer 175 Economy
+338 2023-03-16 LGA DEN United Airlines 2466 Boeing 737-800
+339 2023-03-19 DEN JFK JetBlue 98 Airbus 320 Economy
+340 2023-03-31 JFK GUA JetBlue 1328 Airbus 321neo Economy
+341 2023-04-06 GUA FRS TAG Airlines 160 ATR 72 Economy
+342 2023-04-08 GUA JFK Avianca 652 Airbus 320 Business
+343 2023-05-26 JFK SLC JetBlue 71 Airbus 320 Economy
+344 2023-05-29 SLC JFK JetBlue 72 Airbus 320 Economy
+345 2023-06-28 JFK LHR Virgin Atlantic 138 Airbus 350-1000 Economy
+346 2023-07-01 LHR DUB Aer Lingus 159 Airbus 320 Economy
+347 2023-07-13 SNN EWR United Airlines 977 Boeing 757-200
+348 2023-07-21 JFK GRU LATAM 8181 Boeing 787-9 Business
+349 2023-07-22 GRU SLZ LATAM 3292 Airbus 321 Economy
+350 2023-07-25 SLZ BSB LATAM 3805 Airbus 320 Economy
+351 2023-07-25 BSB SDU LATAM 3788 Airbus 319 Economy
+352 2023-07-28 SDU BSB Azul Linhas Aéreas Brasileiras 4796 Airbus 320neo Economy
+353 2023-07-28 BSB CGB Azul Linhas Aéreas Brasileiras 4897 Embraer 195 Economy
+354 2023-08-01 CGB GRU Azul Linhas Aéreas Brasileiras 2963 Airbus 320neo Economy
+355 2023-08-02 GRU EZE SWISS 92 Boeing 777-300 First
+356 2023-08-07 AEP GRU LATAM 8141 Airbus 320 Economy
+357 2023-08-08 GRU JFK LATAM 8180 Boeing 787-9 Business
+358 2023-08-26 JFK DTW JetBlue 219 Embraer 190 Economy
+359 2023-08-28 DTW LGA American Airlines 4361 Embraer 175 Economy
+360 2023-08-31 HPN CHS Breeze Airways 251 Embraer 195 Economy
+361 2023-09-04 CHS HPN JetBlue 2648 Airbus 320 Economy
+362 2023-09-22 LGA SDF American Airlines 4616 Embraer 175 Economy
+363 2023-09-25 CVG LGA Delta Airlines 5069 CRJ-900 Economy
+364 2023-11-09 JFK AUS JetBlue 1295 Airbus 320 Economy
+365 2023-11-12 AUS JFK JetBlue 694 Airbus 321neo Economy
+366 2023-11-22 JFK PLS JetBlue 255 Airbus 321 Economy
+367 2023-11-23 PLS XSC InterCaribbean Airways 161 DHC-6 Twin Otter Economy
+368 2023-11-27 XSC PLS InterCaribbean Airways 122 DHC-6 Twin Otter Economy
+369 2023-11-27 PLS JFK JetBlue 356 Airbus 321 Economy
+370 2023-12-25 BOS HKG Cathay Pacific 811 Airbus 350-1000 Business
+371 2023-12-26 HKG MNL Cathay Pacific 903 Airbus 350-1000 Business
+372 2023-12-28 MNL USU Cebgo 6043 ATR 72 Economy
+373 2023-12-31 USU MNL Cebgo 6044 ATR 72 Economy
+374 2024-01-01 MNL CEB Cebu Pacific 583 Airbus 320 Economy
+375 2024-01-03 CEB SIN Singapore Airlines 901 Airbus 350-900 Business
+376 2024-01-05 SIN IST Singapore Airlines 392 Airbus 350-900 Business
+377 2024-01-07 IST BEG Turkish Airlines 1081 Boeing 737-800 Business
+378 2024-01-07 BEG JFK Air Serbia 500 Airbus 330-200 Business
+379 2024-01-12 LGA DEN United Airlines 1437 Airbus 319
+380 2024-01-15 DEN LGA Southwest Airlines 446 Boeing 737-800 Economy
+381 2024-02-17 EWR PDX United Airlines 2107 Boeing 737-900
+382 2024-02-24 PDX EWR United Airlines 498 Boeing 737 MAX 8
+383 2024-03-23 EWR SFO United Airlines 1250 Boeing 777-300
+384 2024-03-23 SFO BIH United Airlines 4730 CRJ-700
+385 2024-03-31 LAX EWR United Airlines 1731 Boeing 787-9
+386 2024-04-19 JFK PDL Azores Airlines 246 Airbus 321neo Economy
+387 2024-04-23 PDL JFK Azores Airlines 247 Airbus 321neo Business
+388 2024-05-24 JFK SAN Alaska Airlines 25 Boeing 737-800 Economy
+389 2024-05-27 SAN JFK JetBlue 1190 Airbus 321 Business
+390 2024-06-26 JFK BRU Brussels Airlines 502 Airbus 330-300 Business
+391 2024-06-27 BRU BCN Brussels Airlines 3703 Airbus 320 Business
+392 2024-07-03 MAD LIS TAP Air Portugal 1013 Airbus 320 Economy
+393 2024-07-09 LIS EWR United Airlines 65 Boeing 787-10 Economy
+394 2024-08-12 JFK CDG Air France 1 Boeing 777-300 Business
+395 2024-08-13 CDG BGO Air France 1252 Airbus 220-300 Business
+396 2024-08-16 OSL EVE Norwegian Air Shuttle 364 Boeing 737-800 Economy
+397 2024-08-19 EVE OSL SAS 4095 Airbus 320neo Economy
+398 2024-08-19 OSL CPH SAS 1475 Airbus 320neo Economy
+399 2024-08-22 CPH FAE Atlantic Airways 459 Airbus 320neo Economy
+400 2024-08-25 FAE KEF Icelandair 301 Dash 8-Q400 Economy
+401 2024-08-25 KEF JFK Icelandair 615 Boeing 737 MAX 9 Business
+402 2024-08-29 LGA ATL Delta Airlines 968 Airbus 321 Economy
+403 2024-08-29 ATL ECP Delta Airlines 2494 Boeing 737-800 Economy
+404 2024-09-02 ECP STL Southwest Airlines 1698 Boeing 737-800 Economy
+405 2024-09-02 STL LGA Southwest Airlines 1771 Boeing 737-800 Economy
+406 2024-11-07 JFK MEX Aeromexico 403 Boeing 737 MAX 8
+407 2024-11-08 MEX OAX Aeromexico 1054 Boeing 737-800 Economy
+408 2024-11-11 OAX DFW American Airlines 2468 Airbus 320 Economy
+409 2024-11-11 DFW LGA American Airlines 1726 Boeing 737-800 Economy
+410 2024-11-26 JFK MIA JetBlue 1893 Airbus 220-300 Economy
+411 2024-11-27 MIA GCM Cayman Airways 105 Boeing 737 MAX 8 Economy
+412 2024-12-01 GCM JFK Cayman Airways 792 Boeing 737 MAX 8 Economy
+413 2024-12-20 JFK IST Turkish Airlines 4 Airbus 330-300 Business
+414 2024-12-21 IST DXB Turkish Airlines 764 Airbus 330-300 Business
+415 2024-12-22 AUH CMB Air Arabia Abu Dhabi 708 Airbus 320 Economy
+416 2024-12-27 CMB AUH Etihad Airways 393 Airbus 321 Economy
+417 2024-12-31 AUH SKD Wizz Air Abu Dhabi 7163 Airbus 321 Economy
+418 2025-01-04 SKD IST Turkish Airlines 373 Airbus 321neo Business
+419 2025-01-04 IST AMS Turkish Airlines 1959 Airbus 321 Business
+420 2025-01-05 AMS JFK KLM 643 Boeing 787-10 Business
+421 2025-01-17 JFK SLC Delta Airlines 887 Airbus 321neo Economy
+422 2025-01-20 SLC JFK Delta Airlines 697 Airbus 321neo Economy
+423 2025-02-16 EWR JAC United Airlines 2395 Boeing 737-700
+424 2025-02-23 SUN SEA Alaska Airlines 2345 Embraer 175 Economy
+425 2025-02-23 SEA JFK Alaska Airlines 16 Boeing 737 MAX 9 Economy
+426 2025-03-20 LGA DEN United Airlines 772 Boeing 737 MAX 8
+427 2025-03-23 DEN LGA Southwest Airlines 1656 Boeing 737 MAX 8 Economy
+428 2025-04-11 JFK FRA Condor 2017 Airbus 330-900 Business
+429 2025-04-12 FRA MLA Lufthansa 1310 Airbus 321 Economy
+430 2025-04-16 MLA BGY Ryanair 7325 Boeing 737-800 Economy
+431 2025-04-20 MXP JFK Emirates 205 Airbus 380 First
+432 2025-06-25 JFK SCL LATAM 533 Boeing 787-8 Business
+433 2025-07-05 SCL MIA LATAM 502 Boeing 787-8 Business
+434 2025-07-06 MIA LGA Delta Airlines 2346 Boeing 737-800 Economy
+435 2025-08-16 EWR ATL Frontier Airlines 1157 Airbus 320neo Economy
+436 2025-08-19 ATL EWR Frontier Airlines 4602 Airbus 320neo Economy
+437 2025-08-28 JFK JAX JetBlue 1677 Airbus 220-300 Economy
+438 2025-09-01 JAX EWR United Airlines 3681 Embraer 175 Economy
+439 2025-11-07 LGA DFW American Airlines 2997 Boeing 737-800 Economy
+440 2025-11-07 DFW MAF American Airlines 4273 Embraer 175 Economy
+441 2025-11-11 MAF DFW American Airlines 4124 Embraer 170 Economy
+442 2025-11-11 DFW LGA American Airlines 2117 Boeing 737-800 Economy
+443 2025-11-25 EWR MIA American Airlines 1708 Boeing 737 MAX 8 Economy
+444 2025-11-26 MIA SKB American Airlines 3084 Airbus 321 Economy
+445 2025-11-30 SKB JFK JetBlue 297 Airbus 320 Economy
+446 2025-12-18 EWR ATH Emirates 210 Boeing 777-300 Business
+447 2025-12-30 ATH AMS KLM 1956 Boeing 737-800 Economy
+448 2026-01-04 AMS BOS JetBlue 32 Airbus 321neo Business
+449 2026-01-04 BOS JFK JetBlue 1017 Airbus 220-300 Economy
+450 2026-01-16 EWR SLC United Airlines 2693 Boeing 737 MAX 9
+451 2026-01-20 SLC EWR United Airlines 1274 Boeing 737 MAX 9
+452 2026-01-30 LGA TPA JetBlue 47 Airbus 320 Economy
+453 2026-02-01 TPA LGA Delta Airlines 2404 Boeing 737-900 Economy
+454 2026-02-13 LGA IAH United Airlines 592 Boeing 737-800
+455 2026-02-13 IAH ABQ United Airlines 2860 Boeing 737 MAX 8
+456 2026-02-24 ABQ MDW Southwest Airlines 3997 Boeing 737-800 Economy
+457 2026-02-24 MDW LGA Southwest Airlines 1364 Boeing 737-800 Economy
+458 2026-03-27 JFK RNO JetBlue 2181 Airbus 220-330 Economy
+459 2026-04-05 SFO JFK American Airlines 234 Airbus 321 Business
+460 2026-04-17 LGA OMA Delta Airlines 5127 CRJ-900 Economy
+461 2026-04-19 OMA LGA Delta Airlines 5102 CRJ-900 Economy
+462 2026-06-25 EWR AMS United Airlines 70 Boeing 777-200 Economy
+463 2026-07-04 PRG JFK Delta Airlines 79 Boeing 767-300 Business
+464 2026-07-14 EWR HND United Airlines 131 Boeing 777-200 Business
+465 2026-07-16 HND HKG All Nippon Airways 813 Boeing 787-8 Business
+466 2026-07-18 HKG BKK Thai Airways 601 Boeing 777-300 Business
+467 2026-07-18 BKK RGN Thai Airways 303 Airbus 321neo Business
+468 2026-07-20 RGN KMG China Eastern Airlines 2032 Boeing 737-800 Economy
+469 2026-07-24 DLU SHA China Eastern Airlines 9731 Boeing 737-700 Economy
+470 2026-07-26 PVG SGN Vietnam Airlines 525 Airbus 350-900 Business
+471 2026-07-27 SGN PER Vietnam Airlines 791 Boeing 787-9 Business
+472 2026-07-29 PER DRW Virgin Australia 1437 Boeing 737-800 Economy
+473 2026-08-01 DRW SYD Virgin Australia 1350 Boeing 737-800 Economy
+474 2026-08-03 SYD HBA Virgin Australia 1536 Boeing 737-700 Economy
+475 2026-08-05 HBA MEL Virgin Australia 1335 Boeing 737-800 Economy
+476 2026-08-09 MEL NAN Fiji Airways 934 Airbus 350-900 Business
+477 2026-08-12 NAN LAX Fiji Airways 810 Airbus 350-900 Business
+478 2026-08-12 LAX JFK JetBlue 824 Airbus 321 Business
+479 2026-11-25 JFK MBJ JetBlue 479 Airbus 321neo Economy

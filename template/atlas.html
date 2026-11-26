@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{NAME}} &middot; Flight Atlas</title>
+<meta name="description" content="{{NAME}}'s flights on a zoomable world map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: aeronautical-chart map as the main surface, logbook panel on the right (stacks below on phones). */
+:root {
+  --bg: #e9eef1;
+  --panel: #ffffff;
+  --ink: #142029;
+  --muted: #5a6a77;
+  --line: #d2dbe1;
+  --ocean: #d6e4ec;
+  --land: #f7f9f8;
+  --land-hover: #e8eef0;
+  --border: #b4c3cd;
+  --grat: #c5d6e0;
+  --route: #b5106f;          /* sectional-chart magenta */
+  --airport: #1b5aa6;        /* sectional-chart blue */
+  --accent: #b5106f;
+  --accent-ink: #ffffff;
+  --chip: #f1f4f6;
+  --danger: #b3261e;
+  --ok: #1f7a4d;
+  --shadow: 0 1px 2px rgba(20,32,41,.06), 0 4px 16px rgba(20,32,41,.06);
+  --f-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1218; --panel: #111c25; --ink: #e2ebf0; --muted: #8b9ba8; --line: #22323f;
+    --ocean: #0d1a24; --land: #1a2a37; --land-hover: #22374a; --border: #31475a; --grat: #152836;
+    --route: #ff5cb8; --airport: #74b6ff; --accent: #ff5cb8; --accent-ink: #1a0712;
+    --chip: #182733; --danger: #ff8a80; --ok: #6fd3a0;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1218; --panel: #111c25; --ink: #e2ebf0; --muted: #8b9ba8; --line: #22323f;
+  --ocean: #0d1a24; --land: #1a2a37; --land-hover: #22374a; --border: #31475a; --grat: #152836;
+  --route: #ff5cb8; --airport: #74b6ff; --accent: #ff5cb8; --accent-ink: #1a0712;
+  --chip: #182733; --danger: #ff8a80; --ok: #6fd3a0;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+html, body { min-height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.45; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--f-mono); }
+
+.app {
+  display: grid; grid-template-rows: auto 1fr; gap: 12px;
+  padding-block: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  box-sizing: border-box;
+}
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand h1 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 30px; letter-spacing: .02em; text-transform: uppercase; line-height: 1; }
+.brand h1 span { color: var(--accent); }
+.save { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.save::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.save[data-state="saved"]::before { background: var(--ok); }
+.save[data-state="saving"]::before { background: var(--accent); }
+.save[data-state="error"]::before { background: var(--danger); }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-left: auto; }
+.stat { display: grid; }
+.stat b { font-family: var(--f-display); font-weight: 600; font-size: 26px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stat small { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.unit-btn { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 2px 8px; font-size: 12px; font-family: var(--f-mono); align-self: center; }
+
+/* Main layout */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.mapwrap { position: relative; height: 72svh; min-height: 420px; min-width: 0; border-radius: 10px; overflow: hidden; background: var(--ocean); border: 1px solid var(--line); }
+#map { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#map:active { cursor: grabbing; }
+
+.regions { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.regions::-webkit-scrollbar { display: none; }
+.regions button {
+  flex: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500; box-shadow: var(--shadow);
+}
+.regions button:hover { border-color: var(--accent); }
+.regions button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.zoomctl { position: absolute; right: 10px; bottom: 10px; display: grid; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; }
+.zoomctl button { width: 36px; height: 34px; border: 0; background: transparent; font-size: 18px; line-height: 1; }
+.zoomctl button + button { border-top: 1px solid var(--line); }
+.zoomctl button:hover { background: var(--chip); }
+
+.readout { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 80px); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; box-shadow: var(--shadow); }
+.readout h2 { margin: 0; font-family: var(--f-display); font-size: 20px; font-weight: 600; letter-spacing: .02em; line-height: 1.1; }
+.readout p { margin: 2px 0 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hint { font-size: 12px; color: var(--muted); }
+
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12.5px; padding: 6px 9px; border-radius: 6px; max-width: 260px; z-index: 5; line-height: 1.35; }
+.tip b { font-family: var(--f-mono); }
+
+/* Map layers */
+.sphere { fill: var(--ocean); }
+.grat { fill: none; stroke: var(--grat); stroke-width: .6; vector-effect: non-scaling-stroke; }
+.country { fill: var(--land); stroke: none; cursor: pointer; }
+.country:hover { fill: var(--land-hover); }
+.country.sel { fill: var(--land-hover); }
+.borders { fill: none; stroke: var(--border); stroke-width: .7; vector-effect: non-scaling-stroke; pointer-events: none; }
+.route { fill: none; stroke: var(--route); stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .85; }
+.route.dim { opacity: .14; }
+.route-hit { fill: none; stroke: transparent; stroke-width: 12; vector-effect: non-scaling-stroke; cursor: pointer; }
+.ap { fill: var(--panel); stroke: var(--airport); vector-effect: non-scaling-stroke; stroke-width: 2; cursor: pointer; }
+.ap.dim { opacity: .3; }
+.aplabel.dim { opacity: .45; }
+.ap.on { fill: var(--airport); }
+.aplabel { font-family: var(--f-mono); font-weight: 700; fill: var(--airport); paint-order: stroke; stroke: var(--land); stroke-linejoin: round; pointer-events: none; }
+
+/* Panel */
+.panel { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px 28px; align-items: start; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.panel h3 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 18px; text-transform: uppercase; letter-spacing: .06em; }
+.note { background: var(--chip); border-radius: 8px; padding: 10px 12px; font-size: 13.5px; display: grid; gap: 8px; }
+.note p { margin: 0; }
+
+form.add { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field { display: grid; gap: 3px; position: relative; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.field input, .field select { width: 100%; box-sizing: border-box; border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 7px 9px; min-width: 0; }
+.field input.code { font-family: var(--f-mono); text-transform: uppercase; font-weight: 500; }
+.suggest { position: absolute; top: 100%; left: 0; width: min(300px, 80vw); z-index: 20; margin: 4px 0 0; padding: 4px; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+.field:nth-child(odd) .suggest { left: auto; right: 0; }
+.field:nth-child(2) .suggest, .field:nth-child(3) .suggest { left: 0; right: auto; }
+.suggest li { display: grid; grid-template-columns: 40px 1fr; gap: 6px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.suggest li b { font-family: var(--f-mono); color: var(--airport); }
+.suggest li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.suggest li[aria-selected="true"], .suggest li:hover { background: var(--chip); }
+.btn { border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+.form-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.err { color: var(--danger); font-size: 13px; }
+
+.list-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.list-head .count { color: var(--muted); font-size: 13px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 12.5px; }
+.chip button { border: 0; background: transparent; padding: 0 6px; font-size: 14px; color: var(--muted); }
+ol.flights { list-style: none; margin: 0; padding: 0; display: grid; }
+ol.flights li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+.f-route { font-family: var(--f-mono); font-weight: 700; font-size: 16px; letter-spacing: .02em; }
+.f-route .arrow { color: var(--accent); padding: 0 4px; font-weight: 500; }
+.f-meta { grid-column: 1; font-size: 12.5px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f-right { grid-row: 1 / span 2; grid-column: 2; display: grid; justify-items: end; align-content: center; gap: 2px; }
+.f-dist { font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.f-del { border: 0; background: transparent; color: var(--muted); font-size: 12px; padding: 2px 4px; border-radius: 4px; }
+.f-del:hover { color: var(--danger); }
+.f-del.confirm { color: var(--accent-ink); background: var(--danger); }
+.empty { color: var(--muted); font-size: 13.5px; padding: 8px 0; }
+details { border-top: 1px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+details .io { display: grid; gap: 8px; margin-top: 8px; }
+details textarea { width: 100%; box-sizing: border-box; min-height: 110px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 8px; font-family: var(--f-mono); font-size: 12px; resize: vertical; }
+
+.col-add, .col-log { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.col-add { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+ol.flights { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); column-gap: 24px; }
+
+/* Top ten */
+.tops { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
+.tops-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.tops-head h3 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 18px; text-transform: uppercase; letter-spacing: .06em; }
+.tops-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px 28px; }
+.top h4 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.top ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.top li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto 44px; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 5px; position: relative; font-size: 13.5px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.top li:hover { background: var(--chip); }
+.top li .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--accent); opacity: .55; border-radius: 2px; }
+.top .rk { color: var(--muted); font-size: 12px; text-align: right; }
+.top .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top .nm b { font-family: var(--f-mono); font-weight: 700; color: var(--airport); margin-right: 6px; }
+.top .ct { font-weight: 600; text-align: right; }
+.top .pc { color: var(--muted); font-size: 12px; text-align: right; }
+.top .none { color: var(--muted); font-size: 13px; padding: 4px 6px; cursor: default; display: block; }
+@media (max-width: 900px) {
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .col-add { position: static; }
+}
+@media (max-width: 820px) {
+  .mapwrap { height: 62svh; min-height: 340px; }
+  .stats { margin-left: 0; gap: 6px 18px; }
+  .stat b { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* standalone page reset + public read-only mode */
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+[hidden] { display: none !important; }
+.who { font-family: var(--f-body); font-size: 15px; font-weight: 600; color: var(--muted); }
+.who a { color: inherit; text-decoration: none; }
+.who a:hover { color: var(--accent); }
+.readonly .col-add, .readonly .f-del, .readonly .save, .readonly #exampleNote { display: none !important; }
+.readonly .panel { grid-template-columns: minmax(0, 1fr); }
+</style>
+</head>
+<body class="readonly">
+
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>Flight <span>Atlas</span></h1>
+      <span class="who"><a href="../">{{NAME}}</a></span>
+      <span class="save" id="saveState" data-state="idle">Loading&#x2026;</span>
+    </div>
+    <div class="stats" id="stats">
+      <div class="stat"><b id="sFlights">&#x2013;</b><small>Flights</small></div>
+      <div class="stat"><b id="sDist">&#x2013;</b><small id="sDistLabel">Kilometres</small></div>
+      <div class="stat"><b id="sEarth">&#x2013;</b><small>Around Earth</small></div>
+      <div class="stat"><b id="sAirports">&#x2013;</b><small>Airports</small></div>
+      <div class="stat"><b id="sCountries">&#x2013;</b><small>Countries</small></div>
+      <div class="stat"><b id="sAirlines">&#x2013;</b><small>Airlines</small></div>
+      <button class="unit-btn" id="unitBtn" type="button" aria-label="Switch distance units">km / mi</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="mapwrap" id="mapwrap" aria-label="Flight map">
+      <svg id="map" role="img" aria-label="World map of logged flights"></svg>
+      <div class="regions" id="regions" role="toolbar" aria-label="Zoom to region"></div>
+      <div class="readout" id="readout">
+        <h2 id="roTitle">World</h2>
+        <p id="roBody">Loading map&#x2026;</p>
+      </div>
+      <div class="zoomctl">
+        <button type="button" id="zIn" aria-label="Zoom in">+</button>
+        <button type="button" id="zOut" aria-label="Zoom out">&#x2212;</button>
+        <button type="button" id="zReset" aria-label="Show whole world">&#x2302;</button>
+      </div>
+      <div class="tip" id="tip" hidden></div>
+    </section>
+
+    <section class="tops" aria-label="Top ten">
+      <div class="tops-head"><h3>Top ten</h3><span class="hint" id="topsScope">All flights</span></div>
+      <div class="tops-grid">
+        <div class="top"><h4>Airports</h4><ol id="topAirports"></ol></div>
+        <div class="top"><h4>Airlines</h4><ol id="topAirlines"></ol></div>
+        <div class="top"><h4>Aircraft</h4><ol id="topAircraft"></ol></div>
+        <div class="top"><h4>Routes</h4><ol id="topRoutes"></ol></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Logbook">
+      <div class="col-add">
+      <div class="note" id="exampleNote" hidden>
+        <p>The flights below are examples so you can see how the map works. Add your own, then clear the examples.</p>
+        <div><button type="button" class="btn ghost small" id="clearEx">Clear examples</button></div>
+      </div>
+
+      <h3>Log a flight</h3>
+      <form class="add" id="addForm" autocomplete="off" novalidate>
+        <div class="field"><label for="fDate">Date</label><input id="fDate" type="date" required></div>
+        <div class="field"><label for="fClass">Class</label>
+          <select id="fClass"><option>Economy</option><option>Premium</option><option>Business</option><option>First</option></select></div>
+        <div class="field"><label for="fFrom">From</label><input id="fFrom" class="code" placeholder="JFK or city" required><ul class="suggest" id="sugFrom" role="listbox" hidden></ul></div>
+        <div class="field"><label for="fTo">To</label><input id="fTo" class="code" placeholder="LHR or city" required><ul class="suggest" id="sugTo" role="listbox" hidden></ul></div>
+        <div class="field"><label for="fAirline">Airline</label><input id="fAirline" placeholder="British Airways"></div>
+        <div class="field"><label for="fNo">Flight no.</label><input id="fNo" class="code" placeholder="BA178"></div>
+        <div class="form-row"><button class="btn" type="submit">Add flight</button><span class="err" id="formErr" role="alert"></span></div>
+      </form>
+
+      <details>
+        <summary>Import or export</summary>
+        <div class="io">
+          <p class="hint">One flight per line: <span class="mono">date,from,to,airline,flight,class</span>. Example: <span class="mono">2024-05-02,BOS,LIS,TAP,TP218,Economy</span></p>
+          <textarea id="ioText" aria-label="Flights as CSV"></textarea>
+          <div class="form-row">
+            <button type="button" class="btn small" id="importBtn">Import lines</button>
+            <button type="button" class="btn ghost small" id="exportBtn">Show my flights as CSV</button>
+            <button type="button" class="btn ghost small" id="copyBtn">Copy</button>
+            <span class="hint" id="ioMsg" role="status"></span>
+          </div>
+        </div>
+      </details>
+      </div>
+      <div class="col-log">
+      <div class="list-head">
+        <h3>Logbook</h3><span class="count" id="listCount"></span>
+        <span class="chip" id="filterChip" hidden><span id="filterLabel"></span><button type="button" id="filterClear" aria-label="Clear filter">&#xd7;</button></span>
+      </div>
+      <ol class="flights" id="flightList"></ol>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+(() => {
+const $ = (s) => document.querySelector(s);
+const EARTH_KM = 40075, KM_TO_MI = 0.621371;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+
+const REGIONS = [
+  { id: 'world', name: 'World' },
+  { id: 'mine', name: 'All flights' },
+  { id: 'na', name: 'North America', box: [-170, 7, -50, 72] },
+  { id: 'ca', name: 'Central America & Caribbean', box: [-118, 5, -58, 33] },
+  { id: 'sa', name: 'South America', box: [-82, -56, -34, 13] },
+  { id: 'eu', name: 'Europe', box: [-25, 34, 45, 71] },
+  { id: 'me', name: 'Middle East', box: [25, 12, 63, 42] },
+  { id: 'af', name: 'Africa', box: [-20, -36, 52, 38] },
+  { id: 'sas', name: 'South Asia', box: [60, 5, 98, 37] },
+  { id: 'eas', name: 'East Asia', box: [95, 18, 150, 55] },
+  { id: 'sea', name: 'Southeast Asia', box: [92, -11, 142, 24] },
+  { id: 'oc', name: 'Oceania', box: [110, -48, 180, 0] },
+];
+
+let AP = new Map(), CN = {}, AP_LIST = [];
+let flights = [];
+let units = store.get('flightatlas.units') === 'mi' ? 'mi' : 'km';
+let filter = null;          // {label, test(f)}
+let selectedCountry = null;
+let K = 1;
+
+/* ---------- helpers ---------- */
+function gcd(a, b) {
+  const t = Math.PI / 180, dLat = (b.lat - a.lat) * t, dLon = (b.lon - a.lon) * t;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+const distOf = (f) => { const a = AP.get(f.from), b = AP.get(f.to); return a && b ? gcd(a, b) : 0; };
+const fmtDist = (km) => Math.round(units === 'mi' ? km * KM_TO_MI : km).toLocaleString() + (units === 'mi' ? ' mi' : ' km');
+const fmtNum = (n) => Math.round(n).toLocaleString();
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const today = () => new Date().toISOString().slice(0, 10);
+const plural = (n, w) => `${fmtNum(n)} ${w}${n === 1 ? '' : 's'}`;
+
+/* ---------- saving ---------- */
+const saveEl = $('#saveState');
+function setSave(state, text) { saveEl.dataset.state = state; saveEl.textContent = text; }
+let artifactApi, readOnly = false, saveTimer = null, retried = false;
+const apiReady = Promise.resolve(null);  // public site: read-only, flights come from flights.json
+apiReady.then((a) => { artifactApi = a; if (!a) setSave('idle', 'Saved in this browser only'); });
+
+function serialize() { return JSON.stringify({ version: 1, flights }, null, 0); }
+function scheduleSave() {
+  store.set('flightatlas.local', serialize());
+  if (readOnly) return;
+  setSave('saving', 'Saving\u2026');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(doSave, 1500);
+}
+async function doSave() {
+  const api = await apiReady;
+  if (!api) { setSave('idle', 'Saved in this browser only'); return; }
+  try {
+    await api.publish({ 'flights.json': { content: serialize(), contentType: 'application/json' } });
+    retried = false;
+    setSave('saved', 'Saved');
+  } catch (e) {
+    const c = e && e.code;
+    if (['not_writer', 'not_granted', 'capability_disabled', 'consent_required', 'not_declared', 'capability_removed'].includes(c)) {
+      readOnly = true; setSave('idle', 'View only \u00b7 changes stay in this browser');
+    } else if (c === 'conflict') {
+      setSave('idle', 'Newer version saved elsewhere \u00b7 reloading');
+    } else if ((c === 'upstream_error' || c === 'rate_limited' || !c) && !retried) {
+      retried = true; setSave('saving', 'Retrying save\u2026');
+      saveTimer = setTimeout(doSave, c === 'rate_limited' ? 10000 : 2000 + Math.random() * 2000);
+    } else {
+      setSave('error', 'Not saved \u00b7 use Export to keep a copy');
+    }
+  }
+}
+
+/* ---------- map ---------- */
+const svg = d3.select('#map');
+const root = svg.append('g');
+const gBase = root.append('g');
+const gRoutes = root.append('g');
+const gHits = root.append('g');
+const gAps = root.append('g');
+const gLabels = root.append('g');
+const projection = d3.geoNaturalEarth1();
+const path = d3.geoPath(projection);
+let W = 800, H = 500, countries = [], borders = null;
+const tip = $('#tip'), wrap = $('#mapwrap');
+
+const zoom = d3.zoom().scaleExtent([1, 90]).on('zoom', (e) => {
+  K = e.transform.k;
+  root.attr('transform', e.transform);
+  styleForZoom();
+  if (e.sourceEvent && e.sourceEvent.type !== 'dblclick') markRegion(null);
+});
+svg.call(zoom);
+
+function size() {
+  const r = svg.node().getBoundingClientRect();
+  W = Math.max(200, r.width); H = Math.max(200, r.height);
+  svg.attr('viewBox', `0 0 ${W} ${H}`);
+  projection.fitExtent([[6, 52], [W - 6, H - 6]], { type: 'Sphere' });
+  zoom.extent([[0, 0], [W, H]]).translateExtent([[-W * .1, -H * .1], [W * 1.1, H * 1.1]]);
+  drawBase(); drawFlights();
+}
+
+function drawBase() {
+  gBase.selectAll('*').remove();
+  gBase.append('path').attr('class', 'sphere').attr('d', path({ type: 'Sphere' }));
+  gBase.append('path').attr('class', 'grat').attr('d', path(d3.geoGraticule10()));
+  gBase.selectAll('path.country').data(countries).join('path')
+    .attr('class', (d) => 'country' + (d === selectedCountry ? ' sel' : ''))
+    .attr('d', path)
+    .on('click', (e, d) => selectCountry(d))
+    .on('mousemove', (e, d) => showTip(e, `<span></span>`, d.properties.name))
+    .on('mouseleave', hideTip);
+  if (borders) gBase.append('path').attr('class', 'borders').attr('d', path(borders));
+}
+
+function routesData() {
+  const m = new Map();
+  for (const f of flights) {
+    if (!AP.has(f.from) || !AP.has(f.to)) continue;
+    const key = [f.from, f.to].sort().join('-');
+    let r = m.get(key);
+    if (!r) { r = { key, a: f.from, b: f.to, n: 0, km: distOf(f), match: false }; m.set(key, r); }
+    r.n++;
+    if (!filter || filter.test(f)) r.match = true;
+  }
+  return [...m.values()].sort((x, y) => x.n - y.n);
+}
+function airportsData() {
+  const m = new Map();
+  for (const f of flights) for (const c of [f.from, f.to]) {
+    const a = AP.get(c); if (!a) continue;
+    let r = m.get(c); if (!r) { r = { ap: a, n: 0, match: false }; m.set(c, r); }
+    r.n++; if (!filter || filter.test(f)) r.match = true;
+  }
+  return [...m.values()].sort((x, y) => y.n - x.n);
+}
+const lineOf = (r) => ({ type: 'LineString', coordinates: [[AP.get(r.a).lon, AP.get(r.a).lat], [AP.get(r.b).lon, AP.get(r.b).lat]] });
+
+let apRows = [];
+function drawFlights() {
+  const routes = routesData();
+  gRoutes.selectAll('path').data(routes, (d) => d.key).join('path')
+    .attr('class', (d) => 'route' + (filter && !d.match ? ' dim' : ''))
+    .attr('stroke-width', (d) => 1.3 + Math.log2(d.n) * 1.1)
+    .attr('d', (d) => path(lineOf(d)));
+  gHits.selectAll('path').data(routes, (d) => d.key).join('path')
+    .attr('class', 'route-hit')
+    .attr('d', (d) => path(lineOf(d)))
+    .on('mousemove', (e, d) => showTip(e, null, null, `<b>${d.a} \u21c4 ${d.b}</b><br>${fmtDist(d.km)} \u00b7 ${plural(d.n, 'flight')}`))
+    .on('mouseleave', hideTip)
+    .on('click', (e, d) => setFilter(`${d.a} \u21c4 ${d.b}`, (f) => [f.from, f.to].sort().join('-') === d.key));
+  apRows = airportsData();
+  gAps.selectAll('circle').data(apRows, (d) => d.ap.code).join('circle')
+    .attr('class', (d) => 'ap' + (filter && !d.match ? ' dim' : '') + (filter && filter.ap === d.ap.code ? ' on' : ''))
+    .attr('cx', (d) => projection([d.ap.lon, d.ap.lat])[0])
+    .attr('cy', (d) => projection([d.ap.lon, d.ap.lat])[1])
+    .on('mousemove', (e, d) => showTip(e, null, null, `<b>${d.ap.code}</b> ${esc(d.ap.name)}<br>${esc(d.ap.city || '')}${d.ap.city ? ', ' : ''}${esc(CN[d.ap.cc] || d.ap.cc)} \u00b7 ${plural(d.n, 'visit')}`))
+    .on('mouseleave', hideTip)
+    .on('click', (e, d) => { e.stopPropagation(); const c = d.ap.code; setFilter(`${c} \u00b7 ${d.ap.city || d.ap.name}`, (f) => f.from === c || f.to === c, c); });
+  gLabels.selectAll('text').data(apRows, (d) => d.ap.code).join('text')
+    .attr('class', 'aplabel')
+    .text((d) => d.ap.code);
+  styleForZoom();
+}
+function styleForZoom() {
+  const k = K;
+  const rOf = (d) => 3 + Math.sqrt(d.n) * 1.3;          // dot radius in screen px
+  gAps.selectAll('circle').attr('r', (d) => rOf(d) / k);
+  // Greedy label placement in screen space: busiest airports (and those in the
+  // current filter) claim space first; a label is dropped if all four spots collide.
+  const order = apRows.slice().sort((x, y) => (filter ? (y.match - x.match) : 0) || y.n - x.n);
+  const placed = [], spot = new Map();
+  const CH = 6.8, LH = 13, PAD = 2;
+  for (const d of order) {
+    const [px, py] = projection([d.ap.lon, d.ap.lat]);
+    const sx = px * k, sy = py * k, r = rOf(d), w = d.ap.code.length * CH, g = r + 3;
+    const opts = [
+      { dx: g, dy: 4, anchor: 'start', box: [sx + g, sy - LH / 2, sx + g + w, sy + LH / 2] },
+      { dx: -g, dy: 4, anchor: 'end', box: [sx - g - w, sy - LH / 2, sx - g, sy + LH / 2] },
+      { dx: 0, dy: -g, anchor: 'middle', box: [sx - w / 2, sy - g - LH + 2, sx + w / 2, sy - g + 2] },
+      { dx: 0, dy: g + LH - 2, anchor: 'middle', box: [sx - w / 2, sy + g, sx + w / 2, sy + g + LH] },
+    ];
+    for (const o of opts) {
+      const [x0, y0, x1, y1] = o.box;
+      const hit = placed.some((p) => x0 < p[2] + PAD && x1 > p[0] - PAD && y0 < p[3] + PAD && y1 > p[1] - PAD);
+      if (!hit) { placed.push(o.box); spot.set(d.ap.code, { o, px, py }); break; }
+    }
+  }
+  gLabels.selectAll('text')
+    .attr('font-size', 11 / k)
+    .attr('stroke-width', 3 / k)
+    .each(function (d) {
+      const p = spot.get(d.ap.code), t = d3.select(this);
+      if (!p) { t.attr('display', 'none'); return; }
+      t.attr('display', null).attr('text-anchor', p.o.anchor)
+        .attr('x', p.px + p.o.dx / k).attr('y', p.py + p.o.dy / k)
+        .classed('dim', !!filter && !d.match);
+    });
+}
+
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function showTip(e, _h, plain, html) {
+  const r = wrap.getBoundingClientRect();
+  if (html) tip.innerHTML = html; else tip.textContent = plain;
+  tip.hidden = false;
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  tip.style.left = Math.min(r.width - tw - 6, x + 14) + 'px';
+  tip.style.top = (y + th + 20 > r.height ? y - th - 12 : y + 16) + 'px';
+}
+function hideTip() { tip.hidden = true; }
+
+/* ---------- zooming to places ---------- */
+function zoomToRect(x0, y0, x1, y1, maxK = 40) {
+  const dx = Math.max(1, x1 - x0), dy = Math.max(1, y1 - y0);
+  const k = Math.max(1, Math.min(maxK, 0.86 / Math.max(dx / W, dy / (H - 60))));
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 - 22 / k;
+  const t = d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-cx, -cy);
+  svg.transition().duration(reduced ? 0 : 850).ease(d3.easeCubicInOut).call(zoom.transform, t);
+}
+function boxToRect([w, s, e, n]) {
+  const pts = [];
+  for (let i = 0; i <= 24; i++) {
+    const lon = w + (e - w) * i / 24, lat = s + (n - s) * i / 24;
+    pts.push([lon, s], [lon, n], [w, lat], [e, lat]);
+  }
+  const xy = pts.map((p) => projection(p));
+  return [d3.min(xy, (p) => p[0]), d3.min(xy, (p) => p[1]), d3.max(xy, (p) => p[0]), d3.max(xy, (p) => p[1])];
+}
+const inBox = ([w, s, e, n]) => (a) => a.lon >= w && a.lon <= e && a.lat >= s && a.lat <= n;
+
+function regionStats(name, apTest) {
+  const touched = flights.filter((f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && apTest(a)) || (b && apTest(b)); });
+  const aps = new Set();
+  for (const f of touched) for (const c of [f.from, f.to]) { const a = AP.get(c); if (a && apTest(a)) aps.add(c); }
+  const km = d3.sum(touched, distOf);
+  $('#roTitle').textContent = name;
+  $('#roBody').textContent = touched.length
+    ? `${plural(touched.length, 'flight')} \u00b7 ${plural(aps.size, 'airport')} here \u00b7 ${fmtDist(km)}`
+    : 'No flights logged here yet';
+  return touched;
+}
+
+function markRegion(id) {
+  document.querySelectorAll('#regions button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+  if (id === null) { $('#roTitle').textContent = 'Custom view'; $('#roBody').textContent = 'Pick a region, or click a country to zoom to it'; }
+}
+function goRegion(id) {
+  const r = REGIONS.find((x) => x.id === id);
+  selectCountry(null, true);
+  markRegion(id);
+  if (id === 'world') {
+    svg.transition().duration(reduced ? 0 : 850).call(zoom.transform, d3.zoomIdentity);
+    clearFilter();
+    const s = totals();
+    $('#roTitle').textContent = 'World';
+    $('#roBody').textContent = s.n ? `${plural(s.n, 'flight')} \u00b7 ${plural(s.aps, 'airport')} \u00b7 ${fmtDist(s.km)}` : 'No flights logged yet';
+    return;
+  }
+  if (id === 'mine') {
+    const used = apRows.map((d) => d.ap);
+    if (!used.length) return goRegion('world');
+    const xy = used.map((a) => projection([a.lon, a.lat]));
+    zoomToRect(d3.min(xy, (p) => p[0]) - 20, d3.min(xy, (p) => p[1]) - 20, d3.max(xy, (p) => p[0]) + 20, d3.max(xy, (p) => p[1]) + 20);
+    clearFilter();
+    const s = totals();
+    $('#roTitle').textContent = 'All flights';
+    $('#roBody').textContent = `${plural(s.n, 'flight')} \u00b7 ${plural(s.aps, 'airport')} \u00b7 ${fmtDist(s.km)}`;
+    return;
+  }
+  zoomToRect(...boxToRect(r.box));
+  const test = inBox(r.box);
+  regionStats(r.name, test);
+  setFilter(r.name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true);
+}
+
+function selectCountry(feat, silent) {
+  selectedCountry = feat;
+  gBase.selectAll('path.country').classed('sel', (d) => d === feat);
+  if (!feat) return;
+  hideTip();
+  markRegion('');
+  // zoom to the largest polygon so countries spanning the date line still frame well
+  let target = feat;
+  if (feat.geometry.type === 'MultiPolygon') {
+    let best = null, bestA = -1;
+    for (const coords of feat.geometry.coordinates) {
+      const g = { type: 'Polygon', coordinates: coords }, a = d3.geoArea(g);
+      if (a > bestA) { bestA = a; best = g; }
+    }
+    target = best;
+  }
+  const [[x0, y0], [x1, y1]] = path.bounds(target);
+  zoomToRect(x0, y0, x1, y1, 60);
+  const name = feat.properties.name;
+  const test = (a) => d3.geoContains(feat, [a.lon, a.lat]);
+  regionStats(name, test);
+  setFilter(name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true);
+}
+
+/* ---------- filter + list ---------- */
+function setFilter(label, test, ap, fromRegion) {
+  filter = { label, test, ap, fromRegion };
+  $('#filterLabel').textContent = label;
+  $('#filterChip').hidden = false;
+  drawFlights(); renderList();
+}
+function clearFilter() {
+  filter = null; $('#filterChip').hidden = true; drawFlights(); renderList();
+}
+
+function totals() {
+  const aps = new Set(), cs = new Set(), al = new Set();
+  let km = 0;
+  for (const f of flights) {
+    km += distOf(f);
+    for (const c of [f.from, f.to]) { const a = AP.get(c); if (a) { aps.add(c); cs.add(a.cc === 'HK' || a.cc === 'MO' ? 'CN' : a.cc); } }
+    if (f.airline) al.add(f.airline.trim().toLowerCase());
+  }
+  return { n: flights.length, km, aps: aps.size, cs: cs.size, al: al.size };
+}
+function renderStats() {
+  const s = totals();
+  $('#sFlights').textContent = fmtNum(s.n);
+  $('#sDist').textContent = fmtNum(units === 'mi' ? s.km * KM_TO_MI : s.km);
+  $('#sDistLabel').textContent = units === 'mi' ? 'Miles' : 'Kilometres';
+  $('#sEarth').textContent = (s.km / EARTH_KM).toFixed(2) + '\u00d7';
+  $('#sAirports').textContent = fmtNum(s.aps);
+  $('#sCountries').textContent = fmtNum(s.cs);
+  $('#sAirlines').textContent = fmtNum(s.al);
+  $('#exampleNote').hidden = !flights.some((f) => f.example);
+}
+
+function topTen(items) {
+  const m = new Map();
+  for (const it of items) { if (!it.key) continue; const r = m.get(it.key) || { ...it, n: 0 }; r.n++; m.set(it.key, r); }
+  return [...m.values()].sort((a, b) => b.n - a.n || String(a.key).localeCompare(String(b.key))).slice(0, 10);
+}
+function fillTop(id, rows, total, onPick) {
+  const ol = $(id); ol.replaceChildren();
+  if (!rows.length) { ol.append(el('li', 'none', 'Nothing logged here')); return; }
+  const max = rows[0].n;
+  rows.forEach((r, i) => {
+    const li = el('li'); li.tabIndex = 0; li.title = 'Show these flights in the logbook';
+    const nm = el('span', 'nm');
+    if (r.code) nm.append(el('b', null, r.code));
+    nm.append(document.createTextNode(r.label));
+    const bar = el('span', 'bar'); bar.style.width = (r.n / max * 100) + '%';
+    li.append(el('span', 'rk', String(i + 1)), nm, el('span', 'ct', fmtNum(r.n)), el('span', 'pc', (r.n / total * 100).toFixed(1) + '%'), bar);
+    const go = () => onPick(r);
+    li.addEventListener('click', go);
+    li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    ol.append(li);
+  });
+}
+function renderTops() {
+  const fs = flights.filter((f) => !filter || filter.test(f));
+  $('#topsScope').textContent = filter ? `${filter.label} \u00b7 ${plural(fs.length, 'flight')}` : `All ${plural(fs.length, 'flight')}`;
+  const visits = [];
+  for (const f of fs) for (const c of [f.from, f.to]) { const a = AP.get(c); visits.push({ key: c, code: c, label: a ? (a.city || a.name) : '' }); }
+  fillTop('#topAirports', topTen(visits), visits.length || 1, (r) => setFilter(`${r.code} \u00b7 ${r.label}`, (f) => f.from === r.code || f.to === r.code, r.code));
+  fillTop('#topAirlines', topTen(fs.map((f) => ({ key: (f.airline || '').trim(), label: (f.airline || '').trim() }))), fs.length || 1,
+    (r) => setFilter(r.label, (f) => (f.airline || '').trim() === r.key));
+  fillTop('#topAircraft', topTen(fs.map((f) => ({ key: (f.aircraft || '').trim(), label: (f.aircraft || '').trim() }))), fs.length || 1,
+    (r) => setFilter(r.label, (f) => (f.aircraft || '').trim() === r.key));
+  fillTop('#topRoutes', topTen(fs.map((f) => ({ key: f.from + '-' + f.to, label: f.from + ' \u2192 ' + f.to }))), fs.length || 1,
+    (r) => setFilter(r.label, (f) => f.from + '-' + f.to === r.key));
+}
+
+function renderList() {
+  renderTops();
+  const list = $('#flightList');
+  list.replaceChildren();
+  const shown = flights.filter((f) => !filter || filter.test(f)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  $('#listCount').textContent = filter ? `${shown.length} of ${flights.length}` : plural(flights.length, 'flight');
+  if (!shown.length) {
+    list.append(el('li', 'empty', flights.length ? 'No flights match this view.' : 'No flights yet. Log your first one above.'));
+    return;
+  }
+  for (const f of shown) {
+    const li = el('li');
+    const route = el('div', 'f-route');
+    route.append(el('span', null, f.from), el('span', 'arrow', '\u2192'), el('span', null, f.to));
+    const a = AP.get(f.from), b = AP.get(f.to);
+    const where = [a && a.city, b && b.city].filter(Boolean).join(' to ');
+    const meta = el('div', 'f-meta', [f.date, [f.airline, f.flight].filter(Boolean).join(' '), f.aircraft || '', f.cls && f.cls !== 'Economy' ? f.cls : '', where].filter(Boolean).join(' \u00b7 ') + (f.example ? ' \u00b7 example' : ''));
+    meta.title = meta.textContent;
+    const right = el('div', 'f-right');
+    const del = el('button', 'f-del', 'Delete');
+    del.type = 'button';
+    del.setAttribute('aria-label', `Delete ${f.from} to ${f.to} on ${f.date}`);
+    del.addEventListener('click', () => {
+      if (!del.classList.contains('confirm')) {
+        del.classList.add('confirm'); del.textContent = 'Confirm';
+        setTimeout(() => { del.classList.remove('confirm'); del.textContent = 'Delete'; }, 3000);
+        return;
+      }
+      flights = flights.filter((x) => x !== f); changed();
+    });
+    right.append(el('span', 'f-dist', fmtDist(distOf(f))), del);
+    li.append(route, right, meta);
+    li.addEventListener('mouseenter', () => gRoutes.selectAll('path').attr('opacity', (d) => d.key === [f.from, f.to].sort().join('-') ? 1 : null).attr('stroke-opacity', (d) => d.key === [f.from, f.to].sort().join('-') ? 1 : 0.35));
+    li.addEventListener('mouseleave', () => gRoutes.selectAll('path').attr('opacity', null).attr('stroke-opacity', null));
+    list.append(li);
+  }
+}
+
+function changed() { renderStats(); drawFlights(); renderList(); scheduleSave(); }
+
+/* ---------- airport search ---------- */
+function searchAirports(q) {
+  q = q.trim().toLowerCase(); if (!q) return [];
+  const out = [], seen = new Set();
+  const push = (a) => { if (!seen.has(a.code) && out.length < 7) { seen.add(a.code); out.push(a); } };
+  const exact = AP.get(q.toUpperCase()); if (exact) push(exact);
+  for (const a of AP_LIST) if (a.code.toLowerCase().startsWith(q)) push(a);
+  for (const a of AP_LIST) if ((a.city || '').toLowerCase().startsWith(q)) push(a);
+  if (q.length > 2) for (const a of AP_LIST) if (a.name.toLowerCase().includes(q) || (a.city || '').toLowerCase().includes(q)) push(a);
+  return out;
+}
+function wireSuggest(input, listEl) {
+  let items = [], idx = -1;
+  const close = () => { listEl.hidden = true; idx = -1; };
+  const pick = (a) => { input.value = a.code; close(); };
+  const render = () => {
+    listEl.replaceChildren();
+    items.forEach((a, i) => {
+      const li = el('li'); li.setAttribute('role', 'option'); li.setAttribute('aria-selected', String(i === idx));
+      li.append(el('b', null, a.code), el('span', null, `${a.city || a.name} \u00b7 ${a.name}`));
+      li.addEventListener('mousedown', (e) => { e.preventDefault(); pick(a); });
+      listEl.append(li);
+    });
+    listEl.hidden = !items.length;
+  };
+  input.addEventListener('input', () => { items = searchAirports(input.value); idx = items.length ? 0 : -1; render(); });
+  input.addEventListener('keydown', (e) => {
+    if (listEl.hidden) return;
+    if (e.key === 'ArrowDown') { idx = Math.min(items.length - 1, idx + 1); render(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { idx = Math.max(0, idx - 1); render(); e.preventDefault(); }
+    else if ((e.key === 'Enter' || e.key === 'Tab') && idx >= 0) { if (e.key === 'Enter') e.preventDefault(); pick(items[idx]); }
+    else if (e.key === 'Escape') close();
+  });
+  input.addEventListener('blur', () => setTimeout(close, 100));
+}
+const codeOf = (v) => { const c = v.trim().toUpperCase().slice(0, 3); return AP.has(c) ? c : null; };
+
+/* ---------- events ---------- */
+function bind() {
+  const rg = $('#regions');
+  for (const r of REGIONS) {
+    const b = el('button', null, r.name); b.type = 'button'; b.dataset.id = r.id;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => goRegion(r.id));
+    rg.append(b);
+  }
+  $('#zIn').addEventListener('click', () => svg.transition().duration(reduced ? 0 : 300).call(zoom.scaleBy, 1.8));
+  $('#zOut').addEventListener('click', () => svg.transition().duration(reduced ? 0 : 300).call(zoom.scaleBy, 1 / 1.8));
+  $('#zReset').addEventListener('click', () => goRegion('world'));
+  $('#filterClear').addEventListener('click', () => { const wasRegion = filter && filter.fromRegion; clearFilter(); if (wasRegion) { selectCountry(null, true); markRegion(null); } });
+  $('#unitBtn').addEventListener('click', () => { units = units === 'km' ? 'mi' : 'km'; store.set('flightatlas.units', units); renderStats(); renderList(); });
+  $('#fDate').value = today();
+  wireSuggest($('#fFrom'), $('#sugFrom'));
+  wireSuggest($('#fTo'), $('#sugTo'));
+  $('#addForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const err = $('#formErr'); err.textContent = '';
+    const from = codeOf($('#fFrom').value), to = codeOf($('#fTo').value), date = $('#fDate').value;
+    if (!date) { err.textContent = 'Add the date you flew.'; return; }
+    if (!from) { err.textContent = 'Pick a departure airport from the list.'; $('#fFrom').focus(); return; }
+    if (!to) { err.textContent = 'Pick an arrival airport from the list.'; $('#fTo').focus(); return; }
+    if (from === to) { err.textContent = 'Departure and arrival need to be different airports.'; return; }
+    flights.push({ id: uid(), date, from, to, airline: $('#fAirline').value.trim(), flight: $('#fNo').value.trim().toUpperCase(), cls: $('#fClass').value });
+    $('#fFrom').value = to; $('#fTo').value = ''; $('#fNo').value = '';
+    $('#fTo').focus();
+    changed();
+  });
+  const clearEx = $('#clearEx');
+  clearEx.addEventListener('click', () => {
+    if (clearEx.dataset.armed !== '1') { clearEx.dataset.armed = '1'; clearEx.textContent = 'Confirm: remove all examples'; setTimeout(() => { clearEx.dataset.armed = ''; clearEx.textContent = 'Clear examples'; }, 4000); return; }
+    flights = flights.filter((f) => !f.example); clearEx.dataset.armed = ''; clearEx.textContent = 'Clear examples'; changed();
+  });
+  $('#exportBtn').addEventListener('click', () => {
+    const own = flights.filter((f) => !f.example);
+    const rows = (own.length ? own : flights).slice().sort((a, b) => a.date.localeCompare(b.date))
+      .map((f) => [f.date, f.from, f.to, f.airline || '', f.flight || '', f.cls || ''].map((v) => String(v).replace(/,/g, ' ')).join(','));
+    $('#ioText').value = 'date,from,to,airline,flight,class\n' + rows.join('\n');
+    $('#ioMsg').textContent = `${rows.length} flights`;
+  });
+  $('#copyBtn').addEventListener('click', () => {
+    const t = $('#ioText');
+    navigator.clipboard.writeText(t.value).then(() => { $('#ioMsg').textContent = 'Copied'; }, () => { t.select(); $('#ioMsg').textContent = 'Press \u2318C or Ctrl+C to copy'; });
+  });
+  $('#importBtn').addEventListener('click', () => {
+    let added = 0; const bad = [];
+    for (const [i, line] of $('#ioText').value.split(/\r?\n/).entries()) {
+      const p = line.split(',').map((s) => s.trim()); if (!p[0] || /^date$/i.test(p[0])) continue;
+      const from = codeOf(p[1] || ''), to = codeOf(p[2] || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(p[0]) || !from || !to) { bad.push(i + 1); continue; }
+      flights.push({ id: uid(), date: p[0], from, to, airline: p[3] || '', flight: (p[4] || '').toUpperCase(), cls: p[5] || 'Economy' }); added++;
+    }
+    $('#ioMsg').textContent = `Imported ${plural(added, 'flight')}` + (bad.length ? `. Skipped line${bad.length > 1 ? 's' : ''} ${bad.slice(0, 6).join(', ')}: check the date (YYYY-MM-DD) and airport codes.` : '');
+    if (added) changed();
+  });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const t = d3.zoomTransform(svg.node()); size(); svg.call(zoom.transform, t); }, 120); });
+}
+
+/* ---------- boot ---------- */
+async function boot() {
+  bind();
+  const [topo, apData, fl] = await Promise.all([
+    fetch('../data/countries-50m.json').then((r) => r.json()),
+    fetch('../data/airports.json').then((r) => r.json()),
+    fetch('flights.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]);
+  CN = apData.countries;
+  AP_LIST = apData.airports.map(([code, name, city, cc, lat, lon, large]) => ({ code, name, city, cc, lat, lon, large }));
+  for (const a of AP_LIST) AP.set(a.code, a);
+  countries = topojson.feature(topo, topo.objects.countries).features.filter((f) => f.geometry);
+  borders = topojson.mesh(topo, topo.objects.countries, (a, b) => a !== b);
+  flights = (fl && Array.isArray(fl.flights)) ? fl.flights : [];
+  const api = await Promise.race([apiReady, new Promise((r) => setTimeout(() => r(undefined), 300))]);
+  if (false) {
+    const local = store.get('flightatlas.local');
+    if (local) { try { const j = JSON.parse(local); if (Array.isArray(j.flights)) flights = j.flights; } catch {} }
+  }
+  if (saveEl.dataset.state === 'idle' && saveEl.textContent === 'Loading\u2026') setSave('saved', 'Saved');
+  size(); renderStats(); renderList();
+  goRegion('world');
+}
+boot().catch((e) => { $('#roTitle').textContent = 'Map failed to load'; $('#roBody').textContent = 'Reload the page to try again.'; console.error(e); });
+})();
+</script>
+</body>
+</html>
