@@ -492,7 +492,7 @@ function redraw(g) {
     gBase.append('path').attr('class', 'grat');
     gBase.selectAll('path.country').data(countries).join('path')
       .attr('class', (d) => 'country' + (selectedCountry && d.properties.name === selectedCountry.properties.name ? ' sel' : ''))
-      .on('click', (e, d) => selectCountry(fineByName.get(d.properties.name) || d))
+      .on('click', (e, d) => nav('country=' + encodeURIComponent(d.properties.name)))
       .on('mousemove', (e, d) => showTip(e, null, d.properties.name))
       .on('mouseleave', hideTip);
     gBase.append('path').attr('class', 'borders');
@@ -544,7 +544,7 @@ function drawFlights() {
     .attr('d', (d) => path(lineOf(d)))
     .on('mousemove', (e, d) => showTip(e, null, null, `<b>${d.a} \u21c4 ${d.b}</b><br>${fmtDist(d.km)} \u00b7 ${plural(d.n, 'flight')}`))
     .on('mouseleave', hideTip)
-    .on('click', (e, d) => setFilter(`${d.a} \u21c4 ${d.b}`, (f) => [f.from, f.to].sort().join('-') === d.key));
+    .on('click', (e, d) => nav('pair=' + d.key));
   apRows = airportsData();
   gAps.selectAll('circle').data(apRows, (d) => d.ap.code).join('circle')
     .attr('class', (d) => 'ap' + (filter && !d.match ? ' dim' : '') + (filter && filter.ap === d.ap.code ? ' on' : ''))
@@ -552,7 +552,7 @@ function drawFlights() {
     .attr('cy', (d) => projection([d.ap.lon, d.ap.lat])[1])
     .on('mousemove', (e, d) => showTip(e, null, null, `<b>${d.ap.code}</b> ${esc(d.ap.name)}<br>${esc(d.ap.city || '')}${d.ap.city ? ', ' : ''}${esc(CN[d.ap.cc] || d.ap.cc)} \u00b7 ${plural(d.n, 'visit')}`))
     .on('mouseleave', hideTip)
-    .on('click', (e, d) => { e.stopPropagation(); const c = d.ap.code; setFilter(`${c} \u00b7 ${d.ap.city || d.ap.name}`, (f) => f.from === c || f.to === c, c); });
+    .on('click', (e, d) => { e.stopPropagation(); nav('airport=' + d.ap.code); });
   gLabels.selectAll('text').data(apRows, (d) => d.ap.code).join('text')
     .attr('class', 'aplabel')
     .text((d) => d.ap.code);
@@ -689,6 +689,38 @@ function selectCountry(feat, silent) {
   setFilter(name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test);
 }
 
+/* ---------- views in the address bar ----------
+   Each view the visitor picks (region, country, airport, route, airline, aircraft) gets its own
+   #hash, so the browser's Back and Forward buttons step through them and a view can be linked to. */
+const curHash = () => location.hash.replace(/^#/, '');
+function nav(h) {
+  if (h !== curHash()) history.pushState(null, '', h ? '#' + h : location.pathname + location.search);
+  showView(h);
+}
+function showView(h) {
+  const i = h.indexOf('='), kind = i < 0 ? '' : h.slice(0, i);
+  let v = ''; try { v = decodeURIComponent(h.slice(i + 1)); } catch {}
+  if (kind === 'region' && REGIONS.some((r) => r.id === v)) return goRegion(v);
+  if (kind === 'country' && fineByName.has(v)) return selectCountry(fineByName.get(v));
+  if (kind === 'airport' && AP.has(v)) {
+    const a = AP.get(v);
+    selectCountry(null, true); markRegion('');
+    return setFilter(`${v} \u00b7 ${a.city || a.name}`, (f) => f.from === v || f.to === v, v);
+  }
+  if (kind === 'pair' || kind === 'route') {
+    const [x, y] = v.split('-');
+    selectCountry(null, true); markRegion('');
+    return kind === 'pair'
+      ? setFilter(`${x} \u21c4 ${y}`, (f) => [f.from, f.to].sort().join('-') === v)
+      : setFilter(`${x} \u2192 ${y}`, (f) => f.from + '-' + f.to === v);
+  }
+  if (kind === 'airline' || kind === 'aircraft') {
+    selectCountry(null, true); markRegion('');
+    return setFilter(v, (f) => (f[kind] || '').trim() === v);
+  }
+  goRegion('world');
+}
+
 /* ---------- filter + list ---------- */
 function setFilter(label, test, ap, fromRegion, apTest) {
   filter = { label, test, ap, fromRegion, apTest };
@@ -749,13 +781,13 @@ function renderTops() {
   $('#topsScope').textContent = filter ? `${filter.label} \u00b7 ${plural(fs.length, 'flight')}` : `All ${plural(fs.length, 'flight')}`;
   const visits = [];
   for (const f of fs) for (const c of [f.from, f.to]) { const a = AP.get(c); if (filter && filter.apTest && !(a && filter.apTest(a))) continue; visits.push({ key: c, code: c, label: a ? (a.city || a.name) : '' }); }
-  fillTop('#topAirports', topTen(visits), visits.length || 1, (r) => setFilter(`${r.code} \u00b7 ${r.label}`, (f) => f.from === r.code || f.to === r.code, r.code));
+  fillTop('#topAirports', topTen(visits), visits.length || 1, (r) => nav('airport=' + r.code));
   fillTop('#topAirlines', topTen(fs.map((f) => ({ key: (f.airline || '').trim(), label: (f.airline || '').trim() }))), fs.length || 1,
-    (r) => setFilter(r.label, (f) => (f.airline || '').trim() === r.key));
+    (r) => nav('airline=' + encodeURIComponent(r.key)));
   fillTop('#topAircraft', topTen(fs.map((f) => ({ key: (f.aircraft || '').trim(), label: (f.aircraft || '').trim() }))), fs.length || 1,
-    (r) => setFilter(r.label, (f) => (f.aircraft || '').trim() === r.key));
+    (r) => nav('aircraft=' + encodeURIComponent(r.key)));
   fillTop('#topRoutes', topTen(fs.map((f) => ({ key: f.from + '-' + f.to, label: f.from + ' \u2192 ' + f.to }))), fs.length || 1,
-    (r) => setFilter(r.label, (f) => f.from + '-' + f.to === r.key));
+    (r) => nav('route=' + r.key));
 }
 
 function renderList() {
@@ -841,18 +873,18 @@ function bind() {
   for (const r of REGIONS) {
     const b = el('button', null, r.name); b.type = 'button'; b.dataset.id = r.id;
     b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', () => goRegion(r.id));
+    b.addEventListener('click', () => nav(r.id === 'world' ? '' : 'region=' + r.id));
     rg.append(b);
   }
   const sel = el('select'); sel.id = 'regionSelect'; sel.setAttribute('aria-label', 'Zoom to region');
   const custom = el('option', null, 'Custom view'); custom.value = ''; custom.hidden = true; sel.append(custom);
   for (const r of REGIONS) { const o = el('option', null, r.name); o.value = r.id; sel.append(o); }
-  sel.addEventListener('change', () => { if (sel.value) goRegion(sel.value); });
+  sel.addEventListener('change', () => { if (sel.value) nav(sel.value === 'world' ? '' : 'region=' + sel.value); });
   rg.append(sel);
   $('#zIn').addEventListener('click', () => svg.transition().duration(reduced ? 0 : 300).call(zoom.scaleBy, 1.8));
   $('#zOut').addEventListener('click', () => svg.transition().duration(reduced ? 0 : 300).call(zoom.scaleBy, 1 / 1.8));
-  $('#zReset').addEventListener('click', () => goRegion('world'));
-  $('#filterClear').addEventListener('click', () => { const wasRegion = filter && filter.fromRegion; clearFilter(); if (wasRegion) { selectCountry(null, true); markRegion(null); } });
+  $('#zReset').addEventListener('click', () => nav(''));
+  $('#filterClear').addEventListener('click', () => { if (location.hash) history.pushState(null, '', location.pathname + location.search); const wasRegion = filter && filter.fromRegion; clearFilter(); if (wasRegion) { selectCountry(null, true); markRegion(null); } });
   $('#unitBtn').addEventListener('click', () => { units = units === 'km' ? 'mi' : 'km'; store.set('flightatlas.units', units); renderStats(); renderList(); });
   $('#fDate').value = today();
   wireSuggest($('#fFrom'), $('#sugFrom'));
@@ -927,7 +959,8 @@ async function boot() {
   }
   if (saveEl.dataset.state === 'idle' && saveEl.textContent === 'Loading\u2026') setSave('saved', 'Saved');
   size(); renderStats(); renderList();
-  goRegion('world');
+  showView(curHash());
+  window.addEventListener('popstate', () => showView(curHash()));
 }
 boot().catch((e) => { $('#roTitle').textContent = 'Map failed to load'; $('#roBody').textContent = 'Reload the page to try again.'; console.error(e); });
 })();
