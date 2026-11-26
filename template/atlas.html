@@ -399,38 +399,72 @@ const gAps = root.append('g');
 const gLabels = root.append('g');
 const projection = d3.geoNaturalEarth1();
 const path = d3.geoPath(projection);
-let W = 800, H = 500, countries = [], borders = null;
+const flat = d3.geoNaturalEarth1();          // unrotated twin, for measuring boxes
+let W = 800, H = 500, CX = 400, DEG = 1;     // CX: map centre x at zoom 1; DEG: px per degree of longitude at the equator
+let geoFine = null, geoCoarse = null, geo = null, countries = [], borders = null;
+let lonC = 0, fineTimer = null;
 const tip = $('#tip'), wrap = $('#mapwrap');
 
+// Horizontal panning spins the globe instead of sliding the picture, so the map never runs out
+// sideways. The zoom transform lives on an endless unrotated plane; its x becomes a longitude.
 const zoom = d3.zoom().scaleExtent([1, 90]).on('zoom', (e) => {
-  K = e.transform.k;
-  root.attr('transform', e.transform);
+  const t = e.transform;
+  K = t.k;
+  const lon = ((W / 2 - t.x) / t.k - CX) / DEG;
+  root.attr('transform', `translate(${W / 2 - t.k * CX},${t.y}) scale(${t.k})`);
+  if (Math.abs(lon - lonC) > 1e-6) {
+    lonC = lon;
+    projection.rotate([-lonC, 0]);
+    redraw(geoCoarse || geoFine);              // light shapes while moving
+    clearTimeout(fineTimer);
+    fineTimer = setTimeout(() => redraw(geoFine), 180);
+  }
   styleForZoom();
   if (e.sourceEvent && e.sourceEvent.type !== 'dblclick') markRegion(null);
 });
 svg.call(zoom);
 
+const xForLon = (lon, k) => W / 2 - k * (CX + lon * DEG);
+
 function size() {
   const r = svg.node().getBoundingClientRect();
   W = Math.max(200, r.width); H = Math.max(200, r.height);
   svg.attr('viewBox', `0 0 ${W} ${H}`);
-  projection.fitExtent([[6, 52], [W - 6, H - 6]], { type: 'Sphere' });
-  zoom.extent([[0, 0], [W, H]]).translateExtent([[-W * .1, -H * .1], [W * 1.1, H * 1.1]]);
-  drawBase(); drawFlights();
+  projection.rotate([0, 0]).fitExtent([[6, 52], [W - 6, H - 6]], { type: 'Sphere' });
+  flat.scale(projection.scale()).translate(projection.translate());
+  CX = projection.translate()[0];
+  DEG = flat([1, 0])[0] - flat([0, 0])[0];
+  projection.rotate([-lonC, 0]);
+  zoom.extent([[0, 0], [W, H]]).translateExtent([[-Infinity, -H * .1], [Infinity, H * 1.1]]);
+  geo = null;
+  redraw(geoFine); drawFlights();
 }
 
-function drawBase() {
-  gBase.selectAll('*').remove();
-  gBase.append('path').attr('class', 'sphere').attr('d', path({ type: 'Sphere' }));
-  gBase.append('path').attr('class', 'grat').attr('d', path(d3.geoGraticule10()));
-  gBase.selectAll('path.country').data(countries).join('path')
-    .attr('class', (d) => 'country' + (d === selectedCountry ? ' sel' : ''))
-    .attr('d', path)
-    .on('click', (e, d) => selectCountry(d))
-    .on('mousemove', (e, d) => showTip(e, `<span></span>`, d.properties.name))
-    .on('mouseleave', hideTip);
-  if (borders) gBase.append('path').attr('class', 'borders').attr('d', path(borders));
+function redraw(g) {
+  if (!g) return;
+  if (g !== geo) {                             // swap detail level: rebuild country shapes
+    geo = g; countries = g.countries; borders = g.borders;
+    gBase.selectAll('*').remove();
+    gBase.append('path').attr('class', 'sphere');
+    gBase.append('path').attr('class', 'grat');
+    gBase.selectAll('path.country').data(countries).join('path')
+      .attr('class', (d) => 'country' + (selectedCountry && d.properties.name === selectedCountry.properties.name ? ' sel' : ''))
+      .on('click', (e, d) => selectCountry(fineByName.get(d.properties.name) || d))
+      .on('mousemove', (e, d) => showTip(e, null, d.properties.name))
+      .on('mouseleave', hideTip);
+    gBase.append('path').attr('class', 'borders');
+  }
+  gBase.select('.sphere').attr('d', path({ type: 'Sphere' }));
+  gBase.select('.grat').attr('d', path(d3.geoGraticule10()));
+  gBase.selectAll('path.country').attr('d', path);
+  gBase.select('.borders').attr('d', path(borders));
+  gRoutes.selectAll('path').attr('d', (d) => path(lineOf(d)));
+  gHits.selectAll('path').attr('d', (d) => path(lineOf(d)));
+  gAps.selectAll('circle')
+    .attr('cx', (d) => projection([d.ap.lon, d.ap.lat])[0])
+    .attr('cy', (d) => projection([d.ap.lon, d.ap.lat])[1]);
 }
+const fineByName = new Map();
 
 function routesData() {
   const m = new Map();
@@ -530,21 +564,25 @@ function showTip(e, _h, plain, html) {
 function hideTip() { tip.hidden = true; }
 
 /* ---------- zooming to places ---------- */
-function zoomToRect(x0, y0, x1, y1, maxK = 40) {
-  const dx = Math.max(1, x1 - x0), dy = Math.max(1, y1 - y0);
+function zoomToBox([w, s, e, n], maxK = 40) {
+  if (e < w) e += 360;                         // box crosses the date line
+  let lon = (w + e) / 2;
+  lon += 360 * Math.round((lonC - lon) / 360); // go the short way round
+  const latW = s <= 0 && n >= 0 ? 0 : (Math.abs(s) < Math.abs(n) ? s : n);
+  const span = Math.min(359.9, e - w);
+  const dx = Math.max(1, flat([span / 2, latW])[0] - flat([-span / 2, latW])[0]);
+  const y0 = flat([0, n])[1], y1 = flat([0, s])[1], dy = Math.max(1, y1 - y0);
   const k = Math.max(1, Math.min(maxK, 0.86 / Math.max(dx / W, dy / (H - 60))));
-  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 - 22 / k;
-  const t = d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-cx, -cy);
-  svg.transition().duration(reduced ? 0 : 850).ease(d3.easeCubicInOut).call(zoom.transform, t);
+  const cy = (y0 + y1) / 2 - 22 / k;
+  const t = d3.zoomIdentity.translate(xForLon(lon, k), H / 2 - k * cy).scale(k);
+  svg.transition().duration(reduced ? 0 : 900).ease(d3.easeCubicInOut).call(zoom.transform, t);
 }
-function boxToRect([w, s, e, n]) {
-  const pts = [];
-  for (let i = 0; i <= 24; i++) {
-    const lon = w + (e - w) * i / 24, lat = s + (n - s) * i / 24;
-    pts.push([lon, s], [lon, n], [w, lat], [e, lat]);
-  }
-  const xy = pts.map((p) => projection(p));
-  return [d3.min(xy, (p) => p[0]), d3.min(xy, (p) => p[1]), d3.max(xy, (p) => p[0]), d3.max(xy, (p) => p[1])];
+// Smallest longitude span covering a set of points, going round whichever way leaves the biggest gap.
+function lonSpan(lons) {
+  const l = lons.map((x) => ((x + 540) % 360) - 180).sort((a, b) => a - b);
+  let gap = l[0] + 360 - l[l.length - 1], start = l[0];
+  for (let i = 1; i < l.length; i++) if (l[i] - l[i - 1] > gap) { gap = l[i] - l[i - 1]; start = l[i]; }
+  return [start, start + 360 - gap];
 }
 const inBox = ([w, s, e, n]) => (a) => a.lon >= w && a.lon <= e && a.lat >= s && a.lat <= n;
 
@@ -569,7 +607,8 @@ function goRegion(id) {
   selectCountry(null, true);
   markRegion(id);
   if (id === 'world') {
-    svg.transition().duration(reduced ? 0 : 850).call(zoom.transform, d3.zoomIdentity);
+    const lon0 = 360 * Math.round(lonC / 360);
+    svg.transition().duration(reduced ? 0 : 900).call(zoom.transform, d3.zoomIdentity.translate(xForLon(lon0, 1), 0));
     clearFilter();
     const s = totals();
     $('#roTitle').textContent = 'World';
@@ -579,15 +618,15 @@ function goRegion(id) {
   if (id === 'mine') {
     const used = apRows.map((d) => d.ap);
     if (!used.length) return goRegion('world');
-    const xy = used.map((a) => projection([a.lon, a.lat]));
-    zoomToRect(d3.min(xy, (p) => p[0]) - 20, d3.min(xy, (p) => p[1]) - 20, d3.max(xy, (p) => p[0]) + 20, d3.max(xy, (p) => p[1]) + 20);
+    const [w, e] = lonSpan(used.map((a) => a.lon));
+    zoomToBox([w - 4, Math.max(-85, d3.min(used, (a) => a.lat) - 4), e + 4, Math.min(85, d3.max(used, (a) => a.lat) + 4)]);
     clearFilter();
     const s = totals();
     $('#roTitle').textContent = 'All flights';
     $('#roBody').textContent = `${plural(s.n, 'flight')} \u00b7 ${plural(s.aps, 'airport')} \u00b7 ${fmtDist(s.km)}`;
     return;
   }
-  zoomToRect(...boxToRect(r.box));
+  zoomToBox(r.box);
   const test = inBox(r.box);
   regionStats(r.name, test);
   setFilter(r.name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true);
@@ -595,7 +634,7 @@ function goRegion(id) {
 
 function selectCountry(feat, silent) {
   selectedCountry = feat;
-  gBase.selectAll('path.country').classed('sel', (d) => d === feat);
+  gBase.selectAll('path.country').classed('sel', (d) => !!feat && d.properties.name === feat.properties.name);
   if (!feat) return;
   hideTip();
   markRegion('');
@@ -609,8 +648,8 @@ function selectCountry(feat, silent) {
     }
     target = best;
   }
-  const [[x0, y0], [x1, y1]] = path.bounds(target);
-  zoomToRect(x0, y0, x1, y1, 60);
+  const [[w, s0], [e, n0]] = d3.geoBounds(target);
+  zoomToBox([w, s0, e, n0], 60);
   const name = feat.properties.name;
   const test = (a) => d3.geoContains(feat, [a.lon, a.lat]);
   regionStats(name, test);
@@ -820,22 +859,28 @@ function bind() {
     $('#ioMsg').textContent = `Imported ${plural(added, 'flight')}` + (bad.length ? `. Skipped line${bad.length > 1 ? 's' : ''} ${bad.slice(0, 6).join(', ')}: check the date (YYYY-MM-DD) and airport codes.` : '');
     if (added) changed();
   });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const t = d3.zoomTransform(svg.node()); size(); svg.call(zoom.transform, t); }, 120); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const t = d3.zoomTransform(svg.node()); size(); svg.call(zoom.transform, d3.zoomIdentity.translate(xForLon(lonC, t.k), t.y).scale(t.k)); }, 120); });
 }
 
 /* ---------- boot ---------- */
 async function boot() {
   bind();
-  const [topo, apData, fl] = await Promise.all([
+  const [topo, apData, fl, topoLow] = await Promise.all([
     fetch('../data/countries-50m.json').then((r) => r.json()),
     fetch('../data/airports.json').then((r) => r.json()),
     fetch('flights.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('../data/countries-110m.json').then((r) => r.json()).catch(() => null),
   ]);
   CN = apData.countries;
   AP_LIST = apData.airports.map(([code, name, city, cc, lat, lon, large]) => ({ code, name, city, cc, lat, lon, large }));
   for (const a of AP_LIST) AP.set(a.code, a);
-  countries = topojson.feature(topo, topo.objects.countries).features.filter((f) => f.geometry);
-  borders = topojson.mesh(topo, topo.objects.countries, (a, b) => a !== b);
+  const toGeo = (t) => ({
+    countries: topojson.feature(t, t.objects.countries).features.filter((f) => f.geometry),
+    borders: topojson.mesh(t, t.objects.countries, (a, b) => a !== b),
+  });
+  geoFine = toGeo(topo);
+  geoCoarse = topoLow ? toGeo(topoLow) : null;
+  for (const f of geoFine.countries) fineByName.set(f.properties.name, f);
   flights = (fl && Array.isArray(fl.flights)) ? fl.flights : [];
   const api = await Promise.race([apiReady, new Promise((r) => setTimeout(() => r(undefined), 300))]);
   if (false) {
