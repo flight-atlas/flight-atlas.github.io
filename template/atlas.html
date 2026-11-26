@@ -526,7 +526,7 @@ function airportsData() {
   for (const f of flights) for (const c of [f.from, f.to]) {
     const a = AP.get(c); if (!a) continue;
     let r = m.get(c); if (!r) { r = { ap: a, n: 0, match: false }; m.set(c, r); }
-    r.n++; if (!filter || filter.test(f)) r.match = true;
+    r.n++; if (!filter || (filter.test(f) && (!filter.apTest || filter.apTest(a)))) r.match = true;   // region view: airports outside it stay faded
   }
   return [...m.values()].sort((x, y) => y.n - x.n);
 }
