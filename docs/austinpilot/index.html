@@ -246,7 +246,7 @@ body { margin: 0; }
     </div>
     <div class="stats" id="stats">
       <div class="stat"><b id="sFlights">&#x2013;</b><small>Flights</small></div>
-      <div class="stat"><b id="sDist">&#x2013;</b><small id="sDistLabel">Kilometres</small></div>
+      <div class="stat"><b id="sDist">&#x2013;</b><small id="sDistLabel">Miles</small></div>
       <div class="stat"><b id="sEarth">&#x2013;</b><small>Around Earth</small></div>
       <div class="stat"><b id="sAirports">&#x2013;</b><small>Airports</small></div>
       <div class="stat"><b id="sCountries">&#x2013;</b><small>Countries</small></div>
@@ -374,7 +374,7 @@ const regionOf = (a) => a.cc === 'RU' ? (a.lon < 60 ? 'eu' : 'eas') : CC_REGION[
 
 let AP = new Map(), CN = {}, AP_LIST = [];
 let flights = [];
-let units = store.get('flightatlas.units') === 'mi' ? 'mi' : 'km';
+let units = store.get('flightatlas.units') === 'km' ? 'km' : 'mi';
 let filter = null;          // {label, test(f)}
 let selectedCountry = null;
 let K = 1;
