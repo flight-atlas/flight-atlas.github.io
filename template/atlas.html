@@ -341,6 +341,7 @@ const store = {
 const REGIONS = [
   { id: 'world', name: 'World' },
   { id: 'mine', name: 'All flights' },
+  { id: 'us', name: 'USA', box: [-125, 24, -66, 50] },   // framed on the lower 48; Alaska and Hawaii still count
   { id: 'na', name: 'North America', box: [-170, 14, -50, 72] },
   { id: 'ca', name: 'Central America & Caribbean', box: [-92, 7, -59, 27] },
   { id: 'sa', name: 'South America', box: [-82, -56, -34, 13] },
@@ -678,7 +679,7 @@ function goRegion(id) {
     return;
   }
   zoomToBox(r.box);
-  const test = (a) => regionOf(a) === r.id;
+  const test = id === 'us' ? (a) => a.cc === 'US' : (a) => regionOf(a) === r.id;   // USA sits inside North America
   regionStats(r.name, test);
   setFilter(r.name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test);
 }
