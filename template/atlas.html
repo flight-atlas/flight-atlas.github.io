@@ -319,17 +319,36 @@ const store = {
 const REGIONS = [
   { id: 'world', name: 'World' },
   { id: 'mine', name: 'All flights' },
-  { id: 'na', name: 'North America', box: [-170, 7, -50, 72] },
-  { id: 'ca', name: 'Central America & Caribbean', box: [-118, 5, -58, 33] },
+  { id: 'na', name: 'North America', box: [-170, 14, -50, 72] },
+  { id: 'ca', name: 'Central America & Caribbean', box: [-92, 7, -59, 27] },
   { id: 'sa', name: 'South America', box: [-82, -56, -34, 13] },
   { id: 'eu', name: 'Europe', box: [-25, 34, 45, 71] },
-  { id: 'me', name: 'Middle East', box: [25, 12, 63, 42] },
+  { id: 'me', name: 'Middle East', box: [33, 12, 63, 40] },
   { id: 'af', name: 'Africa', box: [-20, -36, 52, 38] },
+  { id: 'cas', name: 'Central Asia', box: [46, 35, 88, 56] },
   { id: 'sas', name: 'South Asia', box: [60, 5, 98, 37] },
   { id: 'eas', name: 'East Asia', box: [95, 18, 150, 55] },
   { id: 'sea', name: 'Southeast Asia', box: [92, -11, 142, 24] },
-  { id: 'oc', name: 'Oceania', box: [110, -48, 180, 0] },
+  { id: 'oc', name: 'Oceania', box: [110, -48, -130, 0] },
 ];
+// Which region an airport belongs to goes by its country, not by the zoom box, so Houston
+// stays in North America even though it sits inside the Caribbean's map frame.
+const REGION_COUNTRIES = {
+  na: 'US CA MX BM GL PM',
+  ca: 'BZ GT SV HN NI CR PA CU JM HT DO PR VI VG AI AG KN MS GP DM MQ LC VC BB GD TT AW CW BQ SX MF BL KY TC BS',
+  sa: 'AR BO BR CL CO EC FK GF GY PY PE SR UY VE',
+  eu: 'AL AD AT BY BE BA BG HR CY CZ DK EE FO FI FR DE GI GR GG HU IS IE IM IT JE XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO SM RS SK SI ES SE CH UA GB VA AX SJ TR GE AM AZ',
+  me: 'AE BH IL IQ IR JO KW LB OM PS QA SA SY YE',
+  af: 'DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU YT MA MZ NA NE NG RE RW SH ST SN SC SL SO ZA SS SD TZ TG TN UG EH ZM ZW',
+  cas: 'KZ KG TJ TM UZ',
+  sas: 'AF BD BT IN MV NP PK LK',
+  eas: 'CN HK MO JP KR KP MN TW',
+  sea: 'BN KH ID LA MY MM PH SG TH TL VN',
+  oc: 'AU NZ FJ PF NC PG SB VU WS TO KI MH FM PW NR TV CK NU WF GU MP AS',
+};
+const CC_REGION = {};
+for (const [id, list] of Object.entries(REGION_COUNTRIES)) for (const cc of list.split(' ')) CC_REGION[cc] = id;
+const regionOf = (a) => a.cc === 'RU' ? (a.lon < 60 ? 'eu' : 'eas') : CC_REGION[a.cc];
 
 let AP = new Map(), CN = {}, AP_LIST = [];
 let flights = [];
@@ -627,9 +646,9 @@ function goRegion(id) {
     return;
   }
   zoomToBox(r.box);
-  const test = inBox(r.box);
+  const test = (a) => regionOf(a) === r.id;
   regionStats(r.name, test);
-  setFilter(r.name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true);
+  setFilter(r.name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test);
 }
 
 function selectCountry(feat, silent) {
@@ -653,12 +672,12 @@ function selectCountry(feat, silent) {
   const name = feat.properties.name;
   const test = (a) => d3.geoContains(feat, [a.lon, a.lat]);
   regionStats(name, test);
-  setFilter(name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true);
+  setFilter(name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test);
 }
 
 /* ---------- filter + list ---------- */
-function setFilter(label, test, ap, fromRegion) {
-  filter = { label, test, ap, fromRegion };
+function setFilter(label, test, ap, fromRegion, apTest) {
+  filter = { label, test, ap, fromRegion, apTest };
   $('#filterLabel').textContent = label;
   $('#filterChip').hidden = false;
   drawFlights(); renderList();
@@ -715,7 +734,7 @@ function renderTops() {
   const fs = flights.filter((f) => !filter || filter.test(f));
   $('#topsScope').textContent = filter ? `${filter.label} \u00b7 ${plural(fs.length, 'flight')}` : `All ${plural(fs.length, 'flight')}`;
   const visits = [];
-  for (const f of fs) for (const c of [f.from, f.to]) { const a = AP.get(c); visits.push({ key: c, code: c, label: a ? (a.city || a.name) : '' }); }
+  for (const f of fs) for (const c of [f.from, f.to]) { const a = AP.get(c); if (filter && filter.apTest && !(a && filter.apTest(a))) continue; visits.push({ key: c, code: c, label: a ? (a.city || a.name) : '' }); }
   fillTop('#topAirports', topTen(visits), visits.length || 1, (r) => setFilter(`${r.code} \u00b7 ${r.label}`, (f) => f.from === r.code || f.to === r.code, r.code));
   fillTop('#topAirlines', topTen(fs.map((f) => ({ key: (f.airline || '').trim(), label: (f.airline || '').trim() }))), fs.length || 1,
     (r) => setFilter(r.label, (f) => (f.airline || '').trim() === r.key));
