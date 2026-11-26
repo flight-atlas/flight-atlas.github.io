@@ -89,7 +89,10 @@ button { cursor: pointer; }
 #map:active { cursor: grabbing; }
 
 .regions { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
-.regions button { pointer-events: auto; }
+.regions button, .regions select { pointer-events: auto; }
+.regions select { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 5px 30px 5px 12px; font-size: 14px; font-weight: 500; box-shadow: var(--shadow); -webkit-appearance: none; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 14px center, right 9px center; background-size: 5px 5px; background-repeat: no-repeat; }
 .regions button {
   flex: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
   border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500; box-shadow: var(--shadow);
@@ -201,6 +204,23 @@ ol.flights { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); colum
   .stat b { font-size: 22px; }
   .regions { top: 8px; left: 8px; right: 8px; gap: 4px; }
   .regions button { padding: 4px 9px; font-size: 12px; }
+}
+@media (max-width: 600px) {
+  .app { gap: 10px; padding-block: 10px; }
+  .top { gap: 8px; }
+  .brand h1 { font-size: 22px; }
+  .who { font-size: 13px; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 12px; width: 100%; }
+  .stat b { font-size: 18px; }
+  .stat small { font-size: 9.5px; letter-spacing: .06em; white-space: nowrap; }
+  .unit-btn { grid-column: 3; justify-self: start; grid-row: 1; }
+  .stats .stat:nth-child(3) { display: none; }
+  .mapwrap { height: 68svh; min-height: 360px; }
+  .regions button { display: none; }
+  .regions select { display: block; }
+  .readout { padding: 6px 10px; max-width: calc(100% - 70px); }
+  .readout h2 { font-size: 16px; }
+  .readout p { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
@@ -421,6 +441,7 @@ const gLabels = root.append('g');
 const projection = d3.geoNaturalEarth1();
 const path = d3.geoPath(projection);
 const flat = d3.geoNaturalEarth1();          // unrotated twin, for measuring boxes
+let SMALL = false;                            // phone-sized map: thinner routes, smaller dots, fewer labels
 let W = 800, H = 500, CX = 400, DEG = 1;     // CX: map centre x at zoom 1; DEG: px per degree of longitude at the equator
 let geoFine = null, geoCoarse = null, geo = null, countries = [], borders = null;
 let lonC = 0, fineTimer = null;
@@ -450,6 +471,7 @@ const xForLon = (lon, k) => W / 2 - k * (CX + lon * DEG);
 function size() {
   const r = svg.node().getBoundingClientRect();
   W = Math.max(200, r.width); H = Math.max(200, r.height);
+  SMALL = W < 600;
   svg.attr('viewBox', `0 0 ${W} ${H}`);
   projection.rotate([0, 0]).fitExtent([[6, 52], [W - 6, H - 6]], { type: 'Sphere' });
   flat.scale(projection.scale()).translate(projection.translate());
@@ -515,7 +537,7 @@ function drawFlights() {
   const routes = routesData();
   gRoutes.selectAll('path').data(routes, (d) => d.key).join('path')
     .attr('class', (d) => 'route' + (filter && !d.match ? ' dim' : ''))
-    .attr('stroke-width', (d) => 1.3 + Math.log2(d.n) * 1.1)
+    .attr('stroke-width', (d) => SMALL ? 0.7 + Math.log2(d.n) * 0.45 : 1.3 + Math.log2(d.n) * 1.1)
     .attr('d', (d) => path(lineOf(d)));
   gHits.selectAll('path').data(routes, (d) => d.key).join('path')
     .attr('class', 'route-hit')
@@ -538,13 +560,13 @@ function drawFlights() {
 }
 function styleForZoom() {
   const k = K;
-  const rOf = (d) => 3 + Math.sqrt(d.n) * 1.3;          // dot radius in screen px
+  const rOf = (d) => SMALL ? 1.6 + Math.sqrt(d.n) * 0.55 : 3 + Math.sqrt(d.n) * 1.3;   // dot radius in screen px
   gAps.selectAll('circle').attr('r', (d) => rOf(d) / k);
   // Greedy label placement in screen space: busiest airports (and those in the
   // current filter) claim space first; a label is dropped if all four spots collide.
   const order = apRows.slice().sort((x, y) => (filter ? (y.match - x.match) : 0) || y.n - x.n);
   const placed = [], spot = new Map();
-  const CH = 6.8, LH = 13, PAD = 2;
+  const CH = SMALL ? 6.2 : 6.8, LH = SMALL ? 12 : 13, PAD = SMALL ? 7 : 2;
   for (const d of order) {
     const [px, py] = projection([d.ap.lon, d.ap.lat]);
     const sx = px * k, sy = py * k, r = rOf(d), w = d.ap.code.length * CH, g = r + 3;
@@ -561,7 +583,7 @@ function styleForZoom() {
     }
   }
   gLabels.selectAll('text')
-    .attr('font-size', 11 / k)
+    .attr('font-size', (SMALL ? 10 : 11) / k)
     .attr('stroke-width', 3 / k)
     .each(function (d) {
       const p = spot.get(d.ap.code), t = d3.select(this);
@@ -621,6 +643,7 @@ function regionStats(name, apTest) {
 
 function markRegion(id) {
   document.querySelectorAll('#regions button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+  const sel = $('#regionSelect'); if (sel) sel.value = REGIONS.some((r) => r.id === id) ? id : '';
   if (id === null) { $('#roTitle').textContent = 'Custom view'; $('#roBody').textContent = 'Pick a region, or click a country to zoom to it'; }
 }
 function goRegion(id) {
@@ -628,8 +651,15 @@ function goRegion(id) {
   selectCountry(null, true);
   markRegion(id);
   if (id === 'world') {
-    const lon0 = 360 * Math.round(lonC / 360);
-    svg.transition().duration(reduced ? 0 : 900).call(zoom.transform, d3.zoomIdentity.translate(xForLon(lon0, 1), 0));
+    if (SMALL && H > W * 0.8) {
+      // Tall phone screen: the whole world would be a thin strip, so fill the height instead,
+      // centred on the most-visited airport. Swipe sideways to go round the globe.
+      const home = apRows[0] ? apRows[0].ap.lon : 0;
+      zoomToBox([home - 55, -48, home + 55, 72], 3);
+    } else {
+      const lon0 = 360 * Math.round(lonC / 360);
+      svg.transition().duration(reduced ? 0 : 900).call(zoom.transform, d3.zoomIdentity.translate(xForLon(lon0, 1), 0));
+    }
     clearFilter();
     const s = totals();
     $('#roTitle').textContent = 'World';
@@ -832,6 +862,11 @@ function bind() {
     b.addEventListener('click', () => goRegion(r.id));
     rg.append(b);
   }
+  const sel = el('select'); sel.id = 'regionSelect'; sel.setAttribute('aria-label', 'Zoom to region');
+  const custom = el('option', null, 'Custom view'); custom.value = ''; custom.hidden = true; sel.append(custom);
+  for (const r of REGIONS) { const o = el('option', null, r.name); o.value = r.id; sel.append(o); }
+  sel.addEventListener('change', () => { if (sel.value) goRegion(sel.value); });
+  rg.append(sel);
   $('#zIn').addEventListener('click', () => svg.transition().duration(reduced ? 0 : 300).call(zoom.scaleBy, 1.8));
   $('#zOut').addEventListener('click', () => svg.transition().duration(reduced ? 0 : 300).call(zoom.scaleBy, 1 / 1.8));
   $('#zReset').addEventListener('click', () => goRegion('world'));
