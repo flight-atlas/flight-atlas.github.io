@@ -1,10 +1,12 @@
 [
   {
     "slug": "sambright",
-    "name": "sambright"
+    "name": "sambright",
+    "flightmemory": "sambright"
   },
   {
     "slug": "austinpilot",
-    "name": "austinpilot"
+    "name": "austinpilot",
+    "flightmemory": "austinpilot"
   }
 ]

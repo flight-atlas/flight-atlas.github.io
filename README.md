@@ -9,12 +9,29 @@ docs/                      ← the public website (GitHub Pages serves this fold
   <slug>/index.html        ← that person's map (generated)
   <slug>/flights.json      ← that person's flights (edit this)
 template/                  ← page templates; edit these, then run build.py
-users.json                 ← who has a page: [{ "slug", "name" }]
+users.json                 ← who has a page: [{ "slug", "name", "flightmemory" }]
+sync, sync.py              ← one-command sync from FlightMemory + publish
 build.py                   ← regenerates docs/ pages from the templates
 tools/import_flightmemory.py  ← turns a FlightMemory flight list (sources/*.txt) into flights.json
 tools/airline_codes.json      ← airline code → name lookup used by the importer
 sources/                   ← raw flight lists copied from FlightMemory
 ```
+
+## Syncing from FlightMemory
+
+Update flights on FlightMemory as usual, then run:
+
+```
+~/code/flight-atlas/sync
+```
+
+It signs in to FlightMemory for everyone in `users.json` (read only), refreshes their
+`docs/<slug>/flights.json`, adds any new airports, rebuilds, commits and pushes.
+If nothing changed it says so and publishes nothing. Options:
+
+- `./sync --dry-run`  show what would change, write nothing
+- `./sync --setup`    save or change the FlightMemory passwords (stored in the macOS keychain, never in this repo)
+- `./sync --force`    accept a sync that removes more than 10% of someone's flights
 
 ## Common tasks
 
