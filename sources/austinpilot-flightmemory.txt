@@ -1774,3 +1774,4 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1773	2026-09-24	BIO	FRA	VL	1145	Airbus 320neo	Economy	Bilbao / Spain / Sondica	Frankfurt / Germany / Rhein-Main
 1774	2026-09-25	FRA	JFK	DE	2016	Airbus 330-900	Business	Frankfurt / Germany / Rhein-Main	New York / USA / John F. Kennedy
 1775	2026-11-25	JFK	MBJ	B6	479	Airbus 321neo	Economy	New York / USA / John F. Kennedy	Montego Bay / Jamaica / Sangster International
+1776	2026-11-28	MBJ	JFK	B6	580	Airbus 321neo	Economy	Montego Bay / Jamaica / Sangster International	New York / USA / John F. Kennedy

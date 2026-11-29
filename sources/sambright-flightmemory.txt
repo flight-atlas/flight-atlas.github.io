@@ -478,3 +478,4 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 477	2026-08-12	NAN	LAX	Fiji Airways	810	Airbus 350-900	Business	Nadi / Fiji / International	Los Angeles / USA / International
 478	2026-08-12	LAX	JFK	JetBlue	824	Airbus 321	Business	Los Angeles / USA / International	New York / USA / John F. Kennedy
 479	2026-11-25	JFK	MBJ	JetBlue	479	Airbus 321neo	Economy	New York / USA / John F. Kennedy	Montego Bay / Jamaica / Sangster International
+480	2026-11-28	MBJ	JFK	JetBlue	580	Airbus 321neo	Economy	Montego Bay / Jamaica / Sangster International	New York / USA / John F. Kennedy
