@@ -202,10 +202,13 @@ def airline_namer():
     openflights = {}
     unknown = set()
 
-    def name(a):
+    def name(a, date=""):
         a = a.strip()
         if a in codes:
-            return codes[a]
+            v = codes[a]
+            if isinstance(v, list):          # code reused over time: [[since-date, name], ...], oldest first
+                return next((n for since, n in reversed(v) if (date or "9999") >= since), v[0][1])
+            return v
         if re.fullmatch(r"[A-Z0-9]{2}", a):
             if not openflights:
                 path = ensure_download("airlines.dat", "https://raw.githubusercontent.com/jpatokal/openflights/master/data/airlines.dat")
@@ -264,7 +267,7 @@ def main():
 
         flights = [{
             "id": f"fm{r['no']:04d}", "date": r["date"], "from": r["from"], "to": r["to"],
-            "airline": namer(r["airline"]), "flight": r["flight"], "aircraft": r["aircraft"], "cls": r["class"],
+            "airline": namer(r["airline"], r["date"]), "flight": r["flight"], "aircraft": r["aircraft"], "cls": r["class"],
         } for r in recs]
 
         key = lambda f: (f["date"], f["from"], f["to"], f["flight"])

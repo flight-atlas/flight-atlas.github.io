@@ -28,9 +28,12 @@ def clean(s):
     return s
 
 
-def airline_name(a):
+def airline_name(a, date=""):
     a = clean(a)
-    return codes.get(a, a)
+    v = codes.get(a, a)
+    if isinstance(v, list):                  # code reused over time: [[since-date, name], ...], oldest first
+        return next((n for since, n in reversed(v) if (date or "9999") >= since), v[0][1])
+    return v
 
 
 lines = src.read_text(encoding="utf8").splitlines()
@@ -52,7 +55,7 @@ flights, missing = [], set()
 for n, date, frm, to, airline, fno, aircraft, cls in rows:
     flights.append({
         "id": f"fm{int(n):04d}", "date": clean(date), "from": clean(frm), "to": clean(to),
-        "airline": airline_name(airline), "flight": clean(fno), "aircraft": clean(aircraft), "cls": clean(cls),
+        "airline": airline_name(airline, clean(date)), "flight": clean(fno), "aircraft": clean(aircraft), "cls": clean(cls),
     })
     missing.update(c for c in (frm, to) if c not in airports)
 

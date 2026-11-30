@@ -60,7 +60,16 @@
  "MS": "EgyptAir",
  "MU": "China Eastern Airlines",
  "MW": "Mokulele Airlines",
- "MX": "Mexicana",
+ "MX": [
+  [
+   "",
+   "Mexicana"
+  ],
+  [
+   "2018-01-01",
+   "Breeze Airways"
+  ]
+ ],
  "NH": "All Nippon Airways",
  "NI": "Portugalia",
  "NW": "Northwest Airlines",
