@@ -684,7 +684,13 @@ function selectCountry(feat, silent) {
   const [[w, s0], [e, n0]] = d3.geoBounds(target);
   zoomToBox([w, s0, e, n0], 60);
   const name = feat.properties.name;
-  const test = (a) => d3.geoContains(feat, [a.lon, a.lat]);
+  // Inside the outline, or in the same country as the airports inside it: small islands such as
+  // Baltra (Galapagos) are missing from the outline but their airports still belong to the country.
+  const inside = (a) => d3.geoContains(feat, [a.lon, a.lat]);
+  const ccs = new Set(Object.keys(CN).filter((c) => CN[c] === name));
+  const tally = d3.rollup(apRows.map((d) => d.ap).filter(inside), (v) => v.length, (a) => a.cc);
+  if (tally.size) ccs.add(d3.greatest(tally, (e) => e[1])[0]);
+  const test = (a) => ccs.has(a.cc) || inside(a);
   regionStats(name, test);
   setFilter(name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test);
 }
