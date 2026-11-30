@@ -137,6 +137,13 @@ class FlightMemory:
         return [to_record(n, c) for n, c in sorted(found.items())]
 
 
+def airport_code(code):
+    """FlightMemory marks closed airports with an extra X, sometimes in front (XUIO) and
+    sometimes at the end (DENX). Always put it at the end: the real code first, then X."""
+    code = code.strip().upper()
+    return code[1:] + "X" if re.fullmatch(r"X[A-Z]{3}", code) else code
+
+
 def to_record(n, c):
     first = lambda cell: cell[0] if cell else ""
     raw = first(c[1])
@@ -150,7 +157,7 @@ def to_record(n, c):
         (fno, airline) = (al[0], "") if al[0].isdigit() else ("", al[0])
     cls = next((CLASSES[s.lower()] for s in c[9] if s.lower() in CLASSES), "")
     return {
-        "no": n, "date": date, "from": first(c[2]), "to": first(c[4]),
+        "no": n, "date": date, "from": airport_code(first(c[2])), "to": airport_code(first(c[4])),
         "airline": airline, "flight": fno, "aircraft": first(c[8]), "class": cls,
         "from_place": " / ".join(c[3]), "to_place": " / ".join(c[5]),
     }
