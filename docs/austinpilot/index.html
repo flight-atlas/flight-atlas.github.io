@@ -118,10 +118,10 @@ button { cursor: pointer; }
 .grat { fill: none; stroke: var(--grat); stroke-width: .6; vector-effect: non-scaling-stroke; }
 .country { fill: var(--land); stroke: none; cursor: pointer; }
 .country:hover { fill: var(--land-hover); }
-.country.sel { fill: var(--land-hover); }
+.country.sel { fill: color-mix(in srgb, var(--accent) 16%, var(--land)); stroke: var(--accent); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .borders { fill: none; stroke: var(--border); stroke-width: .7; vector-effect: non-scaling-stroke; pointer-events: none; }
-.route { fill: none; stroke: var(--route); stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .85; }
-.route.dim { opacity: .14; }
+.route { fill: none; stroke: var(--route); stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .85; pointer-events: none; }
+.route.dim { opacity: .05; }
 .route-hit { fill: none; stroke: transparent; stroke-width: 12; vector-effect: non-scaling-stroke; cursor: pointer; }
 .ap { fill: var(--panel); stroke: var(--airport); vector-effect: non-scaling-stroke; stroke-width: 2; cursor: pointer; }
 .ap.dim { opacity: .3; }
@@ -576,9 +576,9 @@ function styleForZoom() {
   const k = K;
   const rOf = (d) => SMALL ? 1.6 + Math.sqrt(d.n) * 0.55 : 3 + Math.sqrt(d.n) * 1.3;   // dot radius in screen px
   gAps.selectAll('circle').attr('r', (d) => rOf(d) / k);
-  // Invisible click strips along routes: thin when zoomed out, where routes crowd over the land
-  // and would otherwise swallow clicks meant for countries.
-  gHits.selectAll('path').style('stroke-width', k < 2 ? '4px' : k < 5 ? '8px' : '12px');
+  // Invisible click strips along routes. Zoomed out, long routes cross many countries and would
+  // swallow clicks meant for them, so routes only take clicks once zoomed in (or via the top ten).
+  gHits.selectAll('path').style('pointer-events', k < 3 ? 'none' : null).style('stroke-width', k < 6 ? '8px' : '12px');
   // Greedy label placement in screen space: busiest airports (and those in the
   // current filter) claim space first; a label is dropped if all four spots collide.
   const order = apRows.slice().sort((x, y) => (filter ? (y.match - x.match) : 0) || y.n - x.n);
