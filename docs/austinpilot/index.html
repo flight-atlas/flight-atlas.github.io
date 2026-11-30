@@ -474,9 +474,16 @@ svg.on('pointerdown.pick', (e) => {
   pick = e.isPrimary && e.button === 0 && e.target.classList.contains('country') && d && d.properties
     ? { x: e.clientX, y: e.clientY, id: e.pointerId, name: d.properties.name } : null;
 });
+let picked = 0;                                 // time of the last pick, so the click fallback below doesn't repeat it
 svg.on('pointerup.pick', (e) => {
   const p = pick; pick = null;
-  if (p && p.id === e.pointerId && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 6) nav('country=' + encodeURIComponent(p.name));
+  if (p && p.id === e.pointerId && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 6) { picked = Date.now(); nav('country=' + encodeURIComponent(p.name)); }
+});
+// Fallback for browsers whose pointer events don't arrive here: an ordinary click on a country.
+svg.on('click.pick', (e) => {
+  const d = e.target.__data__;
+  if (Date.now() - picked < 800 || !e.target.classList.contains('country') || !d || !d.properties) return;
+  picked = Date.now(); nav('country=' + encodeURIComponent(d.properties.name));
 });
 svg.on('pointercancel.pick', () => { pick = null; });
 window.addEventListener('pointerdown', (e) => { if (!e.isPrimary) pick = null; }, true);   // second finger: a pinch, not a tap
@@ -703,13 +710,35 @@ function selectCountry(feat, silent) {
   const name = feat.properties.name;
   // Inside the outline, or in the same country as the airports inside it: small islands such as
   // Baltra (Galapagos) are missing from the outline but their airports still belong to the country.
-  const inside = (a) => d3.geoContains(feat, [a.lon, a.lat]);
+  const [[bw, bs], [be, bn]] = d3.geoBounds(feat), memo = new Map();
+  const inBounds = (a) => a.lat >= bs - 0.5 && a.lat <= bn + 0.5 && (bw <= be ? a.lon >= bw - 0.5 && a.lon <= be + 0.5 : a.lon >= bw - 0.5 || a.lon <= be + 0.5);
+  const inside = (a) => {                      // cheap bounding-box check first; the outline test is slow
+    if (!memo.has(a.code)) memo.set(a.code, inBounds(a) && d3.geoContains(feat, [a.lon, a.lat]));
+    return memo.get(a.code);
+  };
   const ccs = new Set(Object.keys(CN).filter((c) => CN[c] === name));
   const tally = d3.rollup(apRows.map((d) => d.ap).filter(inside), (v) => v.length, (a) => a.cc);
   if (tally.size) ccs.add(d3.greatest(tally, (e) => e[1])[0]);
-  const test = (a) => ccs.has(a.cc) || inside(a);
+  // Decide once per airport: the outline test is slow and the filters below ask it thousands of times.
+  const members = new Set();
+  for (const d of apRows) if (ccs.has(d.ap.cc) || inside(d.ap)) members.add(d.ap.code);
+  const test = (a) => members.has(a.code);
   regionStats(name, test);
   setFilter(name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test);
+}
+
+/* ---------- stay current ----------
+   Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
+   version is published; if it's newer than this copy, reload once to get it. */
+const BUILD = '0c990f950a0b';
+function checkVersion() {
+  fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
+    if (!v || !v.build || v.build === BUILD) return;
+    let tried = null; try { tried = sessionStorage.getItem('flightatlas.reloaded'); } catch {}
+    if (tried === v.build) return;                 // already reloaded for this version once; don't loop
+    try { sessionStorage.setItem('flightatlas.reloaded', v.build); } catch {}
+    location.reload();
+  }).catch(() => {});
 }
 
 /* ---------- views in the address bar ----------
@@ -1001,6 +1030,7 @@ async function boot() {
   if (saveEl.dataset.state === 'idle' && saveEl.textContent === 'Loading\u2026') setSave('saved', 'Saved');
   size(); renderStats(); renderList();
   showView(curHash());
+  checkVersion();
   window.addEventListener('popstate', () => showView(curHash()));
 }
 boot().catch((e) => { $('#roTitle').textContent = 'Map failed to load'; $('#roBody').textContent = 'Reload the page to try again.'; console.error(e); });
