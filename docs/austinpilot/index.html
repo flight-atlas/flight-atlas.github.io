@@ -562,6 +562,9 @@ function styleForZoom() {
   const k = K;
   const rOf = (d) => SMALL ? 1.6 + Math.sqrt(d.n) * 0.55 : 3 + Math.sqrt(d.n) * 1.3;   // dot radius in screen px
   gAps.selectAll('circle').attr('r', (d) => rOf(d) / k);
+  // Invisible click strips along routes: thin when zoomed out, where routes crowd over the land
+  // and would otherwise swallow clicks meant for countries.
+  gHits.selectAll('path').style('stroke-width', k < 2 ? '4px' : k < 5 ? '8px' : '12px');
   // Greedy label placement in screen space: busiest airports (and those in the
   // current filter) claim space first; a label is dropped if all four spots collide.
   const order = apRows.slice().sort((x, y) => (filter ? (y.match - x.match) : 0) || y.n - x.n);
@@ -711,20 +714,38 @@ function showView(h) {
   if (kind === 'airport' && AP.has(v)) {
     const a = AP.get(v);
     selectCountry(null, true); markRegion('');
-    return setFilter(`${v} \u00b7 ${a.city || a.name}`, (f) => f.from === v || f.to === v, v);
+    setFilter(`${v} \u00b7 ${a.city || a.name}`, (f) => f.from === v || f.to === v, v);
+    return readoutForFilter();
   }
-  if (kind === 'pair' || kind === 'route') {
+  if ((kind === 'pair' || kind === 'route') && v.split('-').every((c) => AP.has(c))) {
     const [x, y] = v.split('-');
     selectCountry(null, true); markRegion('');
-    return kind === 'pair'
-      ? setFilter(`${x} \u21c4 ${y}`, (f) => [f.from, f.to].sort().join('-') === v)
-      : setFilter(`${x} \u2192 ${y}`, (f) => f.from + '-' + f.to === v);
+    if (kind === 'pair') setFilter(`${x} \u21c4 ${y}`, (f) => [f.from, f.to].sort().join('-') === v);
+    else setFilter(`${x} \u2192 ${y}`, (f) => f.from + '-' + f.to === v);
+    zoomToAirports([AP.get(x), AP.get(y)]);
+    return readoutForFilter();
   }
   if (kind === 'airline' || kind === 'aircraft') {
     selectCountry(null, true); markRegion('');
-    return setFilter(v, (f) => (f[kind] || '').trim() === v);
+    setFilter(v, (f) => (f[kind] || '').trim() === v);
+    return readoutForFilter();
   }
   goRegion('world');
+}
+
+// Corner box shows what is selected, so picking a route, airport, airline or aircraft visibly registers.
+function readoutForFilter() {
+  const fs = flights.filter(filter.test);
+  $('#roTitle').textContent = filter.label;
+  $('#roBody').textContent = `${plural(fs.length, 'flight')} \u00b7 ${fmtDist(d3.sum(fs, distOf))}`;
+}
+// Frame a route's two ends, going the short way round the globe.
+function zoomToAirports([a, b]) {
+  let w = Math.min(a.lon, b.lon), e = Math.max(a.lon, b.lon);
+  if (e - w > 180) [w, e] = [e, w];             // shorter across the date line
+  const span = (e < w ? e + 360 : e) - w, pad = Math.max(2, span * 0.12);
+  const s = Math.min(a.lat, b.lat), n = Math.max(a.lat, b.lat), padY = Math.max(2, (n - s) * 0.12);
+  zoomToBox([w - pad, Math.max(-85, s - padY), e + pad, Math.min(85, n + padY)], 12);
 }
 
 /* ---------- filter + list ---------- */
