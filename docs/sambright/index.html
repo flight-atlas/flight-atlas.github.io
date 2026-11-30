@@ -464,7 +464,22 @@ const zoom = d3.zoom().scaleExtent([1, 90]).on('zoom', (e) => {
   styleForZoom();
   if (e.sourceEvent && e.sourceEvent.type !== 'dblclick') markRegion(null);
 });
+zoom.clickDistance(6);                         // a click that wobbles a few pixels (trackpads) is still a click, not a drag
 svg.call(zoom);
+// Country clicks are detected by hand: even a tiny pan swaps the country shapes for lighter ones,
+// so the shape under the pointer at press time is gone by release and the browser sends no click.
+let pick = null;
+svg.on('pointerdown.pick', (e) => {
+  const d = e.target.__data__;
+  pick = e.isPrimary && e.button === 0 && e.target.classList.contains('country') && d && d.properties
+    ? { x: e.clientX, y: e.clientY, id: e.pointerId, name: d.properties.name } : null;
+});
+svg.on('pointerup.pick', (e) => {
+  const p = pick; pick = null;
+  if (p && p.id === e.pointerId && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 6) nav('country=' + encodeURIComponent(p.name));
+});
+svg.on('pointercancel.pick', () => { pick = null; });
+window.addEventListener('pointerdown', (e) => { if (!e.isPrimary) pick = null; }, true);   // second finger: a pinch, not a tap
 
 const xForLon = (lon, k) => W / 2 - k * (CX + lon * DEG);
 
@@ -492,7 +507,6 @@ function redraw(g) {
     gBase.append('path').attr('class', 'grat');
     gBase.selectAll('path.country').data(countries).join('path')
       .attr('class', (d) => 'country' + (selectedCountry && d.properties.name === selectedCountry.properties.name ? ' sel' : ''))
-      .on('click', (e, d) => nav('country=' + encodeURIComponent(d.properties.name)))
       .on('mousemove', (e, d) => showTip(e, null, d.properties.name))
       .on('mouseleave', hideTip);
     gBase.append('path').attr('class', 'borders');
