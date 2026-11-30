@@ -567,7 +567,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 566	2005-12-10	MAA	DMK	TG	522	Airbus 330-300	Economy	Chennai / India / International	Bangkok / Thailand / Don Muang International
 567	2005-12-11	DMK	UTH	DD	9210	Boeing 737-400	Economy	Bangkok / Thailand / Don Muang International	Udon Thani / Thailand
 568	2005-12-14	VTE	LPQ	QV	103	ATR 72	Economy	Vientiane / Laos / Wattay International	Luang Prabang / Laos
-569	2005-12-17	LPQ	DMK	PQ	635	ATR 72	Economy	Luang Prabang / Laos	Bangkok / Thailand / Don Muang International
+569	2005-12-17	LPQ	DMK	PG	635	ATR 72	Economy	Luang Prabang / Laos	Bangkok / Thailand / Don Muang International
 570	2005-12-17	DMK	KBV	TG	279	Boeing 737-400	Economy	Bangkok / Thailand / Don Muang International	Krabi / Thailand
 571	2005-12-20	HKT	DMK	OG	260	McDonnell Douglas-82	Economy	Phuket / Thailand / International	Bangkok / Thailand / Don Muang International
 572	2005-12-22	DMK	ICN	KE	654	Boeing 777-300	Economy	Bangkok / Thailand / Don Muang International	Seoul / South Korea / Incheon
