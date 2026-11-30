@@ -27,6 +27,7 @@ SOURCES = ROOT / "sources"
 CACHE = ROOT / "dl"                          # git-ignored downloads (OurAirports, OpenFlights)
 AIRPORTS_JSON = DOCS / "data" / "airports.json"
 AIRLINE_CODES = ROOT / "tools" / "airline_codes.json"
+AIRLINE_NAMES = ROOT / "tools" / "airline_names.json"   # preferred spelling for each airline
 KEYCHAIN_SERVICE = "flight-atlas-flightmemory"
 BASE = "https://www.flightmemory.com"
 PAGE = 50
@@ -202,7 +203,13 @@ def airline_namer():
     openflights = {}
     unknown = set()
 
+    aliases = json.loads(AIRLINE_NAMES.read_text()) if AIRLINE_NAMES.exists() else {}
+
     def name(a, date=""):
+        n = lookup(a, date)
+        return aliases.get(n, n)
+
+    def lookup(a, date=""):
         a = a.strip()
         if a in codes:
             v = codes[a]

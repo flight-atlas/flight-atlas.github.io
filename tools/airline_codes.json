@@ -41,7 +41,7 @@
  "GA": "Garuda Indonesia",
  "HP": "America West Airlines",
  "I2": "Iberia Express",
- "IB": "Iberia Airlines",
+ "IB": "Iberia",
  "IW": "Wings Air",
  "JJ": "TAM Airlines",
  "JU": "Air Serbia",
@@ -105,10 +105,11 @@
  "VA": "Virgin Australia",
  "VL": "Lufthansa City Airlines",
  "VN": "Vietnam Airlines",
- "VS": "Virgin Atlantic Airways",
+ "VS": "Virgin Atlantic",
  "VX": "Virgin America",
  "WN": "Southwest Airlines",
  "WY": "Oman Air",
  "X3": "TUIfly",
- "Z8": "Amaszonas"
+ "Z8": "Amaszonas",
+ "PG": "Bangkok Airways"
 }
