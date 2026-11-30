@@ -937,7 +937,7 @@ async function boot() {
   bind();
   const [topo, apData, fl, topoLow] = await Promise.all([
     fetch('../data/countries-50m.json').then((r) => r.json()),
-    fetch('../data/airports.json').then((r) => r.json()),
+    fetch('../data/airports.json', { cache: 'no-cache' }).then((r) => r.json()),
     fetch('flights.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('../data/countries-110m.json').then((r) => r.json()).catch(() => null),
   ]);
