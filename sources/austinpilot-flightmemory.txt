@@ -589,8 +589,8 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 588	2006-03-23	IAH	AUS	CO	1841	Boeing 737-300	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
 589	2006-04-06	DAL	AUS	WN	233	Boeing 737-500	Economy	Dallas / USA / Dallas Love Field	Austin / USA / Bergstrom International
 590	2006-05-17	AUS	IAH	CO	1706	Boeing 737-700	Economy	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
-591	2006-05-17	IAH	XUIO	CO	653	Boeing 737-700	Economy	Houston / USA / George Bush Intercontinental	Quito / Ecuador / Mariscal Sucre
-592	2006-05-22	XUIO	IAH	CO	654	Boeing 737-700	Economy	Quito / Ecuador / Mariscal Sucre	Houston / USA / George Bush Intercontinental
+591	2006-05-17	IAH	UIOX	CO	653	Boeing 737-700	Economy	Houston / USA / George Bush Intercontinental	Quito / Ecuador / Mariscal Sucre
+592	2006-05-22	UIOX	IAH	CO	654	Boeing 737-700	Economy	Quito / Ecuador / Mariscal Sucre	Houston / USA / George Bush Intercontinental
 593	2006-05-22	IAH	AUS	CO	1541	Boeing 737-300	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
 594	2006-05-30	AUS	IAH	CO	1537	Boeing 737-900	Economy	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 595	2006-05-30	IAH	DCA	CO	658	Boeing 737-700	Economy	Houston / USA / George Bush Intercontinental	Washington / USA / National
