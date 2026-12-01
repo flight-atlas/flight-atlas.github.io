@@ -505,22 +505,26 @@ function size() {
   redraw(geoFine); drawFlights();
 }
 
+// The country shapes are built once and only their outlines change between detail levels.
+// Removing the element under a finger kills the rest of that touch gesture (iPad pinch, drag),
+// because later touch events go to the removed element and never reach the map.
+let coarseByName = new Map();
 function redraw(g) {
-  if (!g) return;
-  if (g !== geo) {                             // swap detail level: rebuild country shapes
-    geo = g; countries = g.countries; borders = g.borders;
-    gBase.selectAll('*').remove();
+  if (!g || !geoFine) return;
+  if (!gBase.select('.sphere').size()) {
     gBase.append('path').attr('class', 'sphere');
     gBase.append('path').attr('class', 'grat');
-    gBase.selectAll('path.country').data(countries).join('path')
+    gBase.selectAll('path.country').data(geoFine.countries).join('path')
       .attr('class', (d) => 'country' + (selectedCountry && d.properties.name === selectedCountry.properties.name ? ' sel' : ''))
       .on('mousemove', (e, d) => showTip(e, null, d.properties.name))
       .on('mouseleave', hideTip);
     gBase.append('path').attr('class', 'borders');
   }
+  geo = g; borders = g.borders;
+  const low = g !== geoFine;
   gBase.select('.sphere').attr('d', path({ type: 'Sphere' }));
   gBase.select('.grat').attr('d', path(d3.geoGraticule10()));
-  gBase.selectAll('path.country').attr('d', path);
+  gBase.selectAll('path.country').attr('d', (d) => path(low ? coarseByName.get(d.properties.name) || d : d));
   gBase.select('.borders').attr('d', path(borders));
   gRoutes.selectAll('path').attr('d', (d) => path(lineOf(d)));
   gHits.selectAll('path').attr('d', (d) => path(lineOf(d)));
@@ -1020,6 +1024,7 @@ async function boot() {
   });
   geoFine = toGeo(topo);
   geoCoarse = topoLow ? toGeo(topoLow) : null;
+  if (geoCoarse) for (const f of geoCoarse.countries) coarseByName.set(f.properties.name, f);
   for (const f of geoFine.countries) fineByName.set(f.properties.name, f);
   flights = (fl && Array.isArray(fl.flights)) ? fl.flights : [];
   const api = await Promise.race([apiReady, new Promise((r) => setTimeout(() => r(undefined), 300))]);
