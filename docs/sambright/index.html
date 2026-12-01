@@ -125,8 +125,8 @@ button { cursor: pointer; }
 .routes-on .route:not(.dim) { opacity: 1; }
 .route-hit { fill: none; stroke: transparent; stroke-width: 12; vector-effect: non-scaling-stroke; cursor: pointer; }
 .ap { fill: var(--panel); stroke: var(--airport); vector-effect: non-scaling-stroke; stroke-width: 2; cursor: pointer; }
-.ap.dim { opacity: .1; }
-.aplabel.dim { opacity: .18; }
+.ap.dim { opacity: .05; }
+.aplabel.dim { opacity: .08; }
 .ap.on { fill: var(--airport); }
 .aplabel { font-family: var(--f-mono); font-weight: 700; fill: var(--airport); paint-order: stroke; stroke: var(--land); stroke-linejoin: round; pointer-events: none; }
 
@@ -737,7 +737,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = 'a8a7537adaf4';
+const BUILD = 'bcf513431ec1';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
