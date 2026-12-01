@@ -588,17 +588,17 @@ function drawFlights() {
   styleForZoom();
 }
 const rOf = (d) => SMALL ? 1.6 + Math.sqrt(d.n) * 0.55 : 3 + Math.sqrt(d.n) * 1.3;   // dot radius in screen px
-// Dots of nearby airports (ORD and MDW) overlap, and the one drawn last would take the click even
-// when it's faded or the pointer is nearer the other's centre. Pick the airport whose centre is
-// nearest the pointer, preferring the highlighted ones.
+// Dots of nearby airports (ORD and MDW, EWR and LGA) overlap, and the one drawn last would take
+// the pointer even when it's faded. Among the dots under the pointer, a highlighted one always
+// beats a faded one (faded dots are drawn underneath); within each kind the nearest centre wins.
 function apAt(e, d0) {
   const [x, y] = d3.pointer(e, root.node());
   let best = d0, bestScore = Infinity;
   for (const d of apRows) {
     const [px, py] = projection([d.ap.lon, d.ap.lat]);
     const dist = Math.hypot(px - x, py - y) * K;
-    if (dist > rOf(d) + 2) continue;
-    const score = dist + (filter && !d.match ? 3 : 0);          // a small nudge towards highlighted ones
+    if (dist > rOf(d) + 1) continue;
+    const score = dist + (filter && !d.match ? 1e6 : 0);
     if (score < bestScore) { best = d; bestScore = score; }
   }
   return best;
