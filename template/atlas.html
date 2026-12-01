@@ -563,7 +563,7 @@ function drawFlights() {
   const routes = routesData();
   gRoutes.selectAll('path').data(routes, (d) => d.key).join('path')
     .attr('class', (d) => 'route' + (filter && !d.match ? ' dim' : ''))
-    .attr('stroke-width', (d) => SMALL ? 0.7 + Math.log2(d.n) * 0.45 : 1.3 + Math.log2(d.n) * 1.1)
+    .attr('stroke-width', SMALL ? 1 : 1.6)
     .attr('d', (d) => path(lineOf(d)));
   gRoutes.classed('routes-on', !!filter);
   if (filter) gRoutes.selectAll('path:not(.dim)').raise();     // selected routes on top of the faded ones
