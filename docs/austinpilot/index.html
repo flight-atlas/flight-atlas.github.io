@@ -578,17 +578,33 @@ function drawFlights() {
     .attr('class', (d) => 'ap' + (filter && !d.match ? ' dim' : '') + (filter && filter.ap === d.ap.code ? ' on' : ''))
     .attr('cx', (d) => projection([d.ap.lon, d.ap.lat])[0])
     .attr('cy', (d) => projection([d.ap.lon, d.ap.lat])[1])
-    .on('mousemove', (e, d) => showTip(e, null, null, `<b>${d.ap.code}</b> ${esc(d.ap.name)}<br>${esc(d.ap.city || '')}${d.ap.city ? ', ' : ''}${esc(CN[d.ap.cc] || d.ap.cc)} \u00b7 ${plural(d.n, 'visit')}`))
+    .on('mousemove', (e, d0) => { const d = apAt(e, d0); showTip(e, null, null, `<b>${d.ap.code}</b> ${esc(d.ap.name)}<br>${esc(d.ap.city || '')}${d.ap.city ? ', ' : ''}${esc(CN[d.ap.cc] || d.ap.cc)} \u00b7 ${plural(d.n, 'visit')}`); })
     .on('mouseleave', hideTip)
-    .on('click', (e, d) => { e.stopPropagation(); nav('airport=' + d.ap.code); });
+    .on('click', (e, d) => { e.stopPropagation(); nav('airport=' + apAt(e, d).ap.code); });
+  if (filter) gAps.selectAll('circle:not(.dim)').raise();       // highlighted airports on top of faded ones
   gLabels.selectAll('text').data(apRows, (d) => d.ap.code).join('text')
     .attr('class', 'aplabel')
     .text((d) => d.ap.code);
   styleForZoom();
 }
+const rOf = (d) => SMALL ? 1.6 + Math.sqrt(d.n) * 0.55 : 3 + Math.sqrt(d.n) * 1.3;   // dot radius in screen px
+// Dots of nearby airports (ORD and MDW) overlap, and the one drawn last would take the click even
+// when it's faded or the pointer is nearer the other's centre. Pick the airport whose centre is
+// nearest the pointer, preferring the highlighted ones.
+function apAt(e, d0) {
+  const [x, y] = d3.pointer(e, root.node());
+  let best = d0, bestScore = Infinity;
+  for (const d of apRows) {
+    const [px, py] = projection([d.ap.lon, d.ap.lat]);
+    const dist = Math.hypot(px - x, py - y) * K;
+    if (dist > rOf(d) + 2) continue;
+    const score = dist + (filter && !d.match ? 3 : 0);          // a small nudge towards highlighted ones
+    if (score < bestScore) { best = d; bestScore = score; }
+  }
+  return best;
+}
 function styleForZoom() {
   const k = K;
-  const rOf = (d) => SMALL ? 1.6 + Math.sqrt(d.n) * 0.55 : 3 + Math.sqrt(d.n) * 1.3;   // dot radius in screen px
   gAps.selectAll('circle').attr('r', (d) => rOf(d) / k);
   // Invisible click strips along routes. Zoomed out, long routes cross many countries and would
   // swallow clicks meant for them, so routes only take clicks once zoomed in (or via the top ten).
@@ -737,7 +753,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = 'b010a6c01652';
+const BUILD = 'e705843b858b';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
