@@ -611,7 +611,8 @@ function styleForZoom() {
   // swallow clicks meant for them, so routes only take clicks once zoomed in (or via the top ten).
   // On touch screens a fingertip covers several routes, so taps always go to countries and airports;
   // routes are still reachable from the lists below the map.
-  gHits.selectAll('path').style('pointer-events', TOUCH || k < 3 ? 'none' : null).style('stroke-width', k < 6 ? '8px' : '12px');
+  // Faded routes (outside the current selection) never take the pointer either.
+  gHits.selectAll('path').style('pointer-events', (d) => TOUCH || k < 3 || (filter && !d.match) ? 'none' : null).style('stroke-width', k < 6 ? '8px' : '12px');
   // Greedy label placement in screen space: busiest airports (and those in the
   // current filter) claim space first; a label is dropped if all four spots collide.
   const order = apRows.slice().sort((x, y) => (filter ? (y.match - x.match) : 0) || y.n - x.n);
@@ -756,7 +757,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = 'c35269034a74';
+const BUILD = '5f7e62fa0817';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
