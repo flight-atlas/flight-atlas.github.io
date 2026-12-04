@@ -542,9 +542,9 @@ function routesData() {
     if (!AP.has(f.from) || !AP.has(f.to)) continue;
     const key = [f.from, f.to].sort().join('-');
     let r = m.get(key);
-    if (!r) { r = { key, a: f.from, b: f.to, n: 0, km: distOf(f), match: false }; m.set(key, r); }
+    if (!r) { r = { key, a: f.from, b: f.to, n: 0, sel: 0, km: distOf(f), match: false }; m.set(key, r); }
     r.n++;
-    if (!filter || filter.test(f)) r.match = true;
+    if (!filter || filter.test(f)) { r.match = true; r.sel++; }
   }
   return [...m.values()].sort((x, y) => x.n - y.n);
 }
@@ -552,10 +552,12 @@ function airportsData() {
   const m = new Map();
   for (const f of flights) for (const c of [f.from, f.to]) {
     const a = AP.get(c); if (!a) continue;
-    let r = m.get(c); if (!r) { r = { ap: a, n: 0, match: false }; m.set(c, r); }
-    r.n++; if (!filter || (filter.test(f) && (!filter.apTest || filter.apTest(a)))) r.match = true;   // region view: airports outside it stay faded
+    let r = m.get(c); if (!r) { r = { ap: a, n: 0, sel: 0, match: false }; m.set(c, r); }
+    r.n++; if (!filter || (filter.test(f) && (!filter.apTest || filter.apTest(a)))) { r.match = true; r.sel++; }   // region view: airports outside it stay faded
   }
-  return [...m.values()].sort((x, y) => y.n - x.n);
+  // Dot size counts only the flights in the current selection (all flights when nothing is selected).
+  for (const r of m.values()) r.size = filter ? Math.max(1, r.sel) : r.n;
+  return [...m.values()].sort((x, y) => y.size - x.size);
 }
 const lineOf = (r) => ({ type: 'LineString', coordinates: [[AP.get(r.a).lon, AP.get(r.a).lat], [AP.get(r.b).lon, AP.get(r.b).lat]] });
 
@@ -571,7 +573,7 @@ function drawFlights() {
   gHits.selectAll('path').data(routes, (d) => d.key).join('path')
     .attr('class', 'route-hit')
     .attr('d', (d) => path(lineOf(d)))
-    .on('mousemove', (e, d) => showTip(e, null, null, `<b>${d.a} \u21c4 ${d.b}</b><br>${fmtDist(d.km)} \u00b7 ${plural(d.n, 'flight')}`))
+    .on('mousemove', (e, d) => showTip(e, null, null, `<b>${d.a} \u21c4 ${d.b}</b><br>${fmtDist(d.km)} \u00b7 ${visits(d, 'flight')}`))
     .on('mouseleave', hideTip)
     .on('click', (e, d) => nav('pair=' + d.key));
   apRows = airportsData();
@@ -579,7 +581,7 @@ function drawFlights() {
     .attr('class', (d) => 'ap' + (filter && !d.match ? ' dim' : '') + (filter && filter.ap === d.ap.code ? ' on' : ''))
     .attr('cx', (d) => projection([d.ap.lon, d.ap.lat])[0])
     .attr('cy', (d) => projection([d.ap.lon, d.ap.lat])[1])
-    .on('mousemove', (e, d0) => { const d = apAt(e, d0); showTip(e, null, null, `<b>${d.ap.code}</b> ${esc(d.ap.name)}<br>${esc(d.ap.city || '')}${d.ap.city ? ', ' : ''}${esc(CN[d.ap.cc] || d.ap.cc)} \u00b7 ${plural(d.n, 'visit')}`); })
+    .on('mousemove', (e, d0) => { const d = apAt(e, d0); showTip(e, null, null, `<b>${d.ap.code}</b> ${esc(d.ap.name)}<br>${esc(d.ap.city || '')}${d.ap.city ? ', ' : ''}${esc(CN[d.ap.cc] || d.ap.cc)} \u00b7 ${visits(d, 'visit')}`); })
     .on('mouseleave', hideTip)
     .on('click', (e, d) => { e.stopPropagation(); nav('airport=' + apAt(e, d).ap.code); });
   if (filter) gAps.selectAll('circle:not(.dim)').raise();       // highlighted airports on top of faded ones
@@ -588,7 +590,8 @@ function drawFlights() {
     .text((d) => d.ap.code);
   styleForZoom();
 }
-const rOf = (d) => SMALL ? 1.6 + Math.sqrt(d.n) * 0.55 : 3 + Math.sqrt(d.n) * 1.3;   // dot radius in screen px
+const visits = (d, w) => filter && d.sel < d.n ? `${plural(d.sel, w)} here, ${fmtNum(d.n)} in all` : plural(d.n, w);
+const rOf = (d) => SMALL ? 1.6 + Math.sqrt(d.size) * 0.55 : 3 + Math.sqrt(d.size) * 1.3;   // dot radius in screen px
 // Dots of nearby airports (ORD and MDW, EWR and LGA) overlap, and the one drawn last would take
 // the pointer even when it's faded. Among the dots under the pointer, a highlighted one always
 // beats a faded one (faded dots are drawn underneath); within each kind the nearest centre wins.
@@ -615,7 +618,7 @@ function styleForZoom() {
   gHits.selectAll('path').style('pointer-events', (d) => TOUCH || k < 3 || (filter && !d.match) ? 'none' : null).style('stroke-width', k < 6 ? '8px' : '12px');
   // Greedy label placement in screen space: busiest airports (and those in the
   // current filter) claim space first; a label is dropped if all four spots collide.
-  const order = apRows.slice().sort((x, y) => (filter ? (y.match - x.match) : 0) || y.n - x.n);
+  const order = apRows.slice().sort((x, y) => (filter ? (y.match - x.match) : 0) || y.size - x.size);
   const placed = [], spot = new Map();
   const CH = SMALL ? 6.2 : 6.8, LH = SMALL ? 12 : 13, PAD = SMALL ? 7 : 2;
   for (const d of order) {
@@ -698,7 +701,7 @@ function goRegion(id) {
     if (SMALL && H > W * 0.8) {
       // Tall phone screen: the whole world would be a thin strip, so fill the height instead,
       // centred on the most-visited airport. Swipe sideways to go round the globe.
-      const home = apRows[0] ? apRows[0].ap.lon : 0;
+      const top = d3.greatest(apRows, (d) => d.n), home = top ? top.ap.lon : 0;
       zoomToBox([home - 55, -48, home + 55, 72], 3);
     } else {
       const lon0 = 360 * Math.round(lonC / 360);
