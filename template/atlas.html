@@ -442,6 +442,7 @@ const gLabels = root.append('g');
 const projection = d3.geoNaturalEarth1();
 const path = d3.geoPath(projection);
 const flat = d3.geoNaturalEarth1();          // unrotated twin, for measuring boxes
+const TOUCH = matchMedia('(pointer: coarse)').matches;   // finger, not mouse: routes don't take taps
 let SMALL = false;                            // phone-sized map: thinner routes, smaller dots, fewer labels
 let W = 800, H = 500, CX = 400, DEG = 1;     // CX: map centre x at zoom 1; DEG: px per degree of longitude at the equator
 let geoFine = null, geoCoarse = null, geo = null, countries = [], borders = null;
@@ -608,7 +609,9 @@ function styleForZoom() {
   gAps.selectAll('circle').attr('r', (d) => rOf(d) / k);
   // Invisible click strips along routes. Zoomed out, long routes cross many countries and would
   // swallow clicks meant for them, so routes only take clicks once zoomed in (or via the top ten).
-  gHits.selectAll('path').style('pointer-events', k < 3 ? 'none' : null).style('stroke-width', k < 6 ? '8px' : '12px');
+  // On touch screens a fingertip covers several routes, so taps always go to countries and airports;
+  // routes are still reachable from the lists below the map.
+  gHits.selectAll('path').style('pointer-events', TOUCH || k < 3 ? 'none' : null).style('stroke-width', k < 6 ? '8px' : '12px');
   // Greedy label placement in screen space: busiest airports (and those in the
   // current filter) claim space first; a label is dropped if all four spots collide.
   const order = apRows.slice().sort((x, y) => (filter ? (y.match - x.match) : 0) || y.n - x.n);
