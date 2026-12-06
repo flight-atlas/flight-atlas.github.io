@@ -472,7 +472,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 471	2004-07-29	DME	LHR	BA	873	Boeing 767-300	Business	Moscow / Russia / Domodedovo	London / United Kingdom / Heathrow
 472	2004-07-29	LHR	JFK	BA	183	Boeing 747-400	Business	London / United Kingdom / Heathrow	New York / USA / John F. Kennedy
 473	2004-07-30	JFK	LIM	LA	531	Boeing 767-300	Economy	New York / USA / John F. Kennedy	Lima / Peru / Internacional Jorge Chavez
-474	2004-07-31	LIM	SCL	LA	531	Boeing 767-300	Economy	Lima / Peru / Internacional Jorge Chavez	Santiago de Chile / Chile / Arturo Merino Benítez
+474	2004-07-30	LIM	SCL	LA	531	Boeing 767-300	Economy	Lima / Peru / Internacional Jorge Chavez	Santiago de Chile / Chile / Arturo Merino Benítez
 475	2004-08-01	SCL	PMC	LA	81	Airbus 320	Economy	Santiago de Chile / Chile / Arturo Merino Benítez	Puerto Montt / Chile / El Tepual
 476	2004-08-01	PMC	PUQ	LA	81	Airbus 320	Economy	Puerto Montt / Chile / El Tepual	Punta Arenas / Chile / Pres Ibanez
 477	2004-08-06	PUQ	PMC	LA	296	Airbus 319	Economy	Punta Arenas / Chile / Pres Ibanez	Puerto Montt / Chile / El Tepual
@@ -550,8 +550,8 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 549	2005-08-28	IAH	AUS	CO	1433	Boeing 737-800	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
 550	2005-09-23	AUS	PHX	WN	2660	Boeing 737-300	Economy	Austin / USA / Bergstrom International	Phoenix / USA / Sky Harbor Airport
 551	2005-09-23	PHX	SNA	WN	770	Boeing 737-700	Economy	Phoenix / USA / Sky Harbor Airport	Santa Ana / USA / John Wayne
-552	2005-09-25	SNA	PHX	WN	2773	Boeing 737-700	Economy	Santa Ana / USA / John Wayne	Phoenix / USA / Sky Harbor Airport
-553	2005-09-25	PHX	AUS	WN	2587	Boeing 737-700	Economy	Phoenix / USA / Sky Harbor Airport	Austin / USA / Bergstrom International
+552	2005-09-28	SNA	PHX	WN	2773	Boeing 737-700	Economy	Santa Ana / USA / John Wayne	Phoenix / USA / Sky Harbor Airport
+553	2005-09-28	PHX	AUS	WN	2587	Boeing 737-700	Economy	Phoenix / USA / Sky Harbor Airport	Austin / USA / Bergstrom International
 554	2005-11-04	AUS	IAH	CO	532	Boeing 737-800	Economy	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 555	2005-11-04	IAH	PTY	CO	888	Boeing 737-800	Economy	Houston / USA / George Bush Intercontinental	Panama / Panama / Tocumen
 556	2005-11-07	PTY	IAH	CO	889	Boeing 737-800	Economy	Panama / Panama / Tocumen	Houston / USA / George Bush Intercontinental
@@ -619,7 +619,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 618	2006-08-19	SEA	IAH	CO	408	Boeing 737-700	First	Seattle / USA / Seattle-Tacoma International	Houston / USA / George Bush Intercontinental
 619	2006-08-19	IAH	AUS	CO	1583	Boeing 737-500	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
 620	2006-08-20	AUS	ATL	DL	4523	CRJ-700	Economy	Austin / USA / Bergstrom International	Atlanta / USA / Hartsfield Jackson
-621	2006-08-21	ATL	PHL	DL	468	Boeing 757-200	First	Atlanta / USA / Hartsfield Jackson	Philadelphia / USA / International
+621	2006-08-20	ATL	PHL	DL	468	Boeing 757-200	First	Atlanta / USA / Hartsfield Jackson	Philadelphia / USA / International
 622	2006-08-21	PHL	IAH	CO	1077	Boeing 737-800	First	Philadelphia / USA / International	Houston / USA / George Bush Intercontinental
 623	2006-08-21	IAH	AUS	CO	1533	Boeing 757-300	First	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
 624	2006-09-17	AUS	EWR	CO	251	Boeing 737-700	Economy	Austin / USA / Bergstrom International	Newark / USA / Liberty
@@ -708,7 +708,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 707	2007-12-07	HOU	AUS	WN	2183	Boeing 737-500	Economy	Houston / USA / William P. Hobby	Austin / USA / Bergstrom International
 708	2007-12-08	AUS	ATL	DL	466	McDonnell Douglas-88	Economy	Austin / USA / Bergstrom International	Atlanta / USA / Hartsfield Jackson
 709	2007-12-08	ATL	VIE	DL	40	Boeing 767-300	Economy	Atlanta / USA / Hartsfield Jackson	Vienna / Austria / Schwechat
-710	2007-12-08	VIE	DIA	QR	94	Airbus 320	Economy	Vienna / Austria / Schwechat	Doha / Qatar / International
+710	2007-12-09	VIE	DIA	QR	94	Airbus 320	Economy	Vienna / Austria / Schwechat	Doha / Qatar / International
 711	2007-12-12	DIA	DXB	QR	118	Airbus 320	Economy	Doha / Qatar / International	Dubai / United Arab Emirates / International
 712	2007-12-12	DXB	ATL	DL	7	Boeing 777-200	Economy	Dubai / United Arab Emirates / International	Atlanta / USA / Hartsfield Jackson
 713	2007-12-13	ATL	AUS	DL	4677	CRJ-200	Economy	Atlanta / USA / Hartsfield Jackson	Austin / USA / Bergstrom International
@@ -1227,7 +1227,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1226	2015-04-09	BOS	EWR	UA	1900	Boeing 737-800	Economy	Boston / USA / Logan	Newark / USA / Liberty
 1227	2015-04-09	EWR	ITH	UA	3590	Dash 8-300	Economy	Newark / USA / Liberty	Ithaca / USA / Tompkins County
 1228	2015-05-04	JFK	SFO	UA	514	Boeing 757-200	Economy	New York / USA / John F. Kennedy	San Francisco / USA / International
-1229	2015-05-04	SFO	EWR	UA	1118	Boeing 757-300	First	San Francisco / USA / International	Newark / USA / Liberty
+1229	2015-05-05	SFO	EWR	UA	1118	Boeing 757-300	First	San Francisco / USA / International	Newark / USA / Liberty
 1230	2015-05-15	JFK	SFO	UA	514	Boeing 757-200	Economy	New York / USA / John F. Kennedy	San Francisco / USA / International
 1231	2015-05-20	SFO	FRA	UA	926	Boeing 747-400	Business	San Francisco / USA / International	Frankfurt / Germany / Rhein-Main
 1232	2015-05-21	FRA	PSA	LH	314	Embraer 190	Economy	Frankfurt / Germany / Rhein-Main	Pisa / Italy / Galileo Galilei
@@ -1355,7 +1355,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1354	2017-04-13	UYU	LPB	Z8	309	CRJ-200	Economy	Uyuni / Bolivia	La Paz / Bolivia / El Alto
 1355	2017-04-14	LPB	CUZ	P9	330	Boeing 737-500	Economy	La Paz / Bolivia / El Alto	Cuzco / Peru / Alejandro Velasco Astete
 1356	2017-04-17	CUZ	BOG	AV	144	Airbus 319	Business	Cuzco / Peru / Alejandro Velasco Astete	Bogota / Colombia / El Dorado
-1357	2017-04-17	BOG	JFK	AV	20	Airbus 330-200	Business	Bogota / Colombia / El Dorado	New York / USA / John F. Kennedy
+1357	2017-04-18	BOG	JFK	AV	20	Airbus 330-200	Business	Bogota / Colombia / El Dorado	New York / USA / John F. Kennedy
 1358	2017-05-21	EWR	SFO	UA	1170	Boeing 757-200	Economy	Newark / USA / Liberty	San Francisco / USA / International
 1359	2017-05-25	SFO	FRA	UA	58	Boeing 747-400	Business	San Francisco / USA / International	Frankfurt / Germany / Rhein-Main
 1360	2017-05-26	FRA	OPO	LH	1178	Airbus 321	Economy	Frankfurt / Germany / Rhein-Main	Porto / Portugal / Francisco Sa Carneiro
