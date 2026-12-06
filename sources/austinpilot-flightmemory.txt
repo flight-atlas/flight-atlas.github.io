@@ -472,7 +472,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 471	2004-07-29	DME	LHR	BA	873	Boeing 767-300	Business	Moscow / Russia / Domodedovo	London / United Kingdom / Heathrow
 472	2004-07-29	LHR	JFK	BA	183	Boeing 747-400	Business	London / United Kingdom / Heathrow	New York / USA / John F. Kennedy
 473	2004-07-30	JFK	LIM	LA	531	Boeing 767-300	Economy	New York / USA / John F. Kennedy	Lima / Peru / Internacional Jorge Chavez
-474	2004-07-30	LIM	SCL	LA	531	Boeing 767-300	Economy	Lima / Peru / Internacional Jorge Chavez	Santiago de Chile / Chile / Arturo Merino Benítez
+474	2004-07-31	LIM	SCL	LA	531	Boeing 767-300	Economy	Lima / Peru / Internacional Jorge Chavez	Santiago de Chile / Chile / Arturo Merino Benítez
 475	2004-08-01	SCL	PMC	LA	81	Airbus 320	Economy	Santiago de Chile / Chile / Arturo Merino Benítez	Puerto Montt / Chile / El Tepual
 476	2004-08-01	PMC	PUQ	LA	81	Airbus 320	Economy	Puerto Montt / Chile / El Tepual	Punta Arenas / Chile / Pres Ibanez
 477	2004-08-06	PUQ	PMC	LA	296	Airbus 319	Economy	Punta Arenas / Chile / Pres Ibanez	Puerto Montt / Chile / El Tepual
@@ -1355,7 +1355,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1354	2017-04-13	UYU	LPB	Z8	309	CRJ-200	Economy	Uyuni / Bolivia	La Paz / Bolivia / El Alto
 1355	2017-04-14	LPB	CUZ	P9	330	Boeing 737-500	Economy	La Paz / Bolivia / El Alto	Cuzco / Peru / Alejandro Velasco Astete
 1356	2017-04-17	CUZ	BOG	AV	144	Airbus 319	Business	Cuzco / Peru / Alejandro Velasco Astete	Bogota / Colombia / El Dorado
-1357	2017-04-18	BOG	JFK	AV	20	Airbus 330-200	Business	Bogota / Colombia / El Dorado	New York / USA / John F. Kennedy
+1357	2017-04-17	BOG	JFK	AV	20	Airbus 330-200	Business	Bogota / Colombia / El Dorado	New York / USA / John F. Kennedy
 1358	2017-05-21	EWR	SFO	UA	1170	Boeing 757-200	Economy	Newark / USA / Liberty	San Francisco / USA / International
 1359	2017-05-25	SFO	FRA	UA	58	Boeing 747-400	Business	San Francisco / USA / International	Frankfurt / Germany / Rhein-Main
 1360	2017-05-26	FRA	OPO	LH	1178	Airbus 321	Economy	Frankfurt / Germany / Rhein-Main	Porto / Portugal / Francisco Sa Carneiro
