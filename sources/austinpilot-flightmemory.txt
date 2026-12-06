@@ -344,7 +344,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 343	2002-12-07	SJU	STT	AA	5138	ATR 42	Economy	San Juan / Puerto Rico / Luis Muñoz Marín Int'l	St. Thomas Island / U.S. Virgin Islands / Cyril E King
 344	2002-12-12	STT	SJU	AA	5139	ATR 42	Economy	St. Thomas Island / U.S. Virgin Islands / Cyril E King	San Juan / Puerto Rico / Luis Muñoz Marín Int'l
 345	2002-12-12	SJU	IAH	CO	1112	Boeing 737-800	First	San Juan / Puerto Rico / Luis Muñoz Marín Int'l	Houston / USA / George Bush Intercontinental
-346	2002-12-12	IAH	SFO	CO	1480	Boeing 737-700	First	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
+346	2002-12-12	IAH	SFO	CO	1480	Boeing 737-700	Economy	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
 347	2002-12-17	SFO	LHR	VS	20	Boeing 747-400	Business	San Francisco / USA / International	London / United Kingdom / Heathrow
 348	2002-12-21	LTN	GVA	DS	912	Boeing 737-300	Economy	London / United Kingdom / Luton	Geneva / Switzerland / Geneve-Cointrin
 349	2002-12-28	CDG	AMS	KL	1238	Boeing 737-800	Economy	Paris / France / Charles de Gaulle	Amsterdam / Netherlands / Schiphol
@@ -360,7 +360,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 359	2003-02-24	SLC	SFO	DL	1895	Boeing 737-300	Economy	Salt Lake City / USA / International	San Francisco / USA / International
 360	2003-03-12	SFO	EWR	CO	749	Boeing 737-800	First	San Francisco / USA / International	Newark / USA / Liberty
 361	2003-03-13	EWR	IAD	CO	2252	ERJ-145	Economy	Newark / USA / Liberty	Washington / USA / Dulles
-362	2003-03-14	IAD	IAH	CO	775	Boeing 737-500	First	Washington / USA / Dulles	Houston / USA / George Bush Intercontinental
+362	2003-03-14	IAD	IAH	CO	775	Boeing 737-500	Economy	Washington / USA / Dulles	Houston / USA / George Bush Intercontinental
 363	2003-03-14	IAH	SFO	CO	1227	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
 364	2003-03-19	SFO	CLE	CO	1208	Boeing 737-700	First	San Francisco / USA / International	Cleveland / USA / Hopkins International Airport
 365	2003-03-19	CLE	YUL	CO	2350	ERJ-135	Economy	Cleveland / USA / Hopkins International Airport	Montreal / Canada / Pierre Elliott Trudeau/Dorval
@@ -569,7 +569,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 568	2005-12-14	VTE	LPQ	QV	103	ATR 72	Economy	Vientiane / Laos / Wattay International	Luang Prabang / Laos
 569	2005-12-17	LPQ	DMK	PG	635	ATR 72	Economy	Luang Prabang / Laos	Bangkok / Thailand / Don Muang International
 570	2005-12-17	DMK	KBV	TG	279	Boeing 737-400	Economy	Bangkok / Thailand / Don Muang International	Krabi / Thailand
-571	2005-12-20	HKT	DMK	OX	260	McDonnell Douglas-82	Economy	Phuket / Thailand / International	Bangkok / Thailand / Don Muang International
+571	2005-12-20	HKT	DMK	OG	260	McDonnell Douglas-82	Economy	Phuket / Thailand / International	Bangkok / Thailand / Don Muang International
 572	2005-12-22	DMK	ICN	KE	654	Boeing 777-300	Economy	Bangkok / Thailand / Don Muang International	Seoul / South Korea / Incheon
 573	2005-12-22	ICN	ATL	KE	35	Boeing 777-200	Economy	Seoul / South Korea / Incheon	Atlanta / USA / Hartsfield Jackson
 574	2005-12-22	ATL	AUS	DL	551	Boeing 737-200	Economy	Atlanta / USA / Hartsfield - Jackson Int.	Austin / USA / Bergstrom International
@@ -917,7 +917,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 916	2010-12-11	SJU	IAH	CO	1617	Boeing 737-900	Economy	San Juan / Puerto Rico / Luis Muñoz Marín Int'l	Houston / USA / George Bush Intercontinental
 917	2010-12-11	IAH	AUS	CO	1541	Boeing 737-500	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
 918	2011-01-01	AUS	IAH	CO	1431	Boeing 737-500	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
-919	2011-01-01	IAH	EWR	CO	810	Boeing 777-200	Business	Houston / USA / George Bush Intercontinental	Newark / USA / Liberty
+919	2011-01-01	IAH	EWR	CO	810	Boeing 777-200	First	Houston / USA / George Bush Intercontinental	Newark / USA / Liberty
 920	2011-01-01	EWR	BOM	CO	48	Boeing 777-200	Business	Newark / USA / Liberty	Mumbai (Bombay) / India / Chhatrapati Shivaji
 921	2011-01-03	BOM	PNQ	9W	202	Boeing 737-800	Economy	Mumbai (Bombay) / India / Chhatrapati Shivaji	Pune / India / Lohegaon
 922	2011-01-07	PNQ	BOM	9W	102	Boeing 737-800	Economy	Pune / India / Lohegaon	Mumbai (Bombay) / India / Chhatrapati Shivaji
@@ -1329,7 +1329,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1328	2016-09-14	SEA	EWR	UA	1695	Boeing 737-900	First	Seattle / USA / Seattle-Tacoma International	Newark / USA / Liberty
 1329	2016-09-22	EWR	ZRH	UA	134	Boeing 767-400	Economy	Newark / USA / Liberty	Zurich / Switzerland / Kloten
 1330	2016-09-25	ZRH	EWR	UA	135	Boeing 767-400	Economy	Zurich / Switzerland / Kloten	Newark / USA / Liberty
-1331	2016-09-25	EWR	ORD	UA	743	Boeing 767-300	Business	Newark / USA / Liberty	Chicago / USA / O'Hare
+1331	2016-09-25	EWR	ORD	UA	743	Boeing 767-300	First	Newark / USA / Liberty	Chicago / USA / O'Hare
 1332	2016-09-25	ORD	SLC	UA	5433	Embraer 175	First	Chicago / USA / O'Hare	Salt Lake City / USA / International
 1333	2016-09-27	SLC	ORD	UA	320	Airbus 319	Economy	Salt Lake City / USA / International	Chicago / USA / O'Hare
 1334	2016-09-27	ORD	HPN	UA	3819	ERJ-145	Economy	Chicago / USA / O'Hare	White Plains / USA / Westchester
@@ -1373,7 +1373,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1372	2017-07-20	EWR	SFO	UA	637	Boeing 777-200	Business	Newark / USA / Liberty	San Francisco / USA / International
 1373	2017-07-20	SFO	HNL	UA	300	Boeing 777-200	First	San Francisco / USA / International	Honolulu / USA / International
 1374	2017-07-23	HNL	EWR	UA	14	Boeing 767-300	First	Honolulu / USA / International	Newark / USA / Liberty
-1375	2017-08-07	JFK	FRA	SQ	25	Airbus 380	Business	New York / USA / John F. Kennedy	Frankfurt / Germany / Rhein-Main
+1375	2017-08-07	JFK	FRA	SQ	25	Airbus 380	Premium Economy	New York / USA / John F. Kennedy	Frankfurt / Germany / Rhein-Main
 1376	2017-08-13	FRA	JFK	SQ	26	Airbus 380	Business	Frankfurt / Germany / Rhein-Main	New York / USA / John F. Kennedy
 1377	2017-08-17	EWR	YVR	UA	1778	Boeing 737-900	Economy	Newark / USA / Liberty	Vancouver / Canada / International
 1378	2017-08-19	YVR	DEN	UA	545	Airbus 320	First	Vancouver / Canada / International	Denver / USA / International
@@ -1431,7 +1431,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1430	2018-07-26	FRA	BCN	LH	1128	Airbus 321	Economy	Frankfurt / Germany / Rhein-Main	Barcelona / Spain / El Prat International
 1431	2018-07-30	BCN	EWR	UA	121	Boeing 777-200	Business	Barcelona / Spain / El Prat International	Newark / USA / Liberty
 1432	2018-08-03	EWR	CDG	UA	57	Boeing 767-400	Economy	Newark / USA / Liberty	Paris / France / Charles de Gaulle
-1433	2018-08-07	FRA	JFK	LH	400	Airbus 380	Business	Frankfurt / Germany / Rhein-Main	New York / USA / John F. Kennedy
+1433	2018-08-07	FRA	JFK	LH	400	Airbus 380	Premium Economy	Frankfurt / Germany / Rhein-Main	New York / USA / John F. Kennedy
 1434	2018-09-01	LGA	IAH	UA	2098	Boeing 737-700	Economy	New York / USA / LaGuardia	Houston / USA / George Bush Intercontinental
 1435	2018-09-01	IAH	CRP	UA	6059	Embraer 175	First	Houston / USA / George Bush Intercontinental	Corpus Christi / USA / International
 1436	2018-09-04	CRP	HOU	WN	40	Boeing 737-700	Economy	Corpus Christi / USA / International	Houston / USA / William P. Hobby
@@ -1475,8 +1475,8 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1474	2019-04-05	SFO	EWR	UA	726	Boeing 777-200	Business	San Francisco / USA / International	Newark / USA / Liberty
 1475	2019-04-13	EWR	TLV	UA	84	Boeing 787-10	Economy	Newark / USA / Liberty	Tel Aviv / Israel / Ben Gurion
 1476	2019-04-22	TLV	EWR	UA	91	Boeing 777-300	Economy	Tel Aviv / Israel / Ben Gurion	Newark / USA / Liberty
-1477	2019-05-07	EWR	SFO	UA	748	Boeing 777-200	First	Newark / USA / Liberty	San Francisco / USA / International
-1478	2019-05-10	SFO	IAD	UA	291	Boeing 777-200		San Francisco / USA / International	Washington / USA / Dulles
+1477	2019-05-07	EWR	SFO	UA	748	Boeing 777-200	Business	Newark / USA / Liberty	San Francisco / USA / International
+1478	2019-05-10	SFO	IAD	UA	291	Boeing 777-200	Premium Economy	San Francisco / USA / International	Washington / USA / Dulles
 1479	2019-05-10	IAD	FLL	UA	2232	Boeing 737-900	First	Washington / USA / Dulles	Fort Lauderdale / USA / Hollywood
 1480	2019-05-12	FLL	LGA	WN	3613	Boeing 737-700	Economy	Fort Lauderdale / USA / Hollywood	New York / USA / LaGuardia
 1481	2019-05-21	EWR	SFO	UA	1991	Boeing 757-200	Business	Newark / USA / Liberty	San Francisco / USA / International
@@ -1546,7 +1546,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1545	2021-09-07	MIA	EWR	UA	708	Boeing 757-200	Economy	Miami / USA / International	Newark / USA / Liberty
 1546	2021-09-15	JFK	PHX	B6	135	Airbus 321	Economy	New York / USA / John F. Kennedy	Phoenix / USA / Sky Harbor
 1547	2021-09-19	PHX	JFK	B6	2236	Airbus 320	Economy	Phoenix / USA / Sky Harbor	New York / USA / John F. Kennedy
-1548	2021-10-08	EWR	LAX	UA	628	Boeing 777-200		Newark / USA / Liberty	Los Angeles / USA / International
+1548	2021-10-08	EWR	LAX	UA	628	Boeing 777-200	Premium Economy	Newark / USA / Liberty	Los Angeles / USA / International
 1549	2021-10-11	LAX	EWR	UA	479	Boeing 757-200	Economy	Los Angeles / USA / International	Newark / USA / Liberty
 1550	2021-11-21	JFK	DOH	QR	704	Airbus 350-1000	Business	New York / USA / John F. Kennedy	Doha / Qatar / Hamad International
 1551	2021-11-22	DOH	MLE	QR	674	Boeing 777-300	Business	Doha / Qatar / Hamad International	Male / Maldives
@@ -1586,7 +1586,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1585	2022-09-24	EWR	SEA	UA	1969	Boeing 737-700	Economy	Newark / USA / Liberty	Seattle / USA / Seattle-Tacoma International
 1586	2022-09-27	SEA	EWR	UA	2092	Boeing 737-800	Economy	Seattle / USA / Seattle-Tacoma International	Newark / USA / Liberty
 1587	2022-10-07	EWR	SFO	UA	1257	Boeing 757-200	Economy	Newark / USA / Liberty	San Francisco / USA / International
-1588	2022-10-10	SFO	EWR	UA	2059	Boeing 777-300		San Francisco / USA / International	Newark / USA / Liberty
+1588	2022-10-10	SFO	EWR	UA	2059	Boeing 777-300	Premium Economy	San Francisco / USA / International	Newark / USA / Liberty
 1589	2022-10-31	LGA	DCA	DL	5821	Embraer 175	Economy	New York / USA / LaGuardia	Washington / USA / National
 1590	2022-11-01	DCA	LGA	DL	5620	Embraer 175	Economy	Washington / USA / National	New York / USA / LaGuardia
 1591	2022-11-11	LGA	ORD	UA	1878	Airbus 319	Economy	New York / USA / LaGuardia	Chicago / USA / O'Hare
@@ -1656,9 +1656,9 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1655	2024-01-15	DEN	LGA	WN	446	Boeing 737-800	Economy	Denver / USA / International	New York / USA / LaGuardia
 1656	2024-02-17	EWR	PDX	UA	2107	Boeing 737-900	Economy	Newark / USA / Liberty	Portland / USA / International
 1657	2024-02-24	PDX	EWR	UA	498	Boeing 737 MAX 8	Economy	Portland / USA / International	Newark / USA / Liberty
-1658	2024-03-23	EWR	SFO	UA	1250	Boeing 777-300		Newark / USA / Liberty	San Francisco / USA / International
+1658	2024-03-23	EWR	SFO	UA	1250	Boeing 777-300	Premium Economy	Newark / USA / Liberty	San Francisco / USA / International
 1659	2024-03-23	SFO	BIH	UA	4730	CRJ-700	Economy	San Francisco / USA / International	Bishop / USA
-1660	2024-03-31	LAX	EWR	UA	1731	Boeing 787-9		Los Angeles / USA / International	Newark / USA / Liberty
+1660	2024-03-31	LAX	EWR	UA	1731	Boeing 787-9	Premium Economy	Los Angeles / USA / International	Newark / USA / Liberty
 1661	2024-04-19	JFK	PDL	S4	246	Airbus 321neo	Economy	New York / USA / John F. Kennedy	Ponta Delgada / Portugal / Nordela
 1662	2024-04-23	PDL	JFK	S4	247	Airbus 321neo	Business	Ponta Delgada / Portugal / Nordela	New York / USA / John F. Kennedy
 1663	2024-05-24	JFK	SAN	AS	25	Boeing 737-800	Economy	New York / USA / John F. Kennedy	San Diego / USA / Lindbergh Field
@@ -1727,7 +1727,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1726	2025-11-26	MIA	SKB	AA	3084	Airbus 321	Economy	Miami / USA / International	Basse Terre / St. Kitts and Nevis / Robert L Bradshaw
 1727	2025-11-30	SKB	JFK	B6	297	Airbus 320	Economy	Basse Terre / St. Kitts and Nevis / Robert L Bradshaw	New York / USA / John F. Kennedy
 1728	2025-12-10	LGA	DCA	AA	4627	Embraer 175	Economy	New York / USA / LaGuardia	Washington / USA / Ronald Reagan National
-1729	2025-12-12	DCA	LGA	DL	5606	Embraer 175	Business	Washington / USA / Ronald Reagan National	New York / USA / LaGuardia
+1729	2025-12-12	DCA	LGA	DL	5606	Embraer 175	Economy	Washington / USA / Ronald Reagan National	New York / USA / LaGuardia
 1730	2025-12-18	EWR	ATH	EK	210	Boeing 777-300	Business	Newark / USA / Liberty	Athens / Greece / Eleftherios Venizelos
 1731	2025-12-30	ATH	AMS	KL	1956	Boeing 737-800	Economy	Athens / Greece / Eleftherios Venizelos	Amsterdam / Netherlands / Schiphol
 1732	2026-01-04	AMS	BOS	B6	32	Airbus 321neo	Business	Amsterdam / Netherlands / Schiphol	Boston / USA / Logan

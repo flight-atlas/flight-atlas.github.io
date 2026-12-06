@@ -13,6 +13,7 @@ Uses only the Python standard library.
 import csv
 import html.parser
 import http.cookiejar
+import itertools
 import json
 import re
 import subprocess
@@ -31,7 +32,7 @@ AIRLINE_NAMES = ROOT / "tools" / "airline_names.json"   # preferred spelling for
 KEYCHAIN_SERVICE = "flight-atlas-flightmemory"
 BASE = "https://www.flightmemory.com"
 PAGE = 50
-CLASSES = {"economy": "Economy", "premium economy": "Premium Economy", "business": "Business", "first": "First"}
+CLASSES = {"economy": "Economy", "economyplus": "Premium Economy", "premium economy": "Premium Economy", "business": "Business", "first": "First"}
 USER_AGENT = "flight-atlas-sync/1.0"
 
 
@@ -165,7 +166,10 @@ def to_record(n, c):
         airline, fno = al[0], al[1]
     elif len(al) == 1:
         (fno, airline) = (al[0], "") if al[0].isdigit() else ("", al[0])
-    cls = next((CLASSES[s.lower()] for s in c[9] if s.lower() in CLASSES), "")
+    # The cell reads seat, class, then "Passenger/Crew/Cockpit" and the trip purpose ("Business" or
+    # "Personal"), so only look before the role: a business trip in economy is not Business class.
+    seat_cls = list(itertools.takewhile(lambda p: p.lower() not in ("passenger", "crew", "cockpit", "pilot/cockpit"), c[9]))
+    cls = next((CLASSES[s.lower()] for s in seat_cls if s.lower() in CLASSES), "")
     return {
         "no": n, "date": date, "from": airport_code(first(c[2])), "to": airport_code(first(c[4])),
         "airline": airline, "flight": fno, "aircraft": first(c[8]), "class": cls,
