@@ -482,76 +482,76 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 481	2004-08-14	LAX	ELP	WN	2889	Boeing 737-300	Economy	Los Angeles / USA / International	El Paso / USA / International
 482	2004-08-14	ELP	AUS	WN	1334	Boeing 737-300	Economy	El Paso / USA / International	Austin / USA / Bergstrom International
 483	2004-09-24	AUS	PHX	WN	1871	Boeing 737-300	Economy	Austin / USA / Bergstrom International	Phoenix / USA / Sky Harbor Airport
-484	2004-11-25	AUS	SJC	AA	579	McDonnell Douglas-83	Economy	Austin / USA / Bergstrom International	San Jose / USA / Norman Y. Mineta
-485	2004-11-26	SJC	AUS	AA	502	McDonnell Douglas-82	Economy	San Jose / USA / Norman Y. Mineta	Austin / USA / Bergstrom International
-486	2004-12-03	AUS	IAH	CO	532	Boeing 737-800	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
-487	2004-12-03	IAH	SJU	CO	1212	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	San Juan / Puerto Rico / Luis Muñoz Marín Int'l
-488	2004-12-03	SJU	STT	9K	833	Cessna 402	Economy	San Juan / Puerto Rico / Luis Muñoz Marín Int'l	St. Thomas Island / U.S. Virgin Islands / Cyril E King
-489	2004-12-08	STT	SJU	9K	808	Cessna 402	Economy	St. Thomas Island / U.S. Virgin Islands / Cyril E King	San Juan / Puerto Rico / Luis Muñoz Marín Int'l
-490	2004-12-08	SJU	EWR	CO	1946	Boeing 767-200	First	San Juan / Puerto Rico / Luis Muñoz Marín Int'l	Newark / USA / Liberty
-491	2004-12-08	EWR	AUS	CO	550	Boeing 737-500	First	Newark / USA / Liberty	Austin / USA / Bergstrom International
-492	2004-12-30	AUS	LAS	WN	2434	Boeing 737-700	Economy	Austin / USA / Bergstrom International	Las Vegas / USA / McCarran International
-493	2004-12-30	LAS	SLC	WN	1217	Boeing 737-300	Economy	Las Vegas / USA / McCarran International	Salt Lake City / USA / International
-494	2005-01-06	SLC	LAS	WN	852	Boeing 737-700	Economy	Salt Lake City / USA / International	Las Vegas / USA / McCarran International
-495	2005-01-06	LAS	AUS	WN	1157	Boeing 737-300	Economy	Las Vegas / USA / McCarran International	Austin / USA / Bergstrom International
-496	2005-02-01	AUS	IAH	CO	732	Boeing 737-800	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
-497	2005-02-01	IAH	IND	CO	500	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	Indianapolis / USA / International
-498	2005-02-03	IND	IAH	CO	1583	Boeing 737-800	First	Indianapolis / USA / International	Houston / USA / George Bush Intercontinental
-499	2005-02-03	IAH	AUS	CO	741	Boeing 737-300	First	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
-500	2005-02-26	AUS	EWR	CO	251	Boeing 737-500	Economy	Austin / USA / Bergstrom International	Newark / USA / Liberty
-501	2005-02-26	EWR	SJU	CO	1656	Boeing 737-900	First	Newark / USA / Liberty	San Juan / Puerto Rico / Luis Muñoz Marín Int'l
-502	2005-02-27	SJU	DOM	AA	5062	ATR 72	Economy	San Juan / Puerto Rico / Luis Muñoz Marín Int'l	Melville Hall / Dominica / Melville Hall Airport
-503	2005-03-02	DOM	SJU	AA	5063	ATR 72	Economy	Melville Hall / Dominica / Melville Hall Airport	San Juan / Puerto Rico / Luis Muñoz Marín Int'l
-504	2005-03-02	SJU	FLL	AA	1960	Boeing 757-200	Economy	San Juan / Puerto Rico / Luis Muñoz Marín Int'l	Fort Lauderdale / USA / Hollywood
-505	2005-03-03	FLL	IAH	CO	1649	Boeing 757-200	First	Fort Lauderdale / USA / Hollywood	Houston / USA / George Bush Intercontinental
-506	2005-03-03	IAH	AUS	CO	633	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
-507	2005-04-02	AUS	LAS	WN	607	Boeing 737-300	Economy	Austin / USA / Bergstrom International	Las Vegas / USA / McCarran International
-508	2005-04-04	LAS	AUS	WN	1944	Boeing 737-300	Economy	Las Vegas / USA / McCarran International	Austin / USA / Bergstrom International
-509	2005-04-13	AUS	CVG	DL	1524	McDonnell Douglas-88	Economy	Austin / USA / Bergstrom International	Cincinnati / USA / Northern Kentucky
-510	2005-04-13	CVG	DCA	DL	5182	CRJ-200	Economy	Cincinnati / USA / Northern Kentucky	Washington / USA / National
-511	2005-04-14	DCA	ATL	DL	1515	McDonnell Douglas-88	Economy	Washington / USA / National	Atlanta / USA / Hartsfield Jackson
-512	2005-04-14	ATL	AUS	DL	1101	McDonnell Douglas-88	Economy	Atlanta / USA / Hartsfield Jackson	Austin / USA / Bergstrom International
-513	2005-05-13	AUS	HOU	WN	1337	Boeing 737-300	Economy	Austin / USA / Bergstrom International	Houston / USA / William P. Hobby
-514	2005-06-13	AUS	IAH	CO	440	Boeing 737-800	Economy	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
-515	2005-06-13	IAH	LGA	CO	1832	Boeing 737-800	Economy	Houston / USA / George Bush Intercontinental	New York / USA / LaGuardia
-516	2005-06-17	EWR	AUS	CO	350	Boeing 737-500	Economy	Newark / USA / Liberty	Austin / USA / Bergstrom International
-517	2005-06-18	AUS	MEM	NW	3499	Avro 146-RJ85	First	Austin / USA / Bergstrom International	Memphis / USA / International
-518	2005-06-18	MEM	AMS	NW	58	McDonnell Douglas-10-30	Economy	Memphis / USA / International	Amsterdam / Netherlands / Schiphol
-519	2005-06-19	AMS	MRS	KL	1411	Fokker 70	Economy	Amsterdam / Netherlands / Schiphol	Marseille / France / Marignane-Provence
-520	2005-06-23	FNI	LTN	FR	3257	Boeing 737-800	Economy	Nimes / France / Arles-Camargue (Garons)	London / United Kingdom / Luton
-521	2005-06-26	LHR	CDG	BD	181	Airbus 319	Economy	London / United Kingdom / Heathrow	Paris / France / Charles de Gaulle
-522	2005-06-27	CDG	AMS	KL	1230	Boeing 737-800	Economy	Paris / France / Charles de Gaulle	Amsterdam / Netherlands / Schiphol
-523	2005-06-27	AMS	MEM	NW	57	McDonnell Douglas-10-30	Economy	Amsterdam / Netherlands / Schiphol	Memphis / USA / International
-524	2005-06-27	MEM	AUS	NW	3552	Avro 146-RJ85	First	Memphis / USA / International	Austin / USA / Bergstrom International
-525	2005-07-08	AUS	DTW	NW	1986	Airbus 319	First	Austin / USA / Bergstrom International	Detroit / USA / Metropolitan Wayne County
-526	2005-07-08	DTW	AMS	NW	48	Airbus 330-300	Economy	Detroit / USA / Metropolitan Wayne County	Amsterdam / Netherlands / Schiphol
-527	2005-07-09	AMS	BLQ	KL	1591	Fokker 70	Business	Amsterdam / Netherlands / Schiphol	Bologna / Italy / Guglielmo Marconi (Borgo Panigale)
-528	2005-07-16	BLQ	AMS	KL	1582	Fokker 100	Business	Bologna / Italy / Guglielmo Marconi (Borgo Panigale)	Amsterdam / Netherlands / Schiphol
-529	2005-07-16	AMS	MEM	NW	57	McDonnell Douglas-10-30	Economy	Amsterdam / Netherlands / Schiphol	Memphis / USA / International
-530	2005-07-16	MEM	AUS	NW	3552	Avro 146-RJ85	First	Memphis / USA / International	Austin / USA / Bergstrom International
-531	2005-07-20	AUS	MSP	NW	3413	Avro 146-RJ85	First	Austin / USA / Bergstrom International	Minneapolis / USA / Wold Chamberlain Field
-532	2005-07-20	MSP	RAP	NW	687	McDonnell Douglas-9-30	First	Minneapolis / USA / Wold Chamberlain Field	Rapid City / USA
-533	2005-07-25	RAP	MSP	NW	1068	McDonnell Douglas-9-30	First	Rapid City / USA	Minneapolis / USA / Wold Chamberlain Field
-534	2005-07-25	MSP	AUS	NW	973	McDonnell Douglas-9-50	First	Minneapolis / USA / Wold Chamberlain Field	Austin / USA / Bergstrom International
-535	2005-07-28	AUS	IAH	CO	340	Boeing 737-800	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
-536	2005-07-28	IAH	SFO	CO	378	Boeing 737-900	First	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
-537	2005-07-30	SFO	IAH	CO	1743	Boeing 737-800	First	San Francisco / USA / International	Houston / USA / George Bush Intercontinental
-538	2005-07-30	IAH	AUS	CO	3211	ERJ-145	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
-539	2005-08-04	AUS	IAH	CO	1632	Boeing 737-800	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
-540	2005-08-04	IAH	LGW	CO	4	Boeing 777-200	Business	Houston / USA / George Bush Intercontinental	London / United Kingdom / Gatwick
-541	2005-08-05	LGW	WDH	SW	386	McDonnell Douglas-11	Economy	London / United Kingdom / Gatwick	Windhoek / Namibia / Hosea Kutako International
-542	2005-08-16	WDH	LGW	SW	385	McDonnell Douglas-11	Economy	Windhoek / Namibia / Hosea Kutako International	London / United Kingdom / Gatwick
-543	2005-08-17	LGW	IAH	CO	5	Boeing 777-200	Business	London / United Kingdom / Gatwick	Houston / USA / George Bush Intercontinental
-544	2005-08-17	IAH	AUS	CO	1441	Boeing 737-800	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
-545	2005-08-22	AUS	IAH	CO	740	Boeing 737-300	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
-546	2005-08-22	IAH	SNA	CO	1459	Boeing 737-500	Economy	Houston / USA / George Bush Intercontinental	Santa Ana / USA / John Wayne
-547	2005-08-28	SNA	IAH	CO	1759	Boeing 737-500	Economy	Santa Ana / USA / John Wayne	Houston / USA / George Bush Intercontinental
-548	2005-08-28	IAH	AUS	CO	1433	Boeing 737-800	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
-549	2005-09-23	AUS	PHX	WN	2660	Boeing 737-300	Economy	Austin / USA / Bergstrom International	Phoenix / USA / Sky Harbor Airport
-550	2005-09-23	PHX	SNA	WN	770	Boeing 737-700	Economy	Phoenix / USA / Sky Harbor Airport	Santa Ana / USA / John Wayne
-551	2005-09-25	SNA	PHX	WN	2773	Boeing 737-700	Economy	Santa Ana / USA / John Wayne	Phoenix / USA / Sky Harbor Airport
-552	2005-09-25	PHX	AUS	WN	2587	Boeing 737-700	Economy	Phoenix / USA / Sky Harbor Airport	Austin / USA / Bergstrom International
-553	2005-09-26	PHX	AUS	WN	2727	Boeing 737-300	Economy	Phoenix / USA / Sky Harbor Airport	Austin / USA / Bergstrom International
+484	2004-09-26	PHX	AUS	WN	2727	Boeing 737-300	Economy	Phoenix / USA / Sky Harbor Airport	Austin / USA / Bergstrom International
+485	2004-11-25	AUS	SJC	AA	579	McDonnell Douglas-83	Economy	Austin / USA / Bergstrom International	San Jose / USA / Norman Y. Mineta
+486	2004-11-26	SJC	AUS	AA	502	McDonnell Douglas-82	Economy	San Jose / USA / Norman Y. Mineta	Austin / USA / Bergstrom International
+487	2004-12-03	AUS	IAH	CO	532	Boeing 737-800	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
+488	2004-12-03	IAH	SJU	CO	1212	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	San Juan / Puerto Rico / Luis Muñoz Marín Int'l
+489	2004-12-03	SJU	STT	9K	833	Cessna 402	Economy	San Juan / Puerto Rico / Luis Muñoz Marín Int'l	St. Thomas Island / U.S. Virgin Islands / Cyril E King
+490	2004-12-08	STT	SJU	9K	808	Cessna 402	Economy	St. Thomas Island / U.S. Virgin Islands / Cyril E King	San Juan / Puerto Rico / Luis Muñoz Marín Int'l
+491	2004-12-08	SJU	EWR	CO	1946	Boeing 767-200	First	San Juan / Puerto Rico / Luis Muñoz Marín Int'l	Newark / USA / Liberty
+492	2004-12-08	EWR	AUS	CO	550	Boeing 737-500	First	Newark / USA / Liberty	Austin / USA / Bergstrom International
+493	2004-12-30	AUS	LAS	WN	2434	Boeing 737-700	Economy	Austin / USA / Bergstrom International	Las Vegas / USA / McCarran International
+494	2004-12-30	LAS	SLC	WN	1217	Boeing 737-300	Economy	Las Vegas / USA / McCarran International	Salt Lake City / USA / International
+495	2005-01-06	SLC	LAS	WN	852	Boeing 737-700	Economy	Salt Lake City / USA / International	Las Vegas / USA / McCarran International
+496	2005-01-06	LAS	AUS	WN	1157	Boeing 737-300	Economy	Las Vegas / USA / McCarran International	Austin / USA / Bergstrom International
+497	2005-02-01	AUS	IAH	CO	732	Boeing 737-800	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
+498	2005-02-01	IAH	IND	CO	500	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	Indianapolis / USA / International
+499	2005-02-03	IND	IAH	CO	1583	Boeing 737-800	First	Indianapolis / USA / International	Houston / USA / George Bush Intercontinental
+500	2005-02-03	IAH	AUS	CO	741	Boeing 737-300	First	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
+501	2005-02-26	AUS	EWR	CO	251	Boeing 737-500	Economy	Austin / USA / Bergstrom International	Newark / USA / Liberty
+502	2005-02-26	EWR	SJU	CO	1656	Boeing 737-900	First	Newark / USA / Liberty	San Juan / Puerto Rico / Luis Muñoz Marín Int'l
+503	2005-02-27	SJU	DOM	AA	5062	ATR 72	Economy	San Juan / Puerto Rico / Luis Muñoz Marín Int'l	Melville Hall / Dominica / Melville Hall Airport
+504	2005-03-02	DOM	SJU	AA	5063	ATR 72	Economy	Melville Hall / Dominica / Melville Hall Airport	San Juan / Puerto Rico / Luis Muñoz Marín Int'l
+505	2005-03-02	SJU	FLL	AA	1960	Boeing 757-200	Economy	San Juan / Puerto Rico / Luis Muñoz Marín Int'l	Fort Lauderdale / USA / Hollywood
+506	2005-03-03	FLL	IAH	CO	1649	Boeing 757-200	First	Fort Lauderdale / USA / Hollywood	Houston / USA / George Bush Intercontinental
+507	2005-03-03	IAH	AUS	CO	633	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
+508	2005-04-02	AUS	LAS	WN	607	Boeing 737-300	Economy	Austin / USA / Bergstrom International	Las Vegas / USA / McCarran International
+509	2005-04-04	LAS	AUS	WN	1944	Boeing 737-300	Economy	Las Vegas / USA / McCarran International	Austin / USA / Bergstrom International
+510	2005-04-13	AUS	CVG	DL	1524	McDonnell Douglas-88	Economy	Austin / USA / Bergstrom International	Cincinnati / USA / Northern Kentucky
+511	2005-04-13	CVG	DCA	DL	5182	CRJ-200	Economy	Cincinnati / USA / Northern Kentucky	Washington / USA / National
+512	2005-04-14	DCA	ATL	DL	1515	McDonnell Douglas-88	Economy	Washington / USA / National	Atlanta / USA / Hartsfield Jackson
+513	2005-04-14	ATL	AUS	DL	1101	McDonnell Douglas-88	Economy	Atlanta / USA / Hartsfield Jackson	Austin / USA / Bergstrom International
+514	2005-05-13	AUS	HOU	WN	1337	Boeing 737-300	Economy	Austin / USA / Bergstrom International	Houston / USA / William P. Hobby
+515	2005-06-13	AUS	IAH	CO	440	Boeing 737-800	Economy	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
+516	2005-06-13	IAH	LGA	CO	1832	Boeing 737-800	Economy	Houston / USA / George Bush Intercontinental	New York / USA / LaGuardia
+517	2005-06-17	EWR	AUS	CO	350	Boeing 737-500	Economy	Newark / USA / Liberty	Austin / USA / Bergstrom International
+518	2005-06-18	AUS	MEM	NW	3499	Avro 146-RJ85	First	Austin / USA / Bergstrom International	Memphis / USA / International
+519	2005-06-18	MEM	AMS	NW	58	McDonnell Douglas-10-30	Economy	Memphis / USA / International	Amsterdam / Netherlands / Schiphol
+520	2005-06-19	AMS	MRS	KL	1411	Fokker 70	Economy	Amsterdam / Netherlands / Schiphol	Marseille / France / Marignane-Provence
+521	2005-06-23	FNI	LTN	FR	3257	Boeing 737-800	Economy	Nimes / France / Arles-Camargue (Garons)	London / United Kingdom / Luton
+522	2005-06-26	LHR	CDG	BD	181	Airbus 319	Economy	London / United Kingdom / Heathrow	Paris / France / Charles de Gaulle
+523	2005-06-27	CDG	AMS	KL	1230	Boeing 737-800	Economy	Paris / France / Charles de Gaulle	Amsterdam / Netherlands / Schiphol
+524	2005-06-27	AMS	MEM	NW	57	McDonnell Douglas-10-30	Economy	Amsterdam / Netherlands / Schiphol	Memphis / USA / International
+525	2005-06-27	MEM	AUS	NW	3552	Avro 146-RJ85	First	Memphis / USA / International	Austin / USA / Bergstrom International
+526	2005-07-08	AUS	DTW	NW	1986	Airbus 319	First	Austin / USA / Bergstrom International	Detroit / USA / Metropolitan Wayne County
+527	2005-07-08	DTW	AMS	NW	48	Airbus 330-300	Economy	Detroit / USA / Metropolitan Wayne County	Amsterdam / Netherlands / Schiphol
+528	2005-07-09	AMS	BLQ	KL	1591	Fokker 70	Business	Amsterdam / Netherlands / Schiphol	Bologna / Italy / Guglielmo Marconi (Borgo Panigale)
+529	2005-07-16	BLQ	AMS	KL	1582	Fokker 100	Business	Bologna / Italy / Guglielmo Marconi (Borgo Panigale)	Amsterdam / Netherlands / Schiphol
+530	2005-07-16	AMS	MEM	NW	57	McDonnell Douglas-10-30	Economy	Amsterdam / Netherlands / Schiphol	Memphis / USA / International
+531	2005-07-16	MEM	AUS	NW	3552	Avro 146-RJ85	First	Memphis / USA / International	Austin / USA / Bergstrom International
+532	2005-07-20	AUS	MSP	NW	3413	Avro 146-RJ85	First	Austin / USA / Bergstrom International	Minneapolis / USA / Wold Chamberlain Field
+533	2005-07-20	MSP	RAP	NW	687	McDonnell Douglas-9-30	First	Minneapolis / USA / Wold Chamberlain Field	Rapid City / USA
+534	2005-07-25	RAP	MSP	NW	1068	McDonnell Douglas-9-30	First	Rapid City / USA	Minneapolis / USA / Wold Chamberlain Field
+535	2005-07-25	MSP	AUS	NW	973	McDonnell Douglas-9-50	First	Minneapolis / USA / Wold Chamberlain Field	Austin / USA / Bergstrom International
+536	2005-07-28	AUS	IAH	CO	340	Boeing 737-800	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
+537	2005-07-28	IAH	SFO	CO	378	Boeing 737-900	First	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
+538	2005-07-30	SFO	IAH	CO	1743	Boeing 737-800	First	San Francisco / USA / International	Houston / USA / George Bush Intercontinental
+539	2005-07-30	IAH	AUS	CO	3211	ERJ-145	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
+540	2005-08-04	AUS	IAH	CO	1632	Boeing 737-800	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
+541	2005-08-04	IAH	LGW	CO	4	Boeing 777-200	Business	Houston / USA / George Bush Intercontinental	London / United Kingdom / Gatwick
+542	2005-08-05	LGW	WDH	SW	386	McDonnell Douglas-11	Economy	London / United Kingdom / Gatwick	Windhoek / Namibia / Hosea Kutako International
+543	2005-08-16	WDH	LGW	SW	385	McDonnell Douglas-11	Economy	Windhoek / Namibia / Hosea Kutako International	London / United Kingdom / Gatwick
+544	2005-08-17	LGW	IAH	CO	5	Boeing 777-200	Business	London / United Kingdom / Gatwick	Houston / USA / George Bush Intercontinental
+545	2005-08-17	IAH	AUS	CO	1441	Boeing 737-800	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
+546	2005-08-22	AUS	IAH	CO	740	Boeing 737-300	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
+547	2005-08-22	IAH	SNA	CO	1459	Boeing 737-500	Economy	Houston / USA / George Bush Intercontinental	Santa Ana / USA / John Wayne
+548	2005-08-28	SNA	IAH	CO	1759	Boeing 737-500	Economy	Santa Ana / USA / John Wayne	Houston / USA / George Bush Intercontinental
+549	2005-08-28	IAH	AUS	CO	1433	Boeing 737-800	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
+550	2005-09-23	AUS	PHX	WN	2660	Boeing 737-300	Economy	Austin / USA / Bergstrom International	Phoenix / USA / Sky Harbor Airport
+551	2005-09-23	PHX	SNA	WN	770	Boeing 737-700	Economy	Phoenix / USA / Sky Harbor Airport	Santa Ana / USA / John Wayne
+552	2005-09-25	SNA	PHX	WN	2773	Boeing 737-700	Economy	Santa Ana / USA / John Wayne	Phoenix / USA / Sky Harbor Airport
+553	2005-09-25	PHX	AUS	WN	2587	Boeing 737-700	Economy	Phoenix / USA / Sky Harbor Airport	Austin / USA / Bergstrom International
 554	2005-11-04	AUS	IAH	CO	532	Boeing 737-800	Economy	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 555	2005-11-04	IAH	PTY	CO	888	Boeing 737-800	Economy	Houston / USA / George Bush Intercontinental	Panama / Panama / Tocumen
 556	2005-11-07	PTY	IAH	CO	889	Boeing 737-800	Economy	Panama / Panama / Tocumen	Houston / USA / George Bush Intercontinental
@@ -572,7 +572,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 571	2005-12-20	HKT	DMK	OG	260	McDonnell Douglas-82	Economy	Phuket / Thailand / International	Bangkok / Thailand / Don Muang International
 572	2005-12-22	DMK	ICN	KE	654	Boeing 777-300	Economy	Bangkok / Thailand / Don Muang International	Seoul / South Korea / Incheon
 573	2005-12-22	ICN	ATL	KE	35	Boeing 777-200	Economy	Seoul / South Korea / Incheon	Atlanta / USA / Hartsfield Jackson
-574	2005-12-22	AUS	ATL	DL	551	Boeing 737-200	Economy	Austin / USA / Bergstrom International	Atlanta / USA / Hartsfield Jackson
+574	2005-12-22	ATL	AUS	DL	551	Boeing 737-200	Economy	Atlanta / USA / Hartsfield - Jackson Int.	Austin / USA / Bergstrom International
 575	2005-12-31	AUS	LAS	WN	2593	Boeing 737-300	Economy	Austin / USA / Bergstrom International	Las Vegas / USA / McCarran International
 576	2005-12-31	LAS	SJC	WN	943	Boeing 737-700	Economy	Las Vegas / USA / McCarran International	San Jose / USA / Norman Y. Mineta
 577	2006-01-08	RNO	LAS	WN	464	Boeing 737-300	Economy	Reno / USA / Tahoe International	Las Vegas / USA / McCarran International
