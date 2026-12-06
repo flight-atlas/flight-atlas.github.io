@@ -217,7 +217,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 216	1999-12-19	ORD	PHX	HP	2526	Boeing 737-300	First	Chicago / USA / O'Hare	Phoenix / USA / Sky Harbor Airport
 217	1999-12-19	PHX	SJC	HP	2290	Boeing 737-200	First	Phoenix / USA / Sky Harbor Airport	San Jose / USA / Norman Y. Mineta
 218	1999-12-24	SJC	IAH	CO	1682	Boeing 737-500	First	San Jose / USA / Norman Y. Mineta	Houston / USA / George Bush Intercontinental
-219	1999-12-24	IAH	CDG	AF	33	Airbus 340	First	Houston / USA / George Bush Intercontinental	Paris / France / Charles de Gaulle
+219	1999-12-24	IAH	CDG	AF	33	Airbus 340-300	First	Houston / USA / George Bush Intercontinental	Paris / France / Charles de Gaulle
 220	1999-12-26	CDG	SVO	AF	2544	Boeing 737-500	Business	Paris / France / Charles de Gaulle	Moscow / Russia / Sheremetyevo
 221	2000-01-11	SVO	CDG	AF	2545	Boeing 737-500	Business	Moscow / Russia / Sheremetyevo	Paris / France / Charles de Gaulle
 222	2000-01-11	CDG	JFK	AF	2	Concorde		Paris / France / Charles de Gaulle	New York / USA / John F. Kennedy
@@ -958,7 +958,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 957	2011-06-25	AUS	IAH	CO	1573	Boeing 737-500	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 958	2011-06-25	IAH	EWR	CO	510	Boeing 737-700	First	Houston / USA / George Bush Intercontinental	Newark / USA / Liberty
 959	2011-06-25	EWR	HKG	CO	99	Boeing 777-200	Business	Newark / USA / Liberty	Hong Kong / China / International
-960	2011-07-02	HKG	DME	CX	207	Airbus 340	Business	Hong Kong / China / International	Moscow / Russia / Domodedovo
+960	2011-07-02	HKG	DME	CX	207	Airbus 340-300	Business	Hong Kong / China / International	Moscow / Russia / Domodedovo
 961	2011-07-13	DME	LHR	BA	881	Airbus 320	Business	Moscow / Russia / Domodedovo	London / United Kingdom / Heathrow
 962	2011-07-13	LHR	DFW	BA	193	Boeing 747-400	First	London / United Kingdom / Heathrow	Dallas/Fort Worth / USA / International
 963	2011-07-13	DFW	AUS	AA	1628	Boeing 737-800	Economy	Dallas/Fort Worth / USA / International	Austin / USA / Bergstrom International
