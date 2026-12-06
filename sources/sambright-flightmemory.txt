@@ -456,7 +456,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 455	2026-02-13	IAH	ABQ	United Airlines	2860	Boeing 737 MAX 8		Houston / USA / George Bush Intercontinental	Albuquerque / USA / International Sunport
 456	2026-02-24	ABQ	MDW	Southwest Airlines	3997	Boeing 737-800	Economy	Albuquerque / USA / International Sunport	Chicago / USA / Midway
 457	2026-02-24	MDW	LGA	Southwest Airlines	1364	Boeing 737-800	Economy	Chicago / USA / Midway	New York / USA / LaGuardia
-458	2026-03-27	JFK	RNO	JetBlue	2181	Airbus 220-330	Economy	New York / USA / John F. Kennedy	Reno / USA / Tahoe International
+458	2026-03-27	JFK	RNO	JetBlue	2181	Airbus 220-300	Economy	New York / USA / John F. Kennedy	Reno / USA / Tahoe International
 459	2026-04-05	SFO	JFK	American Airlines	234	Airbus 321	Business	San Francisco / USA / International	New York / USA / John F. Kennedy
 460	2026-04-17	LGA	OMA	Delta Airlines	5127	CRJ-900	Economy	New York / USA / LaGuardia	Omaha / USA / Eppley Airfield
 461	2026-04-19	OMA	LGA	Delta Airlines	5102	CRJ-900	Economy	Omaha / USA / Eppley Airfield	New York / USA / LaGuardia

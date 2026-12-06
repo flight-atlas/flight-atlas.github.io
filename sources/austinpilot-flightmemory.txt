@@ -1201,7 +1201,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1200	2014-10-20	SAN	IAD	UA	1228	Boeing 737-900	First	San Diego / USA / Lindbergh Field	Washington / USA / Dulles
 1201	2014-10-21	IAD	LGA	UA	5114	CRJ-700	Economy	Washington / USA / Dulles	New York / USA / LaGuardia
 1202	2014-10-30	EWR	SFO	UA	1428	Boeing 737-900	First	Newark / USA / Liberty	San Francisco / USA / International
-1203	2014-10-31	SFO	JFK	AA	24	A321-200	First	San Francisco / USA / International	New York / USA / John F. Kennedy
+1203	2014-10-31	SFO	JFK	AA	24	Airbus 321	First	San Francisco / USA / International	New York / USA / John F. Kennedy
 1204	2014-11-18	JFK	SFO	UA	514	Boeing 757-200	Economy	New York / USA / John F. Kennedy	San Francisco / USA / International
 1205	2014-11-20	SFO	JFK	UA	704	Boeing 757-200	Business	San Francisco / USA / International	New York / USA / John F. Kennedy
 1206	2014-12-02	BOS	EWR	UA	775	Airbus 320	Economy	Boston / USA / Logan	Newark / USA / Liberty
