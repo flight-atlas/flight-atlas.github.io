@@ -137,6 +137,16 @@ class FlightMemory:
         return [to_record(n, c) for n, c in sorted(found.items())]
 
 
+def aircraft_name(name):
+    """FlightMemory spells McDonnell Douglas types "McDonnell Douglas-10-30", "McDonnell Douglas-82".
+    Use the usual names instead: DC-9 and DC-10 for the Douglas-era models, MD- for the rest."""
+    m = re.fullmatch(r"McDonnell Douglas-(\d+)(-\d+)?", name.strip())
+    if not m:
+        return name
+    model, series = m.group(1), m.group(2) or ""
+    return ("DC-" if model in ("8", "9", "10") else "MD-") + model + series
+
+
 def airport_code(code):
     """FlightMemory marks closed airports with an extra X, sometimes in front (XUIO) and
     sometimes at the end (DENX). Always put it at the end: the real code first, then X."""
@@ -281,7 +291,7 @@ def main():
 
         flights = [{
             "id": f"fm{r['no']:04d}", "date": r["date"], "from": r["from"], "to": r["to"],
-            "airline": namer(r["airline"], r["date"]), "flight": r["flight"], "aircraft": r["aircraft"], "cls": r["class"],
+            "airline": namer(r["airline"], r["date"]), "flight": r["flight"], "aircraft": aircraft_name(r["aircraft"]), "cls": r["class"],
         } for r in recs]
 
         key = lambda f: (f["date"], f["from"], f["to"], f["flight"])
