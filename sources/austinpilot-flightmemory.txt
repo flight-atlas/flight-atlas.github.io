@@ -263,9 +263,9 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 262	2001-02-17	PHX	LAX	HP	2026	Boeing 737-200	First	Phoenix / USA / Sky Harbor Airport	Los Angeles / USA / International
 263	2001-02-17	LAX	SYD	QF	8	Boeing 747-400	Business	Los Angeles / USA / International	Sydney / Australia / Kingsford Smith
 264	2001-02-19	SYD	MEL	QF	425	Boeing 767-300	Business	Sydney / Australia / Kingsford Smith	Melbourne / Australia / Tullamarine
-265	2001-02-27	HBA	SYD	QF	992	BAe 146	Economy	Hobart / Australia	Sydney / Australia / Kingsford Smith
+265	2001-02-27	HBA	SYD	QF	992	BAe 146-200	Economy	Hobart / Australia	Sydney / Australia / Kingsford Smith
 266	2001-02-27	SYD	AYQ	QF	416	Boeing 737-400	Economy	Sydney / Australia / Kingsford Smith	Ayers Rock / Australia
-267	2001-03-01	AYQ	ASP	QF	940	BAe 146	Economy	Ayers Rock / Australia	Alice Springs / Australia
+267	2001-03-01	AYQ	ASP	QF	940	BAe 146-200	Economy	Ayers Rock / Australia	Alice Springs / Australia
 268	2001-03-01	ASP	SYD	QF	791	Boeing 737-300	Economy	Alice Springs / Australia	Sydney / Australia / Kingsford Smith
 269	2001-03-03	SYD	BNE	QF	514	Boeing 767-300	Business	Sydney / Australia / Kingsford Smith	Brisbane / Australia / International
 270	2001-03-03	BNE	AKL	QF	25	Boeing 747-400	Business	Brisbane / Australia / International	Auckland / New Zealand / International
