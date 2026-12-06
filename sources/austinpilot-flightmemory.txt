@@ -366,7 +366,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 365	2003-03-19	CLE	YUL	CO	2350	ERJ-135	Economy	Cleveland / USA / Hopkins International Airport	Montreal / Canada / Pierre Elliott Trudeau/Dorval
 366	2003-03-23	YUL	EWR	CO	2308	ERJ-145	Economy	Montreal / Canada / Pierre Elliott Trudeau/Dorval	Newark / USA / Liberty
 367	2003-03-23	EWR	SFO	CO	148	Boeing 737-800	Economy	Newark / USA / Liberty	San Francisco / USA / International
-368	2003-03-29	SFO	EWR	CO	1049	Boeing 757	Economy	San Francisco / USA / International	Newark / USA / Liberty
+368	2003-03-29	SFO	EWR	CO	1049	Boeing 757-200	Economy	San Francisco / USA / International	Newark / USA / Liberty
 369	2003-03-31	PHL	IAH	CO	277	Boeing 737-300	First	Philadelphia / USA / International	Houston / USA / George Bush Intercontinental
 370	2003-03-31	IAH	SFO	CO	1645	McDonnell Douglas-82	First	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
 371	2003-04-03	SFO	AMS	KL	606	McDonnell Douglas-11	Economy	San Francisco / USA / International	Amsterdam / Netherlands / Schiphol
@@ -445,7 +445,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 444	2004-04-05	BCN	AMS	KL	1664	Boeing 737-800	Economy	Barcelona / Spain / El Prat International	Amsterdam / Netherlands / Schiphol
 445	2004-04-05	AMS	SFO	KL	605	McDonnell Douglas-11	Economy	Amsterdam / Netherlands / Schiphol	San Francisco / USA / International
 446	2004-04-18	SFO	MSP	NW	582	Boeing 757-200	First	San Francisco / USA / International	Minneapolis / USA / Wold Chamberlain Field
-447	2004-04-18	MSP	MSN	NW	3462	Avro 146	First	Minneapolis / USA / Wold Chamberlain Field	Madison / USA / Dane County Regional Airport
+447	2004-04-18	MSP	MSN	NW	3462	Avro 146-RJ85	First	Minneapolis / USA / Wold Chamberlain Field	Madison / USA / Dane County Regional Airport
 448	2004-04-20	MSN	MSP	NW	1266	Airbus 319	First	Madison / USA / Dane County Regional Airport	Minneapolis / USA / Wold Chamberlain Field
 449	2004-04-20	MSP	LAS	NW	711	Boeing 757-300	First	Minneapolis / USA / Wold Chamberlain Field	Las Vegas / USA / McCarran International
 450	2004-04-20	LAS	SFO	HP	879	Boeing 737-300	First	Las Vegas / USA / McCarran International	San Francisco / USA / International
@@ -515,21 +515,21 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 514	2005-06-13	AUS	IAH	CO	440	Boeing 737-800	Economy	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 515	2005-06-13	IAH	LGA	CO	1832	Boeing 737-800	Economy	Houston / USA / George Bush Intercontinental	New York / USA / LaGuardia
 516	2005-06-17	EWR	AUS	CO	350	Boeing 737-500	Economy	Newark / USA / Liberty	Austin / USA / Bergstrom International
-517	2005-06-18	AUS	MEM	NW	3499	Avro 146	First	Austin / USA / Bergstrom International	Memphis / USA / International
+517	2005-06-18	AUS	MEM	NW	3499	Avro 146-RJ85	First	Austin / USA / Bergstrom International	Memphis / USA / International
 518	2005-06-18	MEM	AMS	NW	58	McDonnell Douglas-10	Economy	Memphis / USA / International	Amsterdam / Netherlands / Schiphol
 519	2005-06-19	AMS	MRS	KL	1411	Fokker 70	Economy	Amsterdam / Netherlands / Schiphol	Marseille / France / Marignane-Provence
 520	2005-06-23	FNI	LTN	FR	3257	Boeing 737-800	Economy	Nimes / France / Arles-Camargue (Garons)	London / United Kingdom / Luton
 521	2005-06-26	LHR	CDG	BD	181	Airbus 319	Economy	London / United Kingdom / Heathrow	Paris / France / Charles de Gaulle
 522	2005-06-27	CDG	AMS	KL	1230	Boeing 737-800	Economy	Paris / France / Charles de Gaulle	Amsterdam / Netherlands / Schiphol
 523	2005-06-27	AMS	MEM	NW	57	McDonnell Douglas-10	Economy	Amsterdam / Netherlands / Schiphol	Memphis / USA / International
-524	2005-06-27	MEM	AUS	NW	3552	Avro 146	First	Memphis / USA / International	Austin / USA / Bergstrom International
+524	2005-06-27	MEM	AUS	NW	3552	Avro 146-RJ85	First	Memphis / USA / International	Austin / USA / Bergstrom International
 525	2005-07-08	AUS	DTW	NW	1986	Airbus 319	First	Austin / USA / Bergstrom International	Detroit / USA / Metropolitan Wayne County
 526	2005-07-08	DTW	AMS	NW	48	Airbus 330-300	Economy	Detroit / USA / Metropolitan Wayne County	Amsterdam / Netherlands / Schiphol
 527	2005-07-09	AMS	BLQ	KL	1591	Fokker 70	Business	Amsterdam / Netherlands / Schiphol	Bologna / Italy / Guglielmo Marconi (Borgo Panigale)
 528	2005-07-16	BLQ	AMS	KL	1582	Fokker 100	Business	Bologna / Italy / Guglielmo Marconi (Borgo Panigale)	Amsterdam / Netherlands / Schiphol
 529	2005-07-16	AMS	MEM	NW	57	McDonnell Douglas-10	Economy	Amsterdam / Netherlands / Schiphol	Memphis / USA / International
-530	2005-07-16	MEM	AUS	NW	3552	Avro 146	First	Memphis / USA / International	Austin / USA / Bergstrom International
-531	2005-07-20	AUS	MSP	NW	3413	Avro 146	First	Austin / USA / Bergstrom International	Minneapolis / USA / Wold Chamberlain Field
+530	2005-07-16	MEM	AUS	NW	3552	Avro 146-RJ85	First	Memphis / USA / International	Austin / USA / Bergstrom International
+531	2005-07-20	AUS	MSP	NW	3413	Avro 146-RJ85	First	Austin / USA / Bergstrom International	Minneapolis / USA / Wold Chamberlain Field
 532	2005-07-20	MSP	RAP	NW	687	McDonnell Douglas-9	First	Minneapolis / USA / Wold Chamberlain Field	Rapid City / USA
 533	2005-07-25	RAP	MSP	NW	1068	McDonnell Douglas-9	First	Rapid City / USA	Minneapolis / USA / Wold Chamberlain Field
 534	2005-07-25	MSP	AUS	NW	973	McDonnell Douglas-9	First	Minneapolis / USA / Wold Chamberlain Field	Austin / USA / Bergstrom International
