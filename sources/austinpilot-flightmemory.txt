@@ -183,7 +183,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 182	1999-04-20	BOS	EWR	CO	337	McDonnell Douglas-82	First	Boston / USA / Logan	Newark / USA / Liberty
 183	1999-04-20	EWR	SFO	CO	153	Boeing 757-200	First	Newark / USA / Liberty	San Francisco / USA / International
 184	1999-04-25	SFO	IAH	CO	705	McDonnell Douglas-82	Economy	San Francisco / USA / International	Houston / USA / George Bush Intercontinental
-185	1999-04-25	IAH	PHL	CO	1776	Boeing 727	Economy	Houston / USA / George Bush Intercontinental	Philadelphia / USA / International
+185	1999-04-25	IAH	PHL	CO	1776	Boeing 727-200	Economy	Houston / USA / George Bush Intercontinental	Philadelphia / USA / International
 186	1999-04-27	PHL	IAH	CO	1779	Boeing 737-700	First	Philadelphia / USA / International	Houston / USA / George Bush Intercontinental
 187	1999-04-27	IAH	MSY	CO	1634	Boeing 757-200	First	Houston / USA / George Bush Intercontinental	New Orleans / USA / Louis Armstrong
 188	1999-05-02	MSY	IAH	CO	1647	McDonnell Douglas-82	Economy	New Orleans / USA / Louis Armstrong	Houston / USA / George Bush Intercontinental
@@ -194,9 +194,9 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 193	1999-06-11	EWR	LIS	CO	64	Boeing 757-200	Economy	Newark / USA / Liberty	Lisbon / Portugal / Portela
 194	1999-06-19	LIS	EWR	CO	65	Boeing 757-200	Economy	Lisbon / Portugal / Portela	Newark / USA / Liberty
 195	1999-06-19	EWR	SJC	CO	449	Boeing 737-700	First	Newark / USA / Liberty	San Jose / USA / Norman Y. Mineta
-196	1999-06-22	SFO	DTW	NW	342	McDonnell Douglas-10	First	San Francisco / USA / International	Detroit / USA / Metropolitan Wayne County
-197	1999-06-22	DTW	LGW	NW	32	McDonnell Douglas-10	Economy	Detroit / USA / Metropolitan Wayne County	London / United Kingdom / Gatwick
-198	1999-07-06	LGW	DTW	NW	47	McDonnell Douglas-10	Economy	London / United Kingdom / Gatwick	Detroit / USA / Metropolitan Wayne County
+196	1999-06-22	SFO	DTW	NW	342	McDonnell Douglas-10-30	First	San Francisco / USA / International	Detroit / USA / Metropolitan Wayne County
+197	1999-06-22	DTW	LGW	NW	32	McDonnell Douglas-10-30	Economy	Detroit / USA / Metropolitan Wayne County	London / United Kingdom / Gatwick
+198	1999-07-06	LGW	DTW	NW	47	McDonnell Douglas-10-30	Economy	London / United Kingdom / Gatwick	Detroit / USA / Metropolitan Wayne County
 199	1999-07-06	DTW	SFO	NW	347	Airbus 320	Economy	Detroit / USA / Metropolitan Wayne County	San Francisco / USA / International
 200	1999-08-23	SJC	LAX	UA	2662	Boeing 737-500	Economy	San Jose / USA / Norman Y. Mineta	Los Angeles / USA / International
 201	1999-08-23	LAX	AKL	NZ	1	Boeing 747-400	Economy	Los Angeles / USA / International	Auckland / New Zealand / International
@@ -307,7 +307,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 306	2002-03-29	CDG	AMS	KL	1228	Boeing 737-400	Economy	Paris / France / Charles de Gaulle	Amsterdam / Netherlands / Schiphol
 307	2002-03-29	AMS	SFO	KL	605	Boeing 747-400	Economy	Amsterdam / Netherlands / Schiphol	San Francisco / USA / International
 308	2002-04-02	SFO	DTW	NW	342	Boeing 757-200	First	San Francisco / USA / International	Detroit / USA / Metropolitan Wayne County
-309	2002-04-02	DTW	CDG	NW	50	McDonnell Douglas-10	Economy	Detroit / USA / Metropolitan Wayne County	Paris / France / Charles de Gaulle
+309	2002-04-02	DTW	CDG	NW	50	McDonnell Douglas-10-30	Economy	Detroit / USA / Metropolitan Wayne County	Paris / France / Charles de Gaulle
 310	2002-04-13	CDG	IAH	CO	11	Boeing 777-200	Economy	Paris / France / Charles de Gaulle	Houston / USA / George Bush Intercontinental
 311	2002-04-13	IAH	SFO	CO	1026	McDonnell Douglas-82	First	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
 312	2002-04-27	SFO	IAH	CO	515	Boeing 737-800	First	San Francisco / USA / International	Houston / USA / George Bush Intercontinental
@@ -337,7 +337,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 336	2002-09-09	EWR	SJC	CO	464	Boeing 737-700	Economy	Newark / USA / Liberty	San Jose / USA / Norman Y. Mineta
 337	2002-09-29	SJC	EWR	CO	165	Boeing 737-700	First	San Jose / USA / Norman Y. Mineta	Newark / USA / Liberty
 338	2002-10-01	EWR	SJC	CO	464	Boeing 737-700	First	Newark / USA / Liberty	San Jose / USA / Norman Y. Mineta
-339	2002-11-05	SFO	NRT	NW	27	McDonnell Douglas-10	Business	San Francisco / USA / International	Tokyo / Japan / Narita
+339	2002-11-05	SFO	NRT	NW	27	McDonnell Douglas-10-30	Business	San Francisco / USA / International	Tokyo / Japan / Narita
 340	2002-11-11	NRT	SFO	NW	28	Boeing 747-200	Business	Tokyo / Japan / Narita	San Francisco / USA / International
 341	2002-12-07	SFO	IAH	CO	326	McDonnell Douglas-82	First	San Francisco / USA / International	Houston / USA / George Bush Intercontinental
 342	2002-12-07	IAH	SJU	CO	1212	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	San Juan / Puerto Rico / Luis Muñoz Marín Int'l
@@ -372,7 +372,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 371	2003-04-03	SFO	AMS	KL	606	McDonnell Douglas-11	Economy	San Francisco / USA / International	Amsterdam / Netherlands / Schiphol
 372	2003-04-04	AMS	WAW	KL	1369	Boeing 737-800	Economy	Amsterdam / Netherlands / Schiphol	Warszawa / Poland / Frederic Chopin, Okecie
 373	2003-04-14	WAW	AMS	KL	1362	Boeing 737-400	Economy	Warszawa / Poland / Frederic Chopin, Okecie	Amsterdam / Netherlands / Schiphol
-374	2003-04-14	AMS	SEA	NW	33	McDonnell Douglas-10	Business	Amsterdam / Netherlands / Schiphol	Seattle / USA / Seattle-Tacoma International
+374	2003-04-14	AMS	SEA	NW	33	McDonnell Douglas-10-30	Business	Amsterdam / Netherlands / Schiphol	Seattle / USA / Seattle-Tacoma International
 375	2003-04-14	SEA	SFO	AS	326	Boeing 737-400	Economy	Seattle / USA / Seattle-Tacoma International	San Francisco / USA / International
 376	2003-05-04	SJC	PHX	HP	592	Boeing 737-300	Economy	San Jose / USA / Norman Y. Mineta	Phoenix / USA / Sky Harbor Airport
 377	2003-05-08	PHX	MSP	NW	100	Boeing 757-200	Economy	Phoenix / USA / Sky Harbor Airport	Minneapolis / USA / Wold Chamberlain Field
@@ -384,13 +384,13 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 383	2003-06-27	YOW	DTW	NW	2928	Saab 340	Economy	Ottawa / Canada / MacDonald-Cartier International	Detroit / USA / Metropolitan Wayne County
 384	2003-06-27	DTW	SJC	NW	205	Airbus 319	First	Detroit / USA / Metropolitan Wayne County	San Jose / USA / Norman Y. Mineta
 385	2003-07-22	OAK	LAX	WN	2143	Boeing 737-700	Economy	Oakland / USA / International	Los Angeles / USA / International
-386	2003-07-22	LAX	HNL	NW	929	McDonnell Douglas-10	Economy	Los Angeles / USA / International	Honolulu / USA / International
+386	2003-07-22	LAX	HNL	NW	929	McDonnell Douglas-10-30	Economy	Los Angeles / USA / International	Honolulu / USA / International
 387	2003-07-24	HNL	KOA	AQ	104	Boeing 737-200	Economy	Honolulu / USA / International	Kona / USA / International
 388	2003-07-24	KOA	HNL	AQ	87	Boeing 737-200	Economy	Kona / USA / International	Honolulu / USA / International
-389	2003-07-25	HNL	LAX	NW	930	McDonnell Douglas-10	Economy	Honolulu / USA / International	Los Angeles / USA / International
+389	2003-07-25	HNL	LAX	NW	930	McDonnell Douglas-10-30	Economy	Honolulu / USA / International	Los Angeles / USA / International
 390	2003-07-26	LAX	OAK	WN	866	Boeing 737-500	Economy	Los Angeles / USA / International	Oakland / USA / International
 391	2003-08-30	SFO	DTW	NW	342	Boeing 757-200	First	San Francisco / USA / International	Detroit / USA / Metropolitan Wayne County
-392	2003-08-30	DTW	CDG	NW	50	McDonnell Douglas-10	Economy	Detroit / USA / Metropolitan Wayne County	Paris / France / Charles de Gaulle
+392	2003-08-30	DTW	CDG	NW	50	McDonnell Douglas-10-30	Economy	Detroit / USA / Metropolitan Wayne County	Paris / France / Charles de Gaulle
 393	2003-09-07	CDG	TNR	MD	51	Boeing 767-300	Economy	Paris / France / Charles de Gaulle	Antananarivo / Madagascar / Ivato
 394	2003-09-16	TLE	FTU	MD	726	Boeing 737-200	Economy	Toliara / Madagascar	Tolagnaro / Madagascar
 395	2003-09-16	FTU	TNR	MD	737	Boeing 737-200	Economy	Tolagnaro / Madagascar	Antananarivo / Madagascar / Ivato
@@ -408,8 +408,8 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 407	2003-10-25	IAH	DCA	CO	458	Boeing 737-500	First	Houston / USA / George Bush Intercontinental	Washington / USA / National
 408	2003-10-30	DCA	IAH	CO	1259	Boeing 737-700	Economy	Washington / USA / National	Houston / USA / George Bush Intercontinental
 409	2003-10-30	IAH	SFO	CO	410	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
-410	2003-11-01	SFO	NRT	NW	27	McDonnell Douglas-10	Economy	San Francisco / USA / International	Tokyo / Japan / Narita
-411	2003-11-09	NRT	SFO	NW	28	McDonnell Douglas-10	Economy	Tokyo / Japan / Narita	San Francisco / USA / International
+410	2003-11-01	SFO	NRT	NW	27	McDonnell Douglas-10-30	Economy	San Francisco / USA / International	Tokyo / Japan / Narita
+411	2003-11-09	NRT	SFO	NW	28	McDonnell Douglas-10-30	Economy	Tokyo / Japan / Narita	San Francisco / USA / International
 412	2003-11-21	SFO	JFK	AA	18	Boeing 767-200	Economy	San Francisco / USA / International	New York / USA / John F. Kennedy
 413	2003-11-22	JFK	LHR	AA	142	Boeing 777-200	Economy	New York / USA / John F. Kennedy	London / United Kingdom / Heathrow
 414	2003-11-23	LHR	KBP	BA	882	Airbus 320	Economy	London / United Kingdom / Heathrow	Kiev / Ukraine / Borispol
@@ -440,7 +440,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 439	2004-03-24	SJC	AUS	AA	1172	McDonnell Douglas-82	Economy	San Jose / USA / Norman Y. Mineta	Austin / USA / Bergstrom International
 440	2004-03-26	AUS	SJC	AA	1703	McDonnell Douglas-82	Economy	Austin / USA / Bergstrom International	San Jose / USA / Norman Y. Mineta
 441	2004-03-27	SFO	DTW	NW	342	Boeing 757-200	First	San Francisco / USA / International	Detroit / USA / Metropolitan Wayne County
-442	2004-03-27	DTW	CDG	NW	50	McDonnell Douglas-10	Economy	Detroit / USA / Metropolitan Wayne County	Paris / France / Charles de Gaulle
+442	2004-03-27	DTW	CDG	NW	50	McDonnell Douglas-10-30	Economy	Detroit / USA / Metropolitan Wayne County	Paris / France / Charles de Gaulle
 443	2004-03-30	ORY	BCN	U2	4781	Boeing 737-700	Economy	Paris / France / Orly	Barcelona / Spain / El Prat International
 444	2004-04-05	BCN	AMS	KL	1664	Boeing 737-800	Economy	Barcelona / Spain / El Prat International	Amsterdam / Netherlands / Schiphol
 445	2004-04-05	AMS	SFO	KL	605	McDonnell Douglas-11	Economy	Amsterdam / Netherlands / Schiphol	San Francisco / USA / International
@@ -516,23 +516,23 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 515	2005-06-13	IAH	LGA	CO	1832	Boeing 737-800	Economy	Houston / USA / George Bush Intercontinental	New York / USA / LaGuardia
 516	2005-06-17	EWR	AUS	CO	350	Boeing 737-500	Economy	Newark / USA / Liberty	Austin / USA / Bergstrom International
 517	2005-06-18	AUS	MEM	NW	3499	Avro 146-RJ85	First	Austin / USA / Bergstrom International	Memphis / USA / International
-518	2005-06-18	MEM	AMS	NW	58	McDonnell Douglas-10	Economy	Memphis / USA / International	Amsterdam / Netherlands / Schiphol
+518	2005-06-18	MEM	AMS	NW	58	McDonnell Douglas-10-30	Economy	Memphis / USA / International	Amsterdam / Netherlands / Schiphol
 519	2005-06-19	AMS	MRS	KL	1411	Fokker 70	Economy	Amsterdam / Netherlands / Schiphol	Marseille / France / Marignane-Provence
 520	2005-06-23	FNI	LTN	FR	3257	Boeing 737-800	Economy	Nimes / France / Arles-Camargue (Garons)	London / United Kingdom / Luton
 521	2005-06-26	LHR	CDG	BD	181	Airbus 319	Economy	London / United Kingdom / Heathrow	Paris / France / Charles de Gaulle
 522	2005-06-27	CDG	AMS	KL	1230	Boeing 737-800	Economy	Paris / France / Charles de Gaulle	Amsterdam / Netherlands / Schiphol
-523	2005-06-27	AMS	MEM	NW	57	McDonnell Douglas-10	Economy	Amsterdam / Netherlands / Schiphol	Memphis / USA / International
+523	2005-06-27	AMS	MEM	NW	57	McDonnell Douglas-10-30	Economy	Amsterdam / Netherlands / Schiphol	Memphis / USA / International
 524	2005-06-27	MEM	AUS	NW	3552	Avro 146-RJ85	First	Memphis / USA / International	Austin / USA / Bergstrom International
 525	2005-07-08	AUS	DTW	NW	1986	Airbus 319	First	Austin / USA / Bergstrom International	Detroit / USA / Metropolitan Wayne County
 526	2005-07-08	DTW	AMS	NW	48	Airbus 330-300	Economy	Detroit / USA / Metropolitan Wayne County	Amsterdam / Netherlands / Schiphol
 527	2005-07-09	AMS	BLQ	KL	1591	Fokker 70	Business	Amsterdam / Netherlands / Schiphol	Bologna / Italy / Guglielmo Marconi (Borgo Panigale)
 528	2005-07-16	BLQ	AMS	KL	1582	Fokker 100	Business	Bologna / Italy / Guglielmo Marconi (Borgo Panigale)	Amsterdam / Netherlands / Schiphol
-529	2005-07-16	AMS	MEM	NW	57	McDonnell Douglas-10	Economy	Amsterdam / Netherlands / Schiphol	Memphis / USA / International
+529	2005-07-16	AMS	MEM	NW	57	McDonnell Douglas-10-30	Economy	Amsterdam / Netherlands / Schiphol	Memphis / USA / International
 530	2005-07-16	MEM	AUS	NW	3552	Avro 146-RJ85	First	Memphis / USA / International	Austin / USA / Bergstrom International
 531	2005-07-20	AUS	MSP	NW	3413	Avro 146-RJ85	First	Austin / USA / Bergstrom International	Minneapolis / USA / Wold Chamberlain Field
-532	2005-07-20	MSP	RAP	NW	687	McDonnell Douglas-9	First	Minneapolis / USA / Wold Chamberlain Field	Rapid City / USA
-533	2005-07-25	RAP	MSP	NW	1068	McDonnell Douglas-9	First	Rapid City / USA	Minneapolis / USA / Wold Chamberlain Field
-534	2005-07-25	MSP	AUS	NW	973	McDonnell Douglas-9	First	Minneapolis / USA / Wold Chamberlain Field	Austin / USA / Bergstrom International
+532	2005-07-20	MSP	RAP	NW	687	McDonnell Douglas-9-30	First	Minneapolis / USA / Wold Chamberlain Field	Rapid City / USA
+533	2005-07-25	RAP	MSP	NW	1068	McDonnell Douglas-9-30	First	Rapid City / USA	Minneapolis / USA / Wold Chamberlain Field
+534	2005-07-25	MSP	AUS	NW	973	McDonnell Douglas-9-50	First	Minneapolis / USA / Wold Chamberlain Field	Austin / USA / Bergstrom International
 535	2005-07-28	AUS	IAH	CO	340	Boeing 737-800	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 536	2005-07-28	IAH	SFO	CO	378	Boeing 737-900	First	Houston / USA / George Bush Intercontinental	San Francisco / USA / International
 537	2005-07-30	SFO	IAH	CO	1743	Boeing 737-800	First	San Francisco / USA / International	Houston / USA / George Bush Intercontinental
@@ -724,7 +724,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 723	2008-04-12	AMS	ISL	KL	1613	Boeing 737-800	Economy	Amsterdam / Netherlands / Schiphol	Istanbul / Turkey / Atatürk
 724	2008-04-16	ISL	AMS	KL	1610	Boeing 737-800	Economy	Istanbul / Turkey / Atatürk	Amsterdam / Netherlands / Schiphol
 725	2008-04-16	AMS	MSP	NW	41	Airbus 330-300	Economy	Amsterdam / Netherlands / Schiphol	Minneapolis / USA / Wold Chamberlain Field
-726	2008-04-16	MSP	AUS	NW	1745	McDonnell Douglas-9	First	Minneapolis / USA / Wold Chamberlain Field	Austin / USA / Bergstrom International
+726	2008-04-16	MSP	AUS	NW	1745	McDonnell Douglas-9-30	First	Minneapolis / USA / Wold Chamberlain Field	Austin / USA / Bergstrom International
 727	2008-04-22	AUS	DFW	AA	1626	McDonnell Douglas-82	Economy	Austin / USA / Bergstrom International	Dallas/Fort Worth / USA / International
 728	2008-04-22	DFW	DCA	AA	318	McDonnell Douglas-82	Economy	Dallas/Fort Worth / USA / International	Washington / USA / National
 729	2008-04-23	DCA	DFW	AA	1539	McDonnell Douglas-82	Economy	Washington / USA / National	Dallas/Fort Worth / USA / International
@@ -821,8 +821,8 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 820	2009-07-26	SVO	ATL	DL	47	Boeing 767-300	Economy	Moscow / Russia / Sheremetyevo	Atlanta / USA / Hartsfield Jackson
 821	2009-07-26	ATL	AUS	DL	1689	McDonnell Douglas-88	Economy	Atlanta / USA / Hartsfield Jackson	Austin / USA / Bergstrom International
 822	2009-07-28	AUS	MSP	NW	3541	CRJ-900	First	Austin / USA / Bergstrom International	Minneapolis / USA / Wold Chamberlain Field
-823	2009-07-28	MSP	MSN	NW	1694	McDonnell Douglas-9	First	Minneapolis / USA / Wold Chamberlain Field	Madison / USA / Dane County Regional Airport
-824	2009-07-30	MSN	MSP	NW	1533	McDonnell Douglas-9	First	Madison / USA / Dane County Regional Airport	Minneapolis / USA / Wold Chamberlain Field
+823	2009-07-28	MSP	MSN	NW	1694	McDonnell Douglas-9-50	First	Minneapolis / USA / Wold Chamberlain Field	Madison / USA / Dane County Regional Airport
+824	2009-07-30	MSN	MSP	NW	1533	McDonnell Douglas-9-50	First	Madison / USA / Dane County Regional Airport	Minneapolis / USA / Wold Chamberlain Field
 825	2009-07-30	MSP	AUS	NW	3555	CRJ-900	Economy	Minneapolis / USA / Wold Chamberlain Field	Austin / USA / Bergstrom International
 826	2009-08-03	AUS	SEA	AS	669	Boeing 737-800	Economy	Austin / USA / Bergstrom International	Seattle / USA / Seattle-Tacoma International
 827	2009-08-07	SEA	IAH	CO	1819	Boeing 737-800	First	Seattle / USA / Seattle-Tacoma International	Houston / USA / George Bush Intercontinental
