@@ -341,8 +341,8 @@ const store = {
 
 const REGIONS = [
   { id: 'world', name: 'World' },
-  { id: 'us', name: 'USA', box: [-125, 24, -66, 50] },   // framed on the lower 48; Alaska and Hawaii still count
   { id: 'nyc', name: 'New York', box: [-74.6, 40.4, -72.8, 41.75], airports: 'JFK EWR LGA HPN ISP SWF' },   // a metro area: listed airports only
+  { id: 'us', name: 'USA', box: [-125, 24, -66, 50] },   // framed on the lower 48; Alaska and Hawaii still count
   { id: 'na', name: 'North America', box: [-170, 14, -50, 72] },
   { id: 'ca', name: 'Central America & Caribbean', box: [-92, 7, -59, 27] },
   { id: 'sa', name: 'South America', box: [-82, -56, -34, 13] },
@@ -762,7 +762,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = 'e0af06862f97';
+const BUILD = 'b0150183a928';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
