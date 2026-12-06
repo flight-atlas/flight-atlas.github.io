@@ -569,7 +569,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 568	2005-12-14	VTE	LPQ	QV	103	ATR 72	Economy	Vientiane / Laos / Wattay International	Luang Prabang / Laos
 569	2005-12-17	LPQ	DMK	PG	635	ATR 72	Economy	Luang Prabang / Laos	Bangkok / Thailand / Don Muang International
 570	2005-12-17	DMK	KBV	TG	279	Boeing 737-400	Economy	Bangkok / Thailand / Don Muang International	Krabi / Thailand
-571	2005-12-20	HKT	DMK	OG	260	McDonnell Douglas-82	Economy	Phuket / Thailand / International	Bangkok / Thailand / Don Muang International
+571	2005-12-20	HKT	DMK	OX	260	McDonnell Douglas-82	Economy	Phuket / Thailand / International	Bangkok / Thailand / Don Muang International
 572	2005-12-22	DMK	ICN	KE	654	Boeing 777-300	Economy	Bangkok / Thailand / Don Muang International	Seoul / South Korea / Incheon
 573	2005-12-22	ICN	ATL	KE	35	Boeing 777-200	Economy	Seoul / South Korea / Incheon	Atlanta / USA / Hartsfield Jackson
 574	2005-12-22	ATL	AUS	DL	551	Boeing 737-200	Economy	Atlanta / USA / Hartsfield - Jackson Int.	Austin / USA / Bergstrom International
@@ -644,7 +644,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 643	2006-11-15	BWI	ISP	WN	1593	Boeing 737-700	Economy	Baltimore / USA / Washington	Islip / USA / Long Island Mac Arthur
 644	2006-11-16	ISP	BWI	WN	1517	Boeing 737-700	Economy	Islip / USA / Long Island Mac Arthur	Baltimore / USA / Washington
 645	2006-11-16	BWI	AUS	WN	2612	Boeing 737-300	Economy	Baltimore / USA / Washington	Austin / USA / Bergstrom International
-646	2006-11-17	AUS	IAH	CO	340	Boeing 757-200	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
+646	2006-11-17	AUS	IAH	CO	340	Boeing 757-300	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 647	2006-11-17	IAH	SJC	CO	1747	Boeing 737-300	Economy	Houston / USA / George Bush Intercontinental	San Jose / USA / Norman Y. Mineta
 648	2006-11-20	SJC	IAH	CO	486	Boeing 737-300	Economy	San Jose / USA / Norman Y. Mineta	Houston / USA / George Bush Intercontinental
 649	2006-11-20	IAH	AUS	CO	841	Boeing 737-500	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
@@ -922,7 +922,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 921	2011-01-03	BOM	PNQ	9W	202	Boeing 737-800	Economy	Mumbai (Bombay) / India / Chhatrapati Shivaji	Pune / India / Lohegaon
 922	2011-01-07	PNQ	BOM	9W	102	Boeing 737-800	Economy	Pune / India / Lohegaon	Mumbai (Bombay) / India / Chhatrapati Shivaji
 923	2011-01-08	BOM	EWR	CO	49	Boeing 777-200	Business	Mumbai (Bombay) / India / Chhatrapati Shivaji	Newark / USA / Liberty
-924	2011-01-09	EWR	IAH	CO	211	Boeing 767-400	First	Newark / USA / Liberty	Houston / USA / George Bush Intercontinental
+924	2011-01-09	EWR	IAH	CO	211	Boeing 767-200	First	Newark / USA / Liberty	Houston / USA / George Bush Intercontinental
 925	2011-01-09	IAH	AUS	CO	741	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
 926	2011-01-11	AUS	IAH	CO	1602	Boeing 737-800	Economy	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 927	2011-01-11	IAH	FRA	CO	46	Boeing 767-400	Economy	Houston / USA / George Bush Intercontinental	Frankfurt / Germany / Rhein-Main
