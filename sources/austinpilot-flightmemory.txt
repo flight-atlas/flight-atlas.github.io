@@ -399,7 +399,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 398	2003-09-20	WMN	SVB	MD	426	ATR 42	Economy	Maroantsetra / Madagascar	Sambava / Madagascar / Sud
 399	2003-09-20	SVB	TMM	MD	427	ATR 42	Economy	Sambava / Madagascar / Sud	Toamasina / Madagascar
 400	2003-09-20	TMM	TNR	MD	427	ATR 42	Economy	Toamasina / Madagascar	Antananarivo / Madagascar / Ivato
-401	2003-09-20	TNR	CDG	MD	50A	Boeing 767-300	Economy	Antananarivo / Madagascar / Ivato	Paris / France / Charles de Gaulle
+401	2003-09-20	TNR	CDG	MD	50	Boeing 767-300	Economy	Antananarivo / Madagascar / Ivato	Paris / France / Charles de Gaulle
 402	2003-09-22	CDG	AMS	KL	1228	Boeing 737-300	Economy	Paris / France / Charles de Gaulle	Amsterdam / Netherlands / Schiphol
 403	2003-09-22	AMS	SFO	KL	605	McDonnell Douglas-11	Economy	Amsterdam / Netherlands / Schiphol	San Francisco / USA / International
 404	2003-09-27	OAK	LAX	WN	336	Boeing 737-300	Economy	Oakland / USA / International	Los Angeles / USA / International
@@ -543,7 +543,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 542	2005-08-05	LGW	WDH	SW	386	McDonnell Douglas-11	Economy	London / United Kingdom / Gatwick	Windhoek / Namibia / Hosea Kutako International
 543	2005-08-16	WDH	LGW	SW	385	McDonnell Douglas-11	Economy	Windhoek / Namibia / Hosea Kutako International	London / United Kingdom / Gatwick
 544	2005-08-17	LGW	IAH	CO	5	Boeing 777-200	Business	London / United Kingdom / Gatwick	Houston / USA / George Bush Intercontinental
-545	2005-08-17	IAH	AUS	CO	1441	Boeing 737-800	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
+545	2005-08-17	IAH	AUS	CO	441	Boeing 737-800	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
 546	2005-08-22	AUS	IAH	CO	740	Boeing 737-300	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 547	2005-08-22	IAH	SNA	CO	1459	Boeing 737-500	Economy	Houston / USA / George Bush Intercontinental	Santa Ana / USA / John Wayne
 548	2005-08-28	SNA	IAH	CO	1759	Boeing 737-500	Economy	Santa Ana / USA / John Wayne	Houston / USA / George Bush Intercontinental
@@ -607,7 +607,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 606	2006-07-04	LGW	VCE	BA	2586	Boeing 737-400	Economy	London / United Kingdom / Gatwick	Venice / Italy / Marco Polo (Tessera)
 607	2006-07-10	VCE	LGW	BA	2587	Boeing 737-400	Economy	Venice / Italy / Marco Polo (Tessera)	London / United Kingdom / Gatwick
 608	2006-07-12	LGW	IAH	CO	5	Boeing 777-200	Economy	London / United Kingdom / Gatwick	Houston / USA / George Bush Intercontinental
-609	2006-07-12	IAH	AUS	CO	1441	Boeing 737-900	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
+609	2006-07-12	IAH	AUS	CO	441	Boeing 737-900	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
 610	2006-08-01	AUS	IAH	CO	1706	Boeing 737-800	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 611	2006-08-01	IAH	LGW	CO	4	Boeing 777-200	Economy	Houston / USA / George Bush Intercontinental	London / United Kingdom / Gatwick
 612	2006-08-02	LHR	KEF	FI	455	Boeing 757-300	Economy	London / United Kingdom / Heathrow	Reykjavik / Iceland / Keflavik International
@@ -685,7 +685,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 684	2007-07-03	EWR	TXL	CO	96	Boeing 757-200	Economy	Newark / USA / Liberty	Berlin / Germany / Tegel, Otto Lilienthal
 685	2007-07-04	TXL	VCE	X3	1510	Boeing 737-700	Economy	Berlin / Germany / Tegel, Otto Lilienthal	Venice / Italy / Marco Polo (Tessera)
 686	2007-07-07	VCE	SXF	U2	4656	Airbus 319	Economy	Venice / Italy / Marco Polo (Tessera)	Berlin / Germany / Schonefeld
-687	2007-07-08	TXL	EWR	CO	96	Boeing 757-200	Economy	Berlin / Germany / Tegel, Otto Lilienthal	Newark / USA / Liberty
+687	2007-07-08	TXL	EWR	CO	97	Boeing 757-200	Economy	Berlin / Germany / Tegel, Otto Lilienthal	Newark / USA / Liberty
 688	2007-07-08	EWR	AUS	CO	450	Boeing 737-300	First	Newark / USA / Liberty	Austin / USA / Bergstrom International
 689	2007-07-24	AUS	MEM	NW	5967	CRJ-200	Economy	Austin / USA / Bergstrom International	Memphis / USA / International
 690	2007-07-24	MEM	DCA	NW	945	Airbus 320	First	Memphis / USA / International	Washington / USA / National
@@ -766,14 +766,14 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 765	2008-08-27	LAS	IAH	CO	1496	Boeing 737-800	First	Las Vegas / USA / McCarran International	Houston / USA / George Bush Intercontinental
 766	2008-08-27	IAH	AUS	CO	1841	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
 767	2008-09-11	AUS	IAH	CO	1602	Boeing 737-800	Economy	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
-768	2008-09-11	IAH	BWI	CO	1426	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	Baltimore / USA / Washington
+768	2008-09-11	IAH	BWI	CO	426	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	Baltimore / USA / Washington
 769	2008-09-12	EWR	AUS	CO	806	Boeing 737-500	Economy	Newark / USA / Liberty	Austin / USA / Bergstrom International
 770	2008-09-18	AUS	EWR	CO	852	Boeing 737-500	First	Austin / USA / Bergstrom International	Newark / USA / Liberty
 771	2008-09-19	EWR	AUS	CO	806	Boeing 737-500	Economy	Newark / USA / Liberty	Austin / USA / Bergstrom International
 772	2008-10-13	AUS	IAH	CO	240	Boeing 737-900	Economy	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 773	2008-10-13	IAH	LAX	CO	495	Boeing 757-200	Economy	Houston / USA / George Bush Intercontinental	Los Angeles / USA / International
 774	2008-10-17	LAX	IAH	CO	541	Boeing 737-800	Economy	Los Angeles / USA / International	Houston / USA / George Bush Intercontinental
-775	2008-10-17	IAH	AUS	CO	1541	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
+775	2008-10-17	IAH	AUS	CO	1561	Boeing 737-800	First	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
 776	2008-10-26	AUS	IAH	CO	1602	Boeing 737-800	Economy	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 777	2008-10-26	IAH	DCA	CO	1558	Boeing 737-700	First	Houston / USA / George Bush Intercontinental	Washington / USA / National
 778	2008-10-27	DCA	IAH	CO	159	Boeing 737-700	Economy	Washington / USA / National	Houston / USA / George Bush Intercontinental
@@ -870,7 +870,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 869	2010-03-28	AUS	EWR	CO	351	Boeing 737-500	First	Austin / USA / Bergstrom International	Newark / USA / Liberty
 870	2010-03-29	EWR	AUS	CO	806	Boeing 737-500	First	Newark / USA / Liberty	Austin / USA / Bergstrom International
 871	2010-04-11	AUS	ORD	UA	6126	CRJ-700	Economy	Austin / USA / Bergstrom International	Chicago / USA / O'Hare
-872	2010-04-11	ORD	MSN	UA	5866	ERJ-145	Economy	Chicago / USA / O'Hare	Madison / USA / Dane County Regional Airport
+872	2010-04-11	ORD	MSN	UA	5688	ERJ-145	Economy	Chicago / USA / O'Hare	Madison / USA / Dane County Regional Airport
 873	2010-04-14	MSN	ORD	UA	6692	CRJ-700	Economy	Madison / USA / Dane County Regional Airport	Chicago / USA / O'Hare
 874	2010-04-14	ORD	AUS	UA	5950	CRJ-700	Economy	Chicago / USA / O'Hare	Austin / USA / Bergstrom International
 875	2010-04-15	AUS	IAD	UA	7239	CRJ-700	Economy	Austin / USA / Bergstrom International	Washington / USA / Dulles
@@ -915,7 +915,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 914	2010-12-06	EWR	STT	CO	1884	Boeing 737-700	Economy	Newark / USA / Liberty	St. Thomas Island / U.S. Virgin Islands / Cyril E King
 915	2010-12-10	STT	SJU	9K	826	Cessna 402	Economy	St. Thomas Island / U.S. Virgin Islands / Cyril E King	San Juan / Puerto Rico / Luis Muñoz Marín Int'l
 916	2010-12-11	SJU	IAH	CO	1617	Boeing 737-900	Economy	San Juan / Puerto Rico / Luis Muñoz Marín Int'l	Houston / USA / George Bush Intercontinental
-917	2010-12-11	IAH	AUS	CO	1514	Boeing 737-500	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
+917	2010-12-11	IAH	AUS	CO	1541	Boeing 737-500	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
 918	2011-01-01	AUS	IAH	CO	1431	Boeing 737-500	First	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 919	2011-01-01	IAH	EWR	CO	810	Boeing 777-200	Business	Houston / USA / George Bush Intercontinental	Newark / USA / Liberty
 920	2011-01-01	EWR	BOM	CO	48	Boeing 777-200	Business	Newark / USA / Liberty	Mumbai (Bombay) / India / Chhatrapati Shivaji
@@ -1076,7 +1076,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1075	2013-02-22	SAN	OAK	WN	1695	Boeing 737-700	Economy	San Diego / USA / Lindbergh Field	Oakland / USA / International
 1076	2013-02-26	SFO	IAH	UA	262	Boeing 757-200	First	San Francisco / USA / International	Houston / USA / George Bush Intercontinental
 1077	2013-02-26	IAH	AUS	UA	1233	Boeing 737-500	Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
-1078	2013-03-03	AUS	IAH	UA	4101	ERJ-145	Economy	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
+1078	2013-03-03	AUS	IAH	UA	4104	ERJ-145	Economy	Austin / USA / Bergstrom International	Houston / USA / George Bush Intercontinental
 1079	2013-03-03	IAH	LGA	UA	720	Airbus 320	Economy	Houston / USA / George Bush Intercontinental	New York / USA / LaGuardia
 1080	2013-03-09	EWR	AUS	UA	1416	Boeing 737-800	Economy	Newark / USA / Liberty	Austin / USA / Bergstrom International
 1081	2013-03-14	AUS	DEN	WN	2954	Boeing 737-500	Economy	Austin / USA / Bergstrom International	Denver / USA / International
