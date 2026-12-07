@@ -90,7 +90,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 89	2013-12-15	SFO	AUS	United Airlines	699	Airbus 319	First	San Francisco / USA / International	Austin / USA / Bergstrom International
 90	2013-12-23	IAH	FRA	United Airlines	46	Boeing 767-400	Business	Houston / USA / George Bush Intercontinental	Frankfurt / Germany / Rhein-Main
 91	2013-12-24	FRA	DME	Lufthansa	1450	Airbus 321	Business	Frankfurt / Germany / Rhein-Main	Moscow / Russia / Domodedovo
-92	2014-01-07	DME	VIE	Austrian Airlines	607	Airbus 321	Business	Moscow / Russia / Domodedovo	Vienna / Austria / Schwechat
+92	2014-01-07	DME	VIE	Austrian Airlines	604	Airbus 321	Business	Moscow / Russia / Domodedovo	Vienna / Austria / Schwechat
 93	2014-01-07	VIE	AMS	Austrian Airlines	377	Airbus 319	Business	Vienna / Austria / Schwechat	Amsterdam / Netherlands / Schiphol
 94	2014-01-08	AMS	IAH	United Airlines	59	Boeing 777-200	Business	Amsterdam / Netherlands / Schiphol	Houston / USA / George Bush Intercontinental
 95	2014-01-08	IAH	AUS	United Airlines	706	Airbus 320	Premium Economy	Houston / USA / George Bush Intercontinental	Austin / USA / Bergstrom International
