@@ -346,7 +346,7 @@ const REGIONS = [
   { id: 'nyc', name: 'New York', box: [-74.6, 40.4, -72.8, 41.75], airports: 'JFK EWR LGA HPN ISP SWF' },   // a metro area: listed airports only
   { id: 'us', name: 'USA', box: [-125, 24, -66, 50] },   // framed on the lower 48; Alaska and Hawaii still count
   { id: 'na', name: 'North America', box: [-170, 14, -50, 72] },
-  { id: 'ca', name: 'Central America & Caribbean', box: [-92, 7, -59, 27] },
+  { id: 'ca', name: 'Central America & Caribbean', box: [-117, 7, -59, 33] },   // with Mexico and Bermuda
   { id: 'sa', name: 'South America', box: [-82, -56, -34, 13] },
   { id: 'eu', name: 'Europe', box: [-25, 34, 45, 71] },
   { id: 'me', name: 'Middle East', box: [33, 12, 63, 40] },
@@ -359,9 +359,11 @@ const REGIONS = [
 ];
 // Which region an airport belongs to goes by its country, not by the zoom box, so Houston
 // stays in North America even though it sits inside the Caribbean's map frame.
+// A country may be in more than one region: Mexico and Bermuda count for both North America
+// and Central America & Caribbean.
 const REGION_COUNTRIES = {
   na: 'US CA MX BM GL PM',
-  ca: 'BZ GT SV HN NI CR PA CU JM HT DO PR VI VG AI AG KN MS GP DM MQ LC VC BB GD TT AW CW BQ SX MF BL KY TC BS',
+  ca: 'MX BM BZ GT SV HN NI CR PA CU JM HT DO PR VI VG AI AG KN MS GP DM MQ LC VC BB GD TT AW CW BQ SX MF BL KY TC BS',
   sa: 'AR BO BR CL CO EC FK GF GY PY PE SR UY VE',
   eu: 'AL AD AT BY BE BA BG HR CY CZ DK EE FO FI FR DE GI GR GG HU IS IE IM IT JE XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO SM RS SK SI ES SE CH UA GB VA AX SJ TR GE AM AZ',
   me: 'AE BH IL IQ IR JO KW LB OM PS QA SA SY YE',
@@ -372,9 +374,9 @@ const REGION_COUNTRIES = {
   sea: 'BN KH ID LA MY MM PH SG TH TL VN',
   oc: 'AU NZ FJ PF NC PG SB VU WS TO KI MH FM PW NR TV CK NU WF GU MP AS',
 };
-const CC_REGION = {};
-for (const [id, list] of Object.entries(REGION_COUNTRIES)) for (const cc of list.split(' ')) CC_REGION[cc] = id;
-const regionOf = (a) => a.cc === 'RU' ? (a.lon < 60 ? 'eu' : 'eas') : CC_REGION[a.cc];
+const CC_REGIONS = {};
+for (const [id, list] of Object.entries(REGION_COUNTRIES)) for (const cc of list.split(' ')) (CC_REGIONS[cc] ||= new Set()).add(id);
+const inRegion = (a, id) => a.cc === 'RU' ? id === (a.lon < 60 ? 'eu' : 'eas') : !!CC_REGIONS[a.cc]?.has(id);
 
 let AP = new Map(), CN = {}, AP_LIST = [];
 // The map's outlines use short names ("Dominican Rep.") that don't match the airport list's names
@@ -738,7 +740,7 @@ function goRegion(id) {
   }
   zoomToBox(r.box, r.airports ? 90 : 40);
   const set = r.airports && new Set(r.airports.split(' '));
-  const test = set ? (a) => set.has(a.code) : id === 'us' ? (a) => a.cc === 'US' : (a) => regionOf(a) === r.id;   // USA sits inside North America
+  const test = set ? (a) => set.has(a.code) : id === 'us' ? (a) => a.cc === 'US' : (a) => inRegion(a, r.id);   // USA sits inside North America
   regionStats(r.name, test);
   setFilter(r.name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test);
 }
