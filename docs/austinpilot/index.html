@@ -92,7 +92,8 @@ button { cursor: pointer; }
 .regions button, .regions select { pointer-events: auto; }
 .regions select { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 5px 30px 5px 12px; font-size: 14px; font-weight: 500; box-shadow: var(--shadow); -webkit-appearance: none; appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position: right 14px center, right 9px center; background-size: 5px 5px; background-repeat: no-repeat; }
+  background-position: right 14px center, right 9px center; background-size: 5px 5px; background-repeat: no-repeat;
+  min-width: 0; max-width: 100%; text-overflow: ellipsis; }   /* long region names must not run off the map */
 .regions button {
   flex: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
   border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500; box-shadow: var(--shadow);
@@ -346,7 +347,7 @@ const REGIONS = [
   { id: 'nyc', name: 'New York', box: [-74.6, 40.4, -72.8, 41.75], airports: 'JFK EWR LGA HPN ISP SWF' },   // a metro area: listed airports only
   { id: 'us', name: 'USA', box: [-125, 24, -66, 50] },   // framed on the lower 48; Alaska and Hawaii still count
   { id: 'na', name: 'North America', box: [-170, 14, -50, 72] },
-  { id: 'ca', name: 'Central America & Caribbean', box: [-117, 7, -59, 33] },   // with Mexico and Bermuda
+  { id: 'ca', name: 'Mexico, Central America, Caribbean, Bermuda', box: [-117, 7, -59, 33] },
   { id: 'sa', name: 'South America', box: [-82, -56, -34, 13] },
   { id: 'eu', name: 'Europe', box: [-25, 34, 45, 71] },
   { id: 'me', name: 'Middle East', box: [33, 12, 63, 40] },
@@ -360,7 +361,7 @@ const REGIONS = [
 // Which region an airport belongs to goes by its country, not by the zoom box, so Houston
 // stays in North America even though it sits inside the Caribbean's map frame.
 // A country may be in more than one region: Mexico and Bermuda count for both North America
-// and Central America & Caribbean.
+// and Mexico, Central America, Caribbean, Bermuda.
 const REGION_COUNTRIES = {
   na: 'US CA MX BM GL PM',
   ca: 'MX BM BZ GT SV HN NI CR PA CU JM HT DO PR VI VG AI AG KN MS GP DM MQ LC VC BB GD TT AW CW BQ SX MF BL KY TC BS',
@@ -786,7 +787,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '1b7d99951516';
+const BUILD = '5a87ca5eb839';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
