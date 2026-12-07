@@ -377,6 +377,21 @@ for (const [id, list] of Object.entries(REGION_COUNTRIES)) for (const cc of list
 const regionOf = (a) => a.cc === 'RU' ? (a.lon < 60 ? 'eu' : 'eas') : CC_REGION[a.cc];
 
 let AP = new Map(), CN = {}, AP_LIST = [];
+// The map's outlines use short names ("Dominican Rep.") that don't match the airport list's names
+// ("Dominican Republic"). Without a match, a coastal airport the coarse outline leaves in the sea
+// (Santo Domingo) wouldn't count for its country.
+const MAP_CC = {
+  'Antigua and Barb.': 'AG', 'Bosnia and Herz.': 'BA', 'Br. Indian Ocean Ter.': 'IO', 'British Virgin Is.': 'VG',
+  'Cabo Verde': 'CV', 'Cayman Is.': 'KY', 'Central African Rep.': 'CF', 'Congo': 'CG', 'Cook Is.': 'CK', 'Czechia': 'CZ',
+  'Dem. Rep. Congo': 'CD', 'Dominican Rep.': 'DO', 'Eq. Guinea': 'GQ', 'Faeroe Is.': 'FO', 'Falkland Is.': 'FK',
+  'Fr. Polynesia': 'PF', 'Fr. S. Antarctic Lands': 'TF', 'Heard I. and McDonald Is.': 'HM', 'Indian Ocean Ter.': 'CX CC',
+  'Macao': 'MO', 'Macedonia': 'MK', 'Marshall Is.': 'MH', 'N. Mariana Is.': 'MP', 'Pitcairn Is.': 'PN',
+  'S. Geo. and the Is.': 'GS', 'S. Sudan': 'SS', 'Saint Helena': 'SH', 'Solomon Is.': 'SB', 'St-Barthélemy': 'BL',
+  'St-Martin': 'MF', 'St. Kitts and Nevis': 'KN', 'St. Pierre and Miquelon': 'PM', 'St. Vin. and Gren.': 'VC',
+  'Turks and Caicos Is.': 'TC', 'U.S. Virgin Is.': 'VI', 'United States of America': 'US', 'W. Sahara': 'EH',
+  'Wallis and Futuna Is.': 'WF', 'eSwatini': 'SZ', 'Åland': 'AX', 'Andorra': 'AD', 'Liechtenstein': 'LI', 'Monaco': 'MC',
+  'San Marino': 'SM', 'Vatican': 'VA', 'Palestine': 'PS', 'Antarctica': 'AQ',
+};
 let flights = [];
 let units = store.get('flightatlas.units') === 'km' ? 'km' : 'mi';
 let filter = null;          // {label, test(f)}
@@ -755,7 +770,7 @@ function selectCountry(feat, silent) {
     if (!memo.has(a.code)) memo.set(a.code, inBounds(a) && d3.geoContains(feat, [a.lon, a.lat]));
     return memo.get(a.code);
   };
-  const ccs = new Set(Object.keys(CN).filter((c) => CN[c] === name));
+  const ccs = new Set([...Object.keys(CN).filter((c) => CN[c] === name), ...(MAP_CC[name] || '').split(' ').filter(Boolean)]);
   const tally = d3.rollup(apRows.map((d) => d.ap).filter(inside), (v) => v.length, (a) => a.cc);
   if (tally.size) ccs.add(d3.greatest(tally, (e) => e[1])[0]);
   // Decide once per airport: the outline test is slow and the filters below ask it thousands of times.
@@ -769,7 +784,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '1b99a8c6e4fd';
+const BUILD = 'fe604c3b1fd3';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
