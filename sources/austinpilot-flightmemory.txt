@@ -8,7 +8,7 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 7	1992	SNN	YQX	SU		IL 86	Economy	Shannon / Ireland	Gander / Canada / International
 8	1992	YQX	JFK	SU		IL 86	Economy	Gander / Canada / International	New York / USA / John F. Kennedy
 9	1992	PVD	ORD	UA			Economy	Providence / USA / Theodore Francis Green State	Chicago / USA / O'Hare
-10	1992	ORD	SEA	SU			Economy	Chicago / USA / O'Hare	Seattle / USA / Seattle-Tacoma International
+10	1992	ORD	SEA	UA			Economy	Chicago / USA / O'Hare	Seattle / USA / Seattle-Tacoma International
 11	1993	SEA	OAK	AS			Economy	Seattle / USA / Seattle-Tacoma International	Oakland / USA / International
 12	1993	OAK	SEA	KN			Economy	Oakland / USA / International	Seattle / USA / Seattle-Tacoma International
 13	1993	SEA	MCI	US			Economy	Seattle / USA / Seattle-Tacoma International	Kansas City / USA / International
