@@ -654,21 +654,22 @@ function styleForZoom() {
   // Faded routes (outside the current selection) never take the pointer either.
   gHits.selectAll('path').style('pointer-events', (d) => TOUCH || k < 3 || (filter && !d.match) ? 'none' : null).style('stroke-width', k < 6 ? '8px' : '12px');
   // Greedy label placement in screen space. Busiest airports (and those in the current filter) go
-  // first; between equal dots, the one with more visits in all. Each tries eight spots round its
-  // dot, and a spot is out if it:
+  // first; between equal dots, the one with more visits in all. Each tries twelve spots round its
+  // dot (four sides, four corners, and either side shifted half a line up or down), and a spot is
+  // out if it:
   //  - hits a label already placed;
   //  - sits nearer to the dot of an airport that came earlier than to its own: next to a
   //    neighbour such as MEX and PBC, a label on the wrong side reads as the other airport's;
-  //  - covers a dot as prominent as its own (ZRH's label over MXP's dot read as MXP's), though
-  //    covering a much smaller or a faded dot is fine (FRA's label still reads as FRA's).
-  // A spot may sit by a later, less-visited airport's dot, which then loses its label. Of the
-  // spots left, the cheapest wins: crowding a dot costs 8 plus its visits (double if covered), so
-  // even a one-visit neighbour is avoided when there's a free spot; a diagonal spot costs the
-  // airport's own visits (up to 40), so CDG sits beside its dot rather than off a corner just to
-  // spare a small neighbour. Afterwards, an airport that lost its label gets it back if it has a
-  // spot crowding nobody.
+  //  - covers, or sits nearer to, a dot as prominent as its own than its own dot (ZRH's label
+  //    under MXP's dot read as MXP's), though by a much smaller or a faded dot is fine (FRA's
+  //    label still reads as FRA's).
+  // A spot may sit by a later, less-visited airport's dot; that airport can still get its own
+  // label if it finds a spot. Of the spots left, the cheapest wins: crowding a dot costs 8 plus its visits (double if covered), so
+  // even a one-visit neighbour is avoided when there's a free spot; a corner or shifted spot costs
+  // the airport's own visits (up to 40), so CDG sits beside its dot rather than off a corner just to
+  // spare a small neighbour.
   const order = apRows.slice().sort((x, y) => tier(y) - tier(x) || y.size - x.size || y.n - x.n);
-  const placed = [], spot = new Map(), done = new Set(), muted = new Set();
+  const placed = [], spot = new Map(), done = new Set();
   const CH = SMALL ? 6.2 : 6.8, LH0 = SMALL ? 12 : 13, PAD = SMALL ? 7 : 2;
   const visitsOf = new Map(apRows.map((d) => [d.ap.code, d.n]));
   const dots = apRows.map((d) => { const [px, py] = projection([d.ap.lon, d.ap.lat]); return { code: d.ap.code, x: px * k, y: py * k, r: rOf(d) }; });
@@ -708,6 +709,11 @@ function styleForZoom() {
       { dx: -q, dy: -q, anchor: 'end', box: [sx - q - w, sy - q - LH + 2, sx - q, sy - q + 2], diag: true },
       { dx: q, dy: q + LH - 2, anchor: 'start', box: [sx + q, sy + q, sx + q + w, sy + q + LH], diag: true },
       { dx: -q, dy: q + LH - 2, anchor: 'end', box: [sx - q - w, sy + q, sx - q, sy + q + LH], diag: true },
+      // beside the dot but half a line up or down, to slip past a neighbour on that side
+      { dx: g, dy: 4 - LH / 2, anchor: 'start', box: [sx + g, sy - LH, sx + g + w, sy], diag: true },
+      { dx: g, dy: 4 + LH / 2, anchor: 'start', box: [sx + g, sy, sx + g + w, sy + LH], diag: true },
+      { dx: -g, dy: 4 - LH / 2, anchor: 'end', box: [sx - g - w, sy - LH, sx - g, sy], diag: true },
+      { dx: -g, dy: 4 + LH / 2, anchor: 'end', box: [sx - g - w, sy, sx - g, sy + LH], diag: true },
     ];
     const own = { x: sx, y: sy, r };
     // A dot whose centre lies inside this one (or this one's inside it) can't be told apart, so
@@ -717,31 +723,22 @@ function styleForZoom() {
       const [x0, y0, x1, y1] = o.box;
       if (placed.some((p) => x0 < p[2] + PAD && x1 > p[0] - PAD && y0 < p[3] + PAD && y1 > p[1] - PAD)) return null;
       const mine = gap(o.box, own);
-      const close = [], cover = new Set();
-      for (const c of near) { const m = gap(o.box, c); if (m < 1 || m < mine + 2) { close.push(c); if (m < 1) cover.add(c.code); } }
-      return { o, px, py, close, cover, text };
+      const close = [], cover = new Set(), nearer = new Set();
+      for (const c of near) { const m = gap(o.box, c); if (m < 1 || m < mine + 2) { close.push(c); if (m < Math.min(0, mine)) cover.add(c.code); if (m < mine) nearer.add(c.code); } }
+      return { o, px, py, close, cover, nearer, text };
     }).filter(Boolean);
   }
   for (const d of order) {
     done.add(d.ap.code);
-    if (muted.has(d.ap.code)) continue;
     if (leadOf.has(d.ap.code)) continue;                      // named in its group's label
     let pick = null, best = Infinity;
     for (const c of spots(d)) {
       if (c.close.some((x) => done.has(x.code))) continue;          // never by an earlier (busier) airport's dot
-      if ([...c.cover].some((code) => tier(apOf.get(code)) >= tier(d) && dotOf.get(code).r * 1.5 > rOf(d))) continue;   // over a dot only if ours is clearly bigger, or it's faded
+      if ([...c.nearer].some((code) => tier(apOf.get(code)) >= tier(d) && dotOf.get(code).r * 1.5 > rOf(d))) continue;   // nearer another dot only if ours is clearly bigger, or it's faded
       const cost = d3.sum(c.close, (x) => (8 + visitsOf.get(x.code)) * (c.cover.has(x.code) ? 2 : 1)) + (c.o.diag ? Math.min(d.n, 40) : 0);
       if (cost < best) { pick = c; best = cost; }
     }
-    if (pick) {
-      placed.push(pick.o.box); spot.set(d.ap.code, pick);
-      for (const x of pick.close) muted.add(x.code);
-    }
-  }
-  for (const d of order) {                                        // second chance for those crowded out
-    if (!muted.has(d.ap.code) || spot.has(d.ap.code) || leadOf.has(d.ap.code)) continue;
-    const c = spots(d).find((c) => !c.close.length);
-    if (c) { placed.push(c.o.box); spot.set(d.ap.code, c); }
+    if (pick) { placed.push(pick.o.box); spot.set(d.ap.code, pick); }
   }
   // A label for a lesser airport right next to a busier one that got none (PSE beside an unlabelled
   // STT) would name the cluster by its least-visited member, so it goes too.
