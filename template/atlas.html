@@ -654,24 +654,39 @@ function styleForZoom() {
   // Faded routes (outside the current selection) never take the pointer either.
   gHits.selectAll('path').style('pointer-events', (d) => TOUCH || k < 3 || (filter && !d.match) ? 'none' : null).style('stroke-width', k < 6 ? '8px' : '12px');
   // Greedy label placement in screen space: busiest airports (and those in the
-  // current filter) claim space first; a label is dropped if all four spots collide.
+  // current filter) claim space first. A spot is skipped if it hits a label already placed, covers
+  // another airport's dot, or sits nearer another airport's dot than its own: next to a
+  // neighbour such as MEX and PBC, a label on the wrong side reads as the other airport's.
+  // If no spot passes, the label is dropped.
   const order = apRows.slice().sort((x, y) => tier(y) - tier(x) || y.size - x.size);
   const placed = [], spot = new Map();
   const CH = SMALL ? 6.2 : 6.8, LH0 = SMALL ? 12 : 13, PAD = SMALL ? 7 : 2;
+  const dots = apRows.map((d) => { const [px, py] = projection([d.ap.lon, d.ap.lat]); return { code: d.ap.code, x: px * k, y: py * k, r: rOf(d) }; });
+  const gap = ([x0, y0, x1, y1], c) => Math.hypot(Math.max(x0 - c.x, 0, c.x - x1), Math.max(y0 - c.y, 0, c.y - y1)) - c.r;   // box to dot edge
   for (const d of order) {
     const [px, py] = projection([d.ap.lon, d.ap.lat]);
     const sm = tier(d) === 1 ? 0.75 : 1;                       // route ends get smaller labels
     const sx = px * k, sy = py * k, r = rOf(d), w = d.ap.code.length * CH * sm, g = r + 3, LH = LH0 * sm;
+    const q = g * 0.7;                                         // diagonal spots, tried after the four sides
     const opts = [
       { dx: g, dy: 4, anchor: 'start', box: [sx + g, sy - LH / 2, sx + g + w, sy + LH / 2] },
       { dx: -g, dy: 4, anchor: 'end', box: [sx - g - w, sy - LH / 2, sx - g, sy + LH / 2] },
       { dx: 0, dy: -g, anchor: 'middle', box: [sx - w / 2, sy - g - LH + 2, sx + w / 2, sy - g + 2] },
       { dx: 0, dy: g + LH - 2, anchor: 'middle', box: [sx - w / 2, sy + g, sx + w / 2, sy + g + LH] },
+      { dx: q, dy: -q, anchor: 'start', box: [sx + q, sy - q - LH + 2, sx + q + w, sy - q + 2] },
+      { dx: -q, dy: -q, anchor: 'end', box: [sx - q - w, sy - q - LH + 2, sx - q, sy - q + 2] },
+      { dx: q, dy: q + LH - 2, anchor: 'start', box: [sx + q, sy + q, sx + q + w, sy + q + LH] },
+      { dx: -q, dy: q + LH - 2, anchor: 'end', box: [sx - q - w, sy + q, sx - q, sy + q + LH] },
     ];
+    const own = { x: sx, y: sy, r };
+    // Dots overlapping this one read as one blob with it, so they don't count as neighbours.
+    const near = dots.filter((c) => c.code !== d.ap.code && Math.hypot(c.x - sx, c.y - sy) > r + c.r * 0.5 && Math.abs(c.x - sx) < w + g + 40 && Math.abs(c.y - sy) < LH + g + 40);
     for (const o of opts) {
       const [x0, y0, x1, y1] = o.box;
-      const hit = placed.some((p) => x0 < p[2] + PAD && x1 > p[0] - PAD && y0 < p[3] + PAD && y1 > p[1] - PAD);
-      if (!hit) { placed.push(o.box); spot.set(d.ap.code, { o, px, py }); break; }
+      if (placed.some((p) => x0 < p[2] + PAD && x1 > p[0] - PAD && y0 < p[3] + PAD && y1 > p[1] - PAD)) continue;
+      const mine = gap(o.box, own);
+      if (near.some((c) => { const m = gap(o.box, c); return m < 1 || m < mine + 2; })) continue;
+      placed.push(o.box); spot.set(d.ap.code, { o, px, py }); break;
     }
   }
   gLabels.selectAll('text')
