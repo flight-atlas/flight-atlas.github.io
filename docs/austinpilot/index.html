@@ -720,15 +720,16 @@ function styleForZoom() {
     const sm = tier(d) === 1 ? 0.75 : 1;                       // route ends get smaller labels
     const text = group.get(d.ap.code).join('/');
     const sx = px * k, sy = py * k, r = rOf(d), w = text.length * CH * sm, g = r + 3, LH = LH0 * sm, q = g * 0.7;
+    const CAP = LH * 0.62;                                     // height of the capitals: a label below its dot starts just under it
     const opts = [
       { dx: g, dy: 4, anchor: 'start', box: [sx + g, sy - LH / 2, sx + g + w, sy + LH / 2] },
       { dx: -g, dy: 4, anchor: 'end', box: [sx - g - w, sy - LH / 2, sx - g, sy + LH / 2] },
       { dx: 0, dy: -g, anchor: 'middle', box: [sx - w / 2, sy - g - LH + 2, sx + w / 2, sy - g + 2] },
-      { dx: 0, dy: g + LH - 2, anchor: 'middle', box: [sx - w / 2, sy + g, sx + w / 2, sy + g + LH] },
+      { dx: 0, dy: g + CAP, anchor: 'middle', box: [sx - w / 2, sy + g, sx + w / 2, sy + g + CAP + 1] },
       { dx: q, dy: -q, anchor: 'start', box: [sx + q, sy - q - LH + 2, sx + q + w, sy - q + 2], diag: true },
       { dx: -q, dy: -q, anchor: 'end', box: [sx - q - w, sy - q - LH + 2, sx - q, sy - q + 2], diag: true },
-      { dx: q, dy: q + LH - 2, anchor: 'start', box: [sx + q, sy + q, sx + q + w, sy + q + LH], diag: true },
-      { dx: -q, dy: q + LH - 2, anchor: 'end', box: [sx - q - w, sy + q, sx - q, sy + q + LH], diag: true },
+      { dx: q, dy: q + CAP, anchor: 'start', box: [sx + q, sy + q, sx + q + w, sy + q + CAP + 1], diag: true },
+      { dx: -q, dy: q + CAP, anchor: 'end', box: [sx - q - w, sy + q, sx - q, sy + q + CAP + 1], diag: true },
       // beside the dot but half a line up or down, to slip past a neighbour on that side
       { dx: g, dy: 4 - LH / 2, anchor: 'start', box: [sx + g, sy - LH, sx + g + w, sy], diag: true },
       { dx: g, dy: 4 + LH / 2, anchor: 'start', box: [sx + g, sy, sx + g + w, sy + LH], diag: true },
@@ -961,7 +962,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '3ccb4dd06a83';
+const BUILD = '87aac6158f1f';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
