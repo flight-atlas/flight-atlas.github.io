@@ -357,6 +357,9 @@ const REGIONS = [
   { id: 'eas', name: 'East Asia', box: [95, 18, 150, 55] },
   { id: 'sea', name: 'Southeast Asia', box: [92, -11, 142, 24] },
   { id: 'oc', name: 'Oceania', box: [110, -48, -130, 0] },
+  // Flight categories: these pick flights by where both ends are, not airports in an area.
+  { id: 'tatl', name: 'Transatlantic', box: [-100, -10, 50, 66], cross: ['am', 'emea'] },
+  { id: 'tpac', name: 'Transpacific', box: [95, -45, -65, 62], cross: ['am', 'apac'] },
 ];
 // Which region an airport belongs to goes by its country, not by the zoom box, so Houston
 // stays in North America even though it sits inside the Caribbean's map frame.
@@ -378,6 +381,15 @@ const REGION_COUNTRIES = {
 const CC_REGIONS = {};
 for (const [id, list] of Object.entries(REGION_COUNTRIES)) for (const cc of list.split(' ')) (CC_REGIONS[cc] ||= new Set()).add(id);
 const inRegion = (a, id) => a.cc === 'RU' ? id === (a.lon < 60 ? 'eu' : 'eas') : !!CC_REGIONS[a.cc]?.has(id);
+// Sides of an ocean for the Transatlantic and Transpacific categories. Hawaii is on the Americas
+// side, so mainland–Hawaii is not transpacific but Honolulu–Tokyo is. South and Central Asia are
+// on neither side: those flights go either way round.
+const SIDES = { am: ['na', 'ca', 'sa'], emea: ['eu', 'af', 'me'], apac: ['eas', 'sea', 'oc'] };
+const onSide = (a, side) => SIDES[side].some((id) => inRegion(a, id));
+const crosses = ([x, y]) => (f) => {
+  const a = AP.get(f.from), b = AP.get(f.to);
+  return !!a && !!b && ((onSide(a, x) && onSide(b, y)) || (onSide(a, y) && onSide(b, x)));
+};
 
 let AP = new Map(), CN = {}, AP_LIST = [];
 // The map's outlines use short names ("Dominican Rep.") that don't match the airport list's names
@@ -740,6 +752,13 @@ function goRegion(id) {
     return;
   }
   zoomToBox(r.box, r.airports ? 90 : 40);
+  if (r.cross) {
+    const test = crosses(r.cross), fs = flights.filter(test);
+    $('#roTitle').textContent = r.name;
+    $('#roBody').textContent = fs.length ? `${plural(fs.length, 'flight')} \u00b7 ${fmtDist(d3.sum(fs, distOf))}` : 'No flights logged here yet';
+    setFilter(r.name, test, null, true);
+    return;
+  }
   const set = r.airports && new Set(r.airports.split(' '));
   const test = set ? (a) => set.has(a.code) : id === 'us' ? (a) => a.cc === 'US' : (a) => inRegion(a, r.id);   // USA sits inside North America
   regionStats(r.name, test);
@@ -787,7 +806,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '5a87ca5eb839';
+const BUILD = '549957941fad';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
