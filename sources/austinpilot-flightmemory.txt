@@ -1776,3 +1776,4 @@ no	date	from	to	airline	flight	aircraft	class	from_place	to_place
 1775	2026-11-25	JFK	MBJ	B6	479	Airbus 321neo	Economy	New York / USA / John F. Kennedy	Montego Bay / Jamaica / Sangster International
 1776	2026-11-28	MBJ	JFK	B6	580	Airbus 321neo	Economy	Montego Bay / Jamaica / Sangster International	New York / USA / John F. Kennedy
 1777	2026-12-03	JFK	SDQ	B6	509	Airbus 320	Economy	New York / USA / John F. Kennedy	Santo Domingo / Dominican Republic / Las Americas Int.
+1778	2026-12-07	SDQ	JFK	DL	1863	Airbus 321neo	Economy	Santo Domingo / Dominican Republic / Las Americas Int.	New York / USA / John F. Kennedy
