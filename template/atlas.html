@@ -411,7 +411,7 @@ let flights = [];
 let units = store.get('flightatlas.units') === 'km' ? 'km' : 'mi';
 let filter = null;          // {label, test(f)}
 let selectedCountry = null;
-let K = 1;
+let K = 1, TY = 0;   // zoom scale and vertical offset, for telling which airports are on screen
 
 /* ---------- helpers ---------- */
 function gcd(a, b) {
@@ -486,7 +486,7 @@ const tip = $('#tip'), wrap = $('#mapwrap');
 // sideways. The zoom transform lives on an endless unrotated plane; its x becomes a longitude.
 const zoom = d3.zoom().scaleExtent([1, 90]).on('zoom', (e) => {
   const t = e.transform;
-  K = t.k;
+  K = t.k; TY = t.y;
   const lon = ((W / 2 - t.x) / t.k - CX) / DEG;
   root.attr('transform', `translate(${W / 2 - t.k * CX},${t.y}) scale(${t.k})`);
   if (Math.abs(lon - lonC) > 1e-6) {
@@ -668,36 +668,56 @@ function styleForZoom() {
   // even a one-visit neighbour is avoided when there's a free spot; a corner or shifted spot costs
   // the airport's own visits (up to 40), so CDG sits beside its dot rather than off a corner just to
   // spare a small neighbour.
-  const order = apRows.slice().sort((x, y) => tier(y) - tier(x) || y.size - x.size || y.n - x.n);
-  const placed = [], spot = new Map(), done = new Set();
+  // Only airports on screen (with a margin) are labelled: the rest would be hidden anyway, and
+  // leaving them out keeps this fast enough to run on every frame of a zoom.
+  const offX = W / 2 - k * CX, M = 60;
+  const order = apRows.filter((d) => { const [px, py] = projection([d.ap.lon, d.ap.lat]); const x = offX + px * k, y = TY + py * k; return x > -M && x < W + M && y > -M && y < H + M; })
+    .sort((x, y) => tier(y) - tier(x) || y.size - x.size || y.n - x.n);
+  const placed = new Map(), spot = new Map();   // placed: code -> label box
   const CH = SMALL ? 6.2 : 6.8, LH0 = SMALL ? 12 : 13, PAD = SMALL ? 7 : 2;
-  const visitsOf = new Map(apRows.map((d) => [d.ap.code, d.n]));
-  const dots = apRows.map((d) => { const [px, py] = projection([d.ap.lon, d.ap.lat]); return { code: d.ap.code, x: px * k, y: py * k, r: rOf(d) }; });
+  const visitsOf = new Map(order.map((d) => [d.ap.code, d.n]));
+  const dots = order.map((d) => { const [px, py] = projection([d.ap.lon, d.ap.lat]); return { code: d.ap.code, x: px * k, y: py * k, r: rOf(d), px, py }; });
   const dotOf = new Map(dots.map((c) => [c.code, c]));
+  // Screen grid of dots, so "who is near here" doesn't scan every airport.
+  const CELL = 60, cellOf = (x, y) => Math.floor(x / CELL) + ',' + Math.floor(y / CELL), grid = new Map();
+  for (const c of dots) { const key = cellOf(c.x, c.y); if (!grid.has(key)) grid.set(key, []); grid.get(key).push(c); }
+  const dotsNear = (x, y, rx, ry) => {
+    const out = [];
+    for (let i = Math.floor((x - rx) / CELL); i <= Math.floor((x + rx) / CELL); i++)
+      for (let j = Math.floor((y - ry) / CELL); j <= Math.floor((y + ry) / CELL); j++) for (const c of grid.get(i + ',' + j) || []) out.push(c);
+    return out;
+  };
   const gap = ([x0, y0, x1, y1], c) => Math.hypot(Math.max(x0 - c.x, 0, c.x - x1), Math.max(y0 - c.y, 0, c.y - y1)) - c.r;   // box to dot edge
   // Airports of one city whose dots sit on top of each other (SVO, VKO and DME zoomed out) share
   // one label, busiest first: "SVO/DME/VKO". Only airports of one city (or within 50 km in one
-  // country, like EWR and JFK) and of the same kind (both in the current selection, or both not) are grouped, so a faded OAK never joins
-  // a highlighted SJC. A small dot on a big one is still visible and keeps its own label.
-  const apOf = new Map(apRows.map((d) => [d.ap.code, d]));
+  // country, like EWR and JFK) and of the same kind (both in the current selection, or both not)
+  // are grouped, so a faded OAK never joins a highlighted SJC. A small dot on a big one is still
+  // visible and keeps its own label.
+  const apOf = new Map(order.map((d) => [d.ap.code, d]));
   const touching = (o, c) => Math.hypot(o.x - c.x, o.y - c.y) <= Math.max(o.r, c.r) + 1 && Math.min(o.r, c.r) >= Math.max(o.r, c.r) * 0.6;
   const leadOf = new Map(), group = new Map();
   for (const d of order) {
     const c = dotOf.get(d.ap.code);
+    const cands = [...new Set(dotsNear(c.x, c.y, 40, 40).map((o) => leadOf.get(o.code) || o.code))].filter((l) => group.has(l));
     const near = (l) => group.get(l).every((m) => { const a = apOf.get(m).ap; return a.cc === d.ap.cc && (a.city === d.ap.city || gcd(a, d.ap) < 50); }) &&
       group.get(l).some((m) => touching(dotOf.get(m), c));
-    const lead = [...group.keys()].find((l) => tier(apOf.get(l)) === tier(d) && near(l));
+    const lead = cands.find((l) => tier(apOf.get(l)) === tier(d) && near(l));
     // A faded airport sitting on a highlighted group of its own city (VKO under SVO/DME in the
     // Transatlantic view) isn't part of the selection, so it isn't named, and gets no label either.
-    const over = !lead && [...group.keys()].find((l) => tier(apOf.get(l)) > tier(d) && near(l));
+    const over = !lead && cands.find((l) => tier(apOf.get(l)) > tier(d) && near(l));
     if (lead) { leadOf.set(d.ap.code, lead); group.get(lead).push(d.ap.code); }
     else if (over) leadOf.set(d.ap.code, over);
     else group.set(d.ap.code, [d.ap.code]);
   }
   for (const [l, g] of group) if (g.length > 3) { for (const m of g.slice(3)) leadOf.set(m, l); group.set(l, g.slice(0, 3)); }
-  function spots(d) {
-    const [px, py] = projection([d.ap.lon, d.ap.lat]);
-    const sm = tier(d) === 1 ? 0.75 : 1;                       // route ends get smaller labels
+  // The twelve spots round a dot, with the dots each one crowds. They don't depend on other
+  // labels, so they're worked out once per airport and size.
+  const spotCache = new Map();
+  function spots(d, shrink = 1) {
+    const ck = d.ap.code + '@' + shrink;
+    if (spotCache.has(ck)) return spotCache.get(ck);
+    const { px, py } = dotOf.get(d.ap.code);
+    const sm = (tier(d) === 1 ? 0.75 : 1) * shrink;            // route ends get smaller labels
     const text = group.get(d.ap.code).join('/');
     const sx = px * k, sy = py * k, r = rOf(d), w = text.length * CH * sm, g = r + 3, LH = LH0 * sm, q = g * 0.7;
     const opts = [
@@ -718,39 +738,104 @@ function styleForZoom() {
     const own = { x: sx, y: sy, r };
     // A dot whose centre lies inside this one (or this one's inside it) can't be told apart, so
     // it doesn't count as a neighbour. Merely overlapping dots, like MEX and PBC on a phone, still do.
-    const near = dots.filter((c) => c.code !== d.ap.code && leadOf.get(c.code) !== d.ap.code && Math.hypot(c.x - sx, c.y - sy) > Math.max(r, c.r) && Math.abs(c.x - sx) < w + g + 40 && Math.abs(c.y - sy) < LH + g + 40);
-    return opts.map((o) => {
-      const [x0, y0, x1, y1] = o.box;
-      if (placed.some((p) => x0 < p[2] + PAD && x1 > p[0] - PAD && y0 < p[3] + PAD && y1 > p[1] - PAD)) return null;
+    const near = dotsNear(sx, sy, w + g + 40, LH + g + 40).filter((c) => c.code !== d.ap.code && leadOf.get(c.code) !== d.ap.code && Math.hypot(c.x - sx, c.y - sy) > Math.max(r, c.r));
+    const out = opts.map((o) => {
       const mine = gap(o.box, own);
       const close = [], cover = new Set(), nearer = new Set();
       for (const c of near) { const m = gap(o.box, c); if (m < 1 || m < mine + 2) { close.push(c); if (m < Math.min(0, mine)) cover.add(c.code); if (m < mine) nearer.add(c.code); } }
-      return { o, px, py, close, cover, nearer, text };
-    }).filter(Boolean);
+      return { o, px, py, close, cover, nearer, text, sm };
+    });
+    spotCache.set(ck, out);
+    return out;
   }
-  for (const d of order) {
-    done.add(d.ap.code);
-    if (leadOf.has(d.ap.code)) continue;                      // named in its group's label
-    let pick = null, best = Infinity;
-    for (const c of spots(d)) {
-      if (c.close.some((x) => done.has(x.code))) continue;          // never by an earlier (busier) airport's dot
-      if ([...c.nearer].some((code) => tier(apOf.get(code)) >= tier(d) && dotOf.get(code).r * 1.5 > rOf(d))) continue;   // nearer another dot only if ours is clearly bigger, or it's faded
-      const cost = d3.sum(c.close, (x) => (8 + visitsOf.get(x.code)) * (c.cover.has(x.code) ? 2 : 1)) + (c.o.diag ? Math.min(d.n, 40) : 0);
-      if (cost < best) { pick = c; best = cost; }
+  // Labels already placed, in the same kind of grid, to find the ones in a spot's way.
+  const lgrid = new Map();
+  const lcells = ([x0, y0, x1, y1]) => { const out = []; for (let i = Math.floor((x0 - PAD) / CELL); i <= Math.floor((x1 + PAD) / CELL); i++) for (let j = Math.floor((y0 - PAD) / CELL); j <= Math.floor((y1 + PAD) / CELL); j++) out.push(i + ',' + j); return out; };
+  const put = (code, box) => { placed.set(code, box); for (const key of lcells(box)) { if (!lgrid.has(key)) lgrid.set(key, new Set()); lgrid.get(key).add(code); } };
+  const take = (code) => { const box = placed.get(code); if (!box) return; placed.delete(code); for (const key of lcells(box)) lgrid.get(key)?.delete(code); };
+  const blockersOf = ([x0, y0, x1, y1]) => {
+    const out = new Set();
+    for (const key of lcells([x0, y0, x1, y1])) for (const code of lgrid.get(key) || []) {
+      const p = placed.get(code);
+      if (x0 < p[2] + PAD && x1 > p[0] - PAD && y0 < p[3] + PAD && y1 > p[1] - PAD) out.add(code);
     }
-    if (pick) { placed.push(pick.o.box); spot.set(d.ap.code, pick); }
+    return [...out];
+  };
+  // Spots an airport may take (ignoring other labels), cheapest first. A spot by a less-visited
+  // dot of about the same size (ZRH's label running past MUC's dot) is allowed only if that airport
+  // ends up with a label of its own, so neither label reads as the other's; if it doesn't, the
+  // whole placement runs again with that spot ruled out.
+  const rank = new Map(order.map((d, i) => [d.ap.code, i]));
+  const byCode = apOf;
+  const ban = new Set();
+  const optCache = new Map();
+  function options(d, shrink) {
+    const ck = d.ap.code + '@' + shrink;
+    if (!optCache.has(ck)) {
+      const out = [];
+      for (const c of spots(d, shrink)) {
+        if (c.close.some((x) => rank.get(x.code) < rank.get(d.ap.code))) continue;   // never by an earlier (busier) airport's dot
+        // nearer another dot is fine if ours is clearly bigger or it's faded; otherwise it must get a label too
+        c.needs = [...c.nearer].filter((code) => tier(apOf.get(code)) >= tier(d) && dotOf.get(code).r * 1.5 > rOf(d));
+        c.key = ck + ':' + c.o.dx.toFixed(1) + ',' + c.o.dy.toFixed(1);
+        c.cost = d3.sum(c.close, (x) => (8 + visitsOf.get(x.code)) * (c.cover.has(x.code) ? 2 : 1)) + (c.o.diag ? Math.min(d.n, 40) : 0) + 30 * c.needs.length;
+        out.push(c);
+      }
+      optCache.set(ck, out.sort((x, y) => x.cost - y.cost));
+    }
+    return optCache.get(ck).filter((c) => !ban.has(c.key));
   }
-  // A label for a lesser airport right next to a busier one that got none (PSE beside an unlabelled
-  // STT) would name the cluster by its least-visited member, so it goes too.
-  for (const d of order) {
-    if (!spot.has(d.ap.code)) continue;
-    const c = dotOf.get(d.ap.code);
-    const bigger = order.find((e) => e !== d && !spot.has(e.ap.code) && !leadOf.has(e.ap.code) && tier(e) >= tier(d) && e.n > d.n &&
-      (() => { const o = dotOf.get(e.ap.code); return Math.hypot(o.x - c.x, o.y - c.y) < o.r + c.r + 8; })());
-    if (bigger) spot.delete(d.ap.code);
+  // A label for a lesser airport right next to a busier one that got none (PSE beside an
+  // unlabelled STT) would name the cluster by its least-visited member, so it goes too.
+  function dropLesser() {
+    for (const d of order) {
+      if (!spot.has(d.ap.code)) continue;
+      const c = dotOf.get(d.ap.code);
+      const bigger = dotsNear(c.x, c.y, 40, 40).some((o) => {
+        const e = apOf.get(o.code);
+        return e !== d && !spot.has(o.code) && !leadOf.has(o.code) && tier(e) >= tier(d) && e.n > d.n && Math.hypot(o.x - c.x, o.y - c.y) < o.r + c.r + 8;
+      });
+      if (bigger) { spot.delete(d.ap.code); take(d.ap.code); }
+    }
+  }
+  function place() {
+    placed.clear(); spot.clear(); lgrid.clear();
+    for (const d of order) {
+      if (leadOf.has(d.ap.code)) continue;                      // named in its group's label
+      // A free spot at full size; else one where a single label already placed is in the way and
+      // can move to another of its own spots (GVA's label making room for ZRH's); else the same at
+      // a size smaller, which fits between close neighbours (ZRH among GVA, FRA, MUC and MXP).
+      let pick = null;
+      for (const shrink of [1, 0.8]) {
+        const opts = options(d, shrink);
+        pick = opts.find((c) => !blockersOf(c.o.box).length);
+        for (const c of pick ? [] : opts) {
+          const bl = blockersOf(c.o.box);
+          if (bl.length !== 1) continue;
+          const p = byCode.get(bl[0]), old = placed.get(p.ap.code), oldSpot = spot.get(p.ap.code);
+          take(p.ap.code);
+          const [x0, y0, x1, y1] = c.o.box;
+          const clear = (a) => !blockersOf(a.o.box).length && !(a.o.box[0] < x1 + PAD && a.o.box[2] > x0 - PAD && a.o.box[1] < y1 + PAD && a.o.box[3] > y0 - PAD);
+          const alt = options(p, 1).find(clear) || options(p, 0.8).find(clear);
+          if (alt) { put(p.ap.code, alt.o.box); spot.set(p.ap.code, alt); pick = c; break; }
+          put(p.ap.code, old); spot.set(p.ap.code, oldSpot);
+        }
+        if (pick) break;
+      }
+      if (pick) { put(d.ap.code, pick.o.box); spot.set(d.ap.code, pick); }
+    }
+    dropLesser();
+  }
+  const labelled = (code) => spot.has(code) || (leadOf.has(code) && spot.has(leadOf.get(code)));
+  for (let round = 0; round < 4; round++) {
+    place();
+    const broken = [...spot.values()].filter((c) => c.needs.some((code) => !labelled(code)));
+    if (!broken.length) break;
+    for (const c of broken) ban.add(c.key);
+    if (round === 3) { for (const [code, c] of [...spot]) if (broken.includes(c)) { spot.delete(code); take(code); } dropLesser(); }
   }
   gLabels.selectAll('text')
-    .attr('font-size', (d) => (SMALL ? 10 : 11) * (tier(d) === 1 ? 0.75 : 1) / k)
+    .attr('font-size', (d) => (SMALL ? 10 : 11) * (spot.get(d.ap.code)?.sm ?? (tier(d) === 1 ? 0.75 : 1)) / k)
     .attr('stroke-width', 3 / k)
     .each(function (d) {
       const p = spot.get(d.ap.code), t = d3.select(this);
