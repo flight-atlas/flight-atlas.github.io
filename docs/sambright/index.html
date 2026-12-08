@@ -679,8 +679,9 @@ function styleForZoom() {
       { dx: -q, dy: q + LH - 2, anchor: 'end', box: [sx - q - w, sy + q, sx - q, sy + q + LH] },
     ];
     const own = { x: sx, y: sy, r };
-    // Dots overlapping this one read as one blob with it, so they don't count as neighbours.
-    const near = dots.filter((c) => c.code !== d.ap.code && Math.hypot(c.x - sx, c.y - sy) > r + c.r * 0.5 && Math.abs(c.x - sx) < w + g + 40 && Math.abs(c.y - sy) < LH + g + 40);
+    // A dot whose centre lies inside this one (or this one's inside it) can't be told apart, so
+    // it doesn't count as a neighbour. Merely overlapping dots, like MEX and PBC on a phone, still do.
+    const near = dots.filter((c) => c.code !== d.ap.code && Math.hypot(c.x - sx, c.y - sy) > Math.max(r, c.r) && Math.abs(c.x - sx) < w + g + 40 && Math.abs(c.y - sy) < LH + g + 40);
     for (const o of opts) {
       const [x0, y0, x1, y1] = o.box;
       if (placed.some((p) => x0 < p[2] + PAD && x1 > p[0] - PAD && y0 < p[3] + PAD && y1 > p[1] - PAD)) continue;
@@ -821,7 +822,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '59175a2a8b4e';
+const BUILD = '6c0bc75d8aa5';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
