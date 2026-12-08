@@ -713,11 +713,11 @@ function styleForZoom() {
   // The twelve spots round a dot, with the dots each one crowds. They don't depend on other
   // labels, so they're worked out once per airport and size.
   const spotCache = new Map();
-  function spots(d, shrink = 1) {
-    const ck = d.ap.code + '@' + shrink;
+  function spots(d) {
+    const ck = d.ap.code;
     if (spotCache.has(ck)) return spotCache.get(ck);
     const { px, py } = dotOf.get(d.ap.code);
-    const sm = (tier(d) === 1 ? 0.75 : 1) * shrink;            // route ends get smaller labels
+    const sm = tier(d) === 1 ? 0.75 : 1;                       // route ends get smaller labels
     const text = group.get(d.ap.code).join('/');
     const sx = px * k, sy = py * k, r = rOf(d), w = text.length * CH * sm, g = r + 3, LH = LH0 * sm, q = g * 0.7;
     const opts = [
@@ -743,7 +743,7 @@ function styleForZoom() {
       const mine = gap(o.box, own);
       const close = [], cover = new Set(), nearer = new Set();
       for (const c of near) { const m = gap(o.box, c); if (m < 1 || m < mine + 2) { close.push(c); if (m < Math.min(0, mine)) cover.add(c.code); if (m < mine) nearer.add(c.code); } }
-      return { o, px, py, close, cover, nearer, text, sm };
+      return { o, px, py, close, cover, nearer, text };
     });
     spotCache.set(ck, out);
     return out;
@@ -769,11 +769,11 @@ function styleForZoom() {
   const byCode = apOf;
   const ban = new Set();
   const optCache = new Map();
-  function options(d, shrink) {
-    const ck = d.ap.code + '@' + shrink;
+  function options(d) {
+    const ck = d.ap.code;
     if (!optCache.has(ck)) {
       const out = [];
-      for (const c of spots(d, shrink)) {
+      for (const c of spots(d)) {
         if (c.close.some((x) => rank.get(x.code) < rank.get(d.ap.code))) continue;   // never by an earlier (busier) airport's dot
         // nearer another dot is fine if ours is clearly bigger or it's faded; otherwise it must get a label too
         c.needs = [...c.nearer].filter((code) => tier(apOf.get(code)) >= tier(d) && dotOf.get(code).r * 1.5 > rOf(d));
@@ -802,25 +802,20 @@ function styleForZoom() {
     placed.clear(); spot.clear(); lgrid.clear();
     for (const d of order) {
       if (leadOf.has(d.ap.code)) continue;                      // named in its group's label
-      // A free spot at full size; else one where a single label already placed is in the way and
-      // can move to another of its own spots (GVA's label making room for ZRH's); else the same at
-      // a size smaller, which fits between close neighbours (ZRH among GVA, FRA, MUC and MXP).
-      let pick = null;
-      for (const shrink of [1, 0.8]) {
-        const opts = options(d, shrink);
-        pick = opts.find((c) => !blockersOf(c.o.box).length);
-        for (const c of pick ? [] : opts) {
-          const bl = blockersOf(c.o.box);
-          if (bl.length !== 1) continue;
-          const p = byCode.get(bl[0]), old = placed.get(p.ap.code), oldSpot = spot.get(p.ap.code);
-          take(p.ap.code);
-          const [x0, y0, x1, y1] = c.o.box;
-          const clear = (a) => !blockersOf(a.o.box).length && !(a.o.box[0] < x1 + PAD && a.o.box[2] > x0 - PAD && a.o.box[1] < y1 + PAD && a.o.box[3] > y0 - PAD);
-          const alt = options(p, 1).find(clear) || options(p, 0.8).find(clear);
-          if (alt) { put(p.ap.code, alt.o.box); spot.set(p.ap.code, alt); pick = c; break; }
-          put(p.ap.code, old); spot.set(p.ap.code, oldSpot);
-        }
-        if (pick) break;
+      // A free spot; else one where a single label already placed is in the way and can move to
+      // another of its own spots (GVA's label making room for ZRH's).
+      const opts = options(d);
+      let pick = opts.find((c) => !blockersOf(c.o.box).length);
+      for (const c of pick ? [] : opts) {
+        const bl = blockersOf(c.o.box);
+        if (bl.length !== 1) continue;
+        const p = byCode.get(bl[0]), old = placed.get(p.ap.code), oldSpot = spot.get(p.ap.code);
+        take(p.ap.code);
+        const [x0, y0, x1, y1] = c.o.box;
+        const clear = (a) => !blockersOf(a.o.box).length && !(a.o.box[0] < x1 + PAD && a.o.box[2] > x0 - PAD && a.o.box[1] < y1 + PAD && a.o.box[3] > y0 - PAD);
+        const alt = options(p).find(clear);
+        if (alt) { put(p.ap.code, alt.o.box); spot.set(p.ap.code, alt); pick = c; break; }
+        put(p.ap.code, old); spot.set(p.ap.code, oldSpot);
       }
       if (pick) { put(d.ap.code, pick.o.box); spot.set(d.ap.code, pick); }
     }
@@ -835,7 +830,7 @@ function styleForZoom() {
     if (round === 3) { for (const [code, c] of [...spot]) if (broken.includes(c)) { spot.delete(code); take(code); } dropLesser(); }
   }
   gLabels.selectAll('text')
-    .attr('font-size', (d) => (SMALL ? 10 : 11) * (spot.get(d.ap.code)?.sm ?? (tier(d) === 1 ? 0.75 : 1)) / k)
+    .attr('font-size', (d) => (SMALL ? 10 : 11) * (tier(d) === 1 ? 0.75 : 1) / k)
     .attr('stroke-width', 3 / k)
     .each(function (d) {
       const p = spot.get(d.ap.code), t = d3.select(this);
