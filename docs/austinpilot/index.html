@@ -740,8 +740,15 @@ function styleForZoom() {
     // A dot whose centre lies inside this one (or this one's inside it) can't be told apart, so
     // it doesn't count as a neighbour. Merely overlapping dots, like MEX and PBC on a phone, still do.
     const near = dotsNear(sx, sy, w + g + 40, LH + g + 40).filter((c) => c.code !== d.ap.code && leadOf.get(c.code) !== d.ap.code && Math.hypot(c.x - sx, c.y - sy) > Math.max(r, c.r));
+    // A dot of about the same size overlapping this one (IAH under AUS zoomed out) isn't a
+    // neighbour for the checks below, but a label on its side of the blob would read as its: the
+    // label's middle must be nearer this dot's centre than that one's.
+    const inside = dotsNear(sx, sy, r + 30, r + 30).filter((c) => c.code !== d.ap.code && leadOf.get(c.code) !== d.ap.code &&
+      Math.hypot(c.x - sx, c.y - sy) <= Math.max(r, c.r) && c.r * 1.5 > r && r * 1.5 > c.r);
+    const toCentre = ([x0, y0, x1, y1], c) => Math.hypot((x0 + x1) / 2 - c.x, (y0 + y1) / 2 - c.y);
     const out = opts.map((o) => {
       const mine = gap(o.box, own);
+      o.wrongSide = inside.some((c) => toCentre(o.box, c) < toCentre(o.box, own));
       const close = [], cover = new Set(), nearer = new Set();
       for (const c of near) { const m = gap(o.box, c); if (m < 1 || m < mine + 2) { close.push(c); if (m < Math.min(0, mine)) cover.add(c.code); if (m < mine) nearer.add(c.code); } }
       return { o, px, py, close, cover, nearer, text };
@@ -762,9 +769,9 @@ function styleForZoom() {
     }
     return [...out];
   };
-  // Spots an airport may take (ignoring other labels), cheapest first. A spot by a less-visited
-  // dot of about the same size (ZRH's label running past MUC's dot) is allowed only if that airport
-  // ends up with a label of its own, so neither label reads as the other's; if it doesn't, the
+  // Spots an airport may take (ignoring other labels), cheapest first. A spot over a dot of about
+  // the same size is never allowed; one merely nearer to such a dot (ZRH's label running past MUC's
+  // dot) is allowed only if that airport ends up with a label of its own, so neither label reads as the other's; if it doesn't, the
   // whole placement runs again with that spot ruled out.
   const rank = new Map(order.map((d, i) => [d.ap.code, i]));
   const byCode = apOf;
@@ -776,8 +783,11 @@ function styleForZoom() {
       const out = [];
       for (const c of spots(d)) {
         if (c.close.some((x) => rank.get(x.code) < rank.get(d.ap.code))) continue;   // never by an earlier (busier) airport's dot
+        const prominent = (code) => tier(apOf.get(code)) >= tier(d) && dotOf.get(code).r * 1.5 > rOf(d);
+        if ([...c.cover].some(prominent)) continue;               // never over a dot as prominent as ours (CDG's label on LHR's)
+        if (c.o.wrongSide) continue;                              // nor on the side of a dot inside our blob
         // nearer another dot is fine if ours is clearly bigger or it's faded; otherwise it must get a label too
-        c.needs = [...c.nearer].filter((code) => tier(apOf.get(code)) >= tier(d) && dotOf.get(code).r * 1.5 > rOf(d));
+        c.needs = [...c.nearer].filter(prominent);
         c.key = ck + ':' + c.o.dx.toFixed(1) + ',' + c.o.dy.toFixed(1);
         c.cost = d3.sum(c.close, (x) => (8 + visitsOf.get(x.code)) * (c.cover.has(x.code) ? 2 : 1)) + (c.o.diag ? Math.min(d.n, 40) : 0) + 30 * c.needs.length;
         out.push(c);
@@ -962,7 +972,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '87aac6158f1f';
+const BUILD = 'eeb29f627b5d';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
