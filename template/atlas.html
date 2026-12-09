@@ -346,7 +346,6 @@ const REGIONS = [
   { id: 'world', name: 'World' },
   { id: 'nyc', name: 'New York', box: [-74.6, 40.4, -72.8, 41.75], airports: 'JFK EWR LGA HPN ISP SWF' },   // a metro area: listed airports only
   { id: 'us', name: 'USA', box: [-125, 24, -66, 50] },   // framed on the lower 48; Alaska and Hawaii still count
-  { id: 'na', name: 'North America', box: [-170, 14, -50, 72] },
   { id: 'ca', name: 'Mexico, Central America, Caribbean, Bermuda', box: [-117, 7, -59, 33] },
   { id: 'sa', name: 'South America', box: [-82, -56, -34, 13] },
   { id: 'eu', name: 'Europe', box: [-25, 34, 45, 71] },
@@ -362,9 +361,8 @@ const REGIONS = [
   { id: 'tpac', name: 'Transpacific', box: [95, -45, -65, 62], cross: ['am', 'apac'] },
 ];
 // Which region an airport belongs to goes by its country, not by the zoom box, so Houston
-// stays in North America even though it sits inside the Caribbean's map frame.
-// A country may be in more than one region: Mexico and Bermuda count for both North America
-// and Mexico, Central America, Caribbean, Bermuda.
+// stays out of the Caribbean even though it sits inside the Caribbean's map frame.
+// 'na' has no menu entry; it only puts the US, Canada and others on the Americas side below.
 const REGION_COUNTRIES = {
   na: 'US CA MX BM GL PM',
   ca: 'MX BM BZ GT SV HN NI CR PA CU JM HT DO PR VI VG AI AG KN MS GP DM MQ LC VC BB GD TT AW CW BQ SX MF BL KY TC BS',
@@ -936,7 +934,7 @@ function goRegion(id) {
     return;
   }
   const set = r.airports && new Set(r.airports.split(' '));
-  const test = set ? (a) => set.has(a.code) : id === 'us' ? (a) => a.cc === 'US' : (a) => inRegion(a, r.id);   // USA sits inside North America
+  const test = set ? (a) => set.has(a.code) : id === 'us' ? (a) => a.cc === 'US' : (a) => inRegion(a, r.id);
   regionStats(r.name, test);
   setFilter(r.name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test);
 }
