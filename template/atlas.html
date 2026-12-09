@@ -131,7 +131,7 @@ button { cursor: pointer; }
 .ap.dest { opacity: .5; stroke-width: 1.3; }      /* the far end of a highlighted route, outside the region */
 .aplabel.dest { opacity: .55; font-weight: 600; }
 .ap.on { fill: var(--airport); }
-.aplabel { font-family: var(--f-mono); font-weight: 700; fill: var(--airport); paint-order: stroke; stroke: var(--land); stroke-linejoin: round; pointer-events: none; }
+.aplabel { font-family: var(--f-mono); font-weight: 700; fill: var(--airport); paint-order: stroke; stroke: var(--land); stroke-linejoin: round; cursor: pointer; }
 
 /* Panel */
 .panel { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px 28px; align-items: start; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
@@ -620,10 +620,15 @@ function drawFlights() {
     .on('mousemove', (e, d0) => { const d = apAt(e, d0); showTip(e, null, null, `<b>${d.ap.code}</b> ${esc(d.ap.name)}<br>${esc(d.ap.city || '')}${d.ap.city ? ', ' : ''}${esc(CN[d.ap.cc] || d.ap.cc)} \u00b7 ${visits(d, 'visit')}`); })
     .on('mouseleave', hideTip)
     .on('click', (e, d) => { e.stopPropagation(); nav('airport=' + apAt(e, d).ap.code); });
+  // Labels take taps and hovers like their dots; without this a tap on a label went to the country underneath.
+  const labelAp = (e) => { const el = e.target.closest('[data-code]') || e.target.closest('text')?.querySelector('[data-code]'); return el && apRows.find((d) => d.ap.code === el.dataset.code); };
+  gLabels.on('mousemove', (e) => { const d = labelAp(e); if (d) showTip(e, null, null, `<b>${d.ap.code}</b> ${esc(d.ap.name)}<br>${esc(d.ap.city || '')}${d.ap.city ? ', ' : ''}${esc(CN[d.ap.cc] || d.ap.cc)} \u00b7 ${visits(d, 'visit')}`); })
+    .on('mouseleave', hideTip)
+    .on('click', (e) => { const d = labelAp(e); if (d) { e.stopPropagation(); nav('airport=' + d.ap.code); } });
   if (filter) { gAps.selectAll('circle.dest').raise(); gAps.selectAll('circle:not(.dim):not(.dest)').raise(); }   // highlighted on top, then route ends, then faded
   gLabels.selectAll('text').data(apRows, (d) => d.ap.code).join('text')
     .attr('class', 'aplabel')
-    .text((d) => d.ap.code);
+    .each(function () { this.__codes = null; });
   styleForZoom();
 }
 const tier = (d) => !filter || d.match ? 2 : d.dest ? 1 : 0;   // 2 highlighted, 1 far end of a highlighted route, 0 faded
@@ -846,7 +851,12 @@ function styleForZoom() {
     .each(function (d) {
       const p = spot.get(d.ap.code), t = d3.select(this);
       if (!p) { t.attr('display', 'none'); return; }
-      t.text(p.text).attr('display', null).attr('text-anchor', p.o.anchor)
+      if (this.__codes !== p.text) {                         // one tspan per code, so a tap on "EWR/JFK" picks the airport named
+        this.__codes = p.text;
+        t.text(null);
+        p.text.split('/').forEach((c, i) => { if (i) t.append('tspan').text('/'); t.append('tspan').attr('data-code', c).text(c); });
+      }
+      t.attr('display', null).attr('text-anchor', p.o.anchor)
         .attr('x', p.px + p.o.dx / k).attr('y', p.py + p.o.dy / k)
         .classed('dim', tier(d) === 0).classed('dest', tier(d) === 1);
     });
