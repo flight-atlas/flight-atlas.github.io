@@ -1,0 +1,7 @@
+{
+ "_comment": "One spelling per airline: names on the left are shown as the name on the right. Applied by ./sync to both logbooks.",
+ "Delta Airlines": "Delta Air Lines",
+ "Azul Linhas Aéreas Brasileiras": "Azul",
+ "Iberia Airlines": "Iberia",
+ "Virgin Atlantic Airways": "Virgin Atlantic"
+}

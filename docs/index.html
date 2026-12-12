@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flight Atlas</title>
+<meta name="description" content="Personal flight maps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root {
+  --bg: #e9eef1; --panel: #ffffff; --ink: #142029; --muted: #5a6a77; --line: #d2dbe1; --accent: #b5106f; --airport: #1b5aa6;
+  --f-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --f-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b1218; --panel: #111c25; --ink: #e2ebf0; --muted: #8b9ba8; --line: #22323f; --accent: #ff5cb8; --airport: #74b6ff; color-scheme: dark; }
+}
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.45; }
+main { max-width: 880px; margin: 0 auto; padding-block: 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { margin: 0 0 6px; font-family: var(--f-display); font-weight: 700; font-size: 44px; text-transform: uppercase; letter-spacing: .02em; line-height: 1; }
+h1 span { color: var(--accent); }
+.lede { margin: 0 0 32px; color: var(--muted); }
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+a.card { display: grid; gap: 10px; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: inherit; text-decoration: none; }
+a.card:hover, a.card:focus-visible { border-color: var(--accent); outline: none; }
+.card h2 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 26px; letter-spacing: .02em; }
+.nums { display: flex; flex-wrap: wrap; gap: 4px 20px; font-variant-numeric: tabular-nums; }
+.nums div { display: grid; }
+.nums b { font-family: var(--f-display); font-size: 22px; font-weight: 600; line-height: 1.1; }
+.nums small { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.go { font-size: 14px; color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Flight <span>Atlas</span></h1>
+  <p class="lede">Every flight we've logged, on a map you can zoom into.</p>
+  <div class="people" id="people"></div>
+</main>
+<script>
+const USERS = [{"slug": "sambright", "name": "sambright"}, {"slug": "austinpilot", "name": "austinpilot"}];
+const box = document.getElementById('people');
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const gcd = (a, b) => { const t = Math.PI / 180, h = Math.sin((b[4] - a[4]) * t / 2) ** 2 + Math.cos(a[4] * t) * Math.cos(b[4] * t) * Math.sin((b[5] - a[5]) * t / 2) ** 2; return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h))); };
+const cards = USERS.map((u) => {
+  const a = el('a', 'card'); a.href = u.slug + '/';
+  const nums = el('div', 'nums');
+  a.append(el('h2', null, u.name), nums, el('span', 'go', 'Open map →'));
+  box.append(a);
+  return { u, nums };
+});
+fetch('data/airports.json').then((r) => r.json()).then((d) => {
+  const AP = new Map(d.airports.map((x) => [x[0], x]));
+  for (const { u, nums } of cards) {
+    fetch(u.slug + '/flights.json', { cache: 'no-store' }).then((r) => r.json()).then((j) => {
+      const fl = j.flights || [];
+      let km = 0; const aps = new Set(), cs = new Set();
+      for (const f of fl) {
+        const a = AP.get(f.from), b = AP.get(f.to);
+        if (a && b) km += gcd(a, b);
+        for (const x of [a, b]) if (x) { aps.add(x[0]); cs.add(x[3] === 'HK' || x[3] === 'MO' ? 'CN' : x[3]); }
+      }
+      for (const [v, l] of [[fl.length, 'Flights'], [Math.round(km * 0.621371), 'Miles'], [aps.size, 'Airports'], [cs.size, 'Countries']]) {
+        const d = el('div'); d.append(el('b', null, v.toLocaleString()), el('small', null, l)); nums.append(d);
+      }
+    }).catch(() => nums.append(el('small', null, 'Flights could not load')));
+  }
+});
+</script>
+</body>
+</html>
