@@ -1006,7 +1006,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '5ed985333603';
+const BUILD = 'b1c0d2f51baa';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
@@ -1155,7 +1155,7 @@ function renderList() {
     route.append(el('span', null, f.from), el('span', 'arrow', '\u2192'), el('span', null, f.to));
     const a = AP.get(f.from), b = AP.get(f.to);
     const where = [a && a.city, b && b.city].filter(Boolean).join(' to ');
-    const meta = el('div', 'f-meta', [f.date, [f.airline, f.flight].filter(Boolean).join(' '), f.aircraft || '', f.cls ? (/^(First|Business)$/.test(f.cls) ? f.cls + ' class' : f.cls) : ''].filter(Boolean).join(' \u00b7 ') + (f.example ? ' \u00b7 example' : ''));
+    const meta = el('div', 'f-meta', [f.date, [f.airline, f.flight].filter(Boolean).join(' '), f.aircraft || '', f.cls || ''].filter(Boolean).join(' \u00b7 ') + (f.example ? ' \u00b7 example' : ''));
     meta.title = meta.textContent;
     route.title = where;                                       // city names on hover; the codes say it in the list
     const right = el('div', 'f-right');
