@@ -521,20 +521,42 @@ svg.call(zoom);
 // so the shape under the pointer at press time is gone by release and the browser sends no click.
 let pick = null;
 svg.on('pointerdown.pick', (e) => {
-  const d = e.target.__data__;
-  pick = e.isPrimary && e.button === 0 && e.target.classList.contains('country') && d && d.properties
-    ? { x: e.clientX, y: e.clientY, id: e.pointerId, name: d.properties.name } : null;
+  const d = e.target.__data__, land = e.target.classList.contains('country') && d && d.properties;
+  pick = e.isPrimary && e.button === 0 && (land || e.target.classList.contains('sphere'))   // sea taps can still reach a coastal airport
+    ? { x: e.clientX, y: e.clientY, id: e.pointerId, name: land ? d.properties.name : null } : null;
 });
 let picked = 0;                                 // time of the last pick, so the click fallback below doesn't repeat it
+// A fingertip is wider than a dot or a label (FLL's is 9 px by 13), so a tap that just misses one
+// lands on the country (or sea) underneath. On touch screens such a tap first looks for an airport dot or
+// label within a fingertip's reach and goes there instead; the nearest edge wins, highlighted first.
+const REACH = 14;
+function apNear(x, y) {
+  let best = null, bestScore = Infinity;
+  const consider = (code, r) => {
+    const dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), dist = Math.hypot(dx, dy);
+    const d = dist <= REACH && apRows.find((a) => a.ap.code === code);
+    if (!d) return;
+    const score = dist + (2 - tier(d)) * 1e6;
+    if (score < bestScore) { best = d; bestScore = score; }
+  };
+  gAps.selectAll('circle').each(function (d) { consider(d.ap.code, this.getBoundingClientRect()); });
+  gLabels.selectAll('text:not([display=none]) [data-code]').each(function () { consider(this.dataset.code, this.getBoundingClientRect()); });
+  return best;
+}
+function pickCountry(e, name) {
+  picked = Date.now();
+  const d = (TOUCH || e.pointerType === 'touch') && apNear(e.clientX, e.clientY);
+  if (d) nav('airport=' + d.ap.code); else if (name) nav('country=' + encodeURIComponent(name));
+}
 svg.on('pointerup.pick', (e) => {
   const p = pick; pick = null;
-  if (p && p.id === e.pointerId && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 6) { picked = Date.now(); nav('country=' + encodeURIComponent(p.name)); }
+  if (p && p.id === e.pointerId && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 6) pickCountry(e, p.name);
 });
 // Fallback for browsers whose pointer events don't arrive here: an ordinary click on a country.
 svg.on('click.pick', (e) => {
-  const d = e.target.__data__;
-  if (Date.now() - picked < 800 || !e.target.classList.contains('country') || !d || !d.properties) return;
-  picked = Date.now(); nav('country=' + encodeURIComponent(d.properties.name));
+  const d = e.target.__data__, land = e.target.classList.contains('country') && d && d.properties;
+  if (Date.now() - picked < 800 || !(land || e.target.classList.contains('sphere'))) return;
+  pickCountry(e, land ? d.properties.name : null);
 });
 svg.on('pointercancel.pick', () => { pick = null; });
 window.addEventListener('pointerdown', (e) => { if (!e.isPrimary) pick = null; }, true);   // second finger: a pinch, not a tap
