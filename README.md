@@ -30,7 +30,7 @@ It signs in to FlightMemory for everyone in `users.json` (read only), refreshes 
 If nothing changed it says so and publishes nothing. Options:
 
 - `./sync --dry-run`  show what would change, write nothing
-- `./sync --setup`    save or change the FlightMemory passwords and the logbook passwords (stored in the macOS keychain, never in this repo). The logbook password unlocks dates, flight numbers and classes on the site; see logbook.py
+- `./sync --setup`    save or change the FlightMemory passwords and the logbook passwords (stored in the macOS keychain, never in this repo). The logbook password unlocks dates, flight numbers, tail numbers and classes on the site; see logbook.py
 - `./sync --force`    accept a sync that removes more than 10% of someone's flights
 
 ## Common tasks

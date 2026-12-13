@@ -59,7 +59,7 @@ def setup(users, only=None):
     say("Stores passwords in your Mac's keychain. Typing is hidden.\n")
     for u in users:
         for service, acct, what in [(KEYCHAIN_SERVICE, u.get("flightmemory"), "FlightMemory password for"),
-                                    (LOGBOOK_SERVICE, u["slug"], "Logbook password (unlocks dates, flight numbers and classes on the site) for")]:
+                                    (LOGBOOK_SERVICE, u["slug"], "Logbook password (unlocks dates, flight numbers, tail numbers and classes on the site) for")]:
             if not acct or (only and service != only):
                 continue
             if keychain_password(acct, service) is not None and only != service and \
@@ -180,9 +180,13 @@ def to_record(n, c):
     # "Personal"), so only look before the role: a business trip in economy is not Business class.
     seat_cls = list(itertools.takewhile(lambda p: p.lower() not in ("passenger", "crew", "cockpit", "pilot/cockpit"), c[9]))
     cls = next((CLASSES[s.lower()] for s in seat_cls if s.lower() in CLASSES), "")
+    # The aircraft cell is the type, then the tail number when one was logged (N518DQ, D-ANRA).
+    reg = c[8][1].strip().upper() if len(c[8]) > 1 else ""
+    if re.match(r"[AB]\d{3}-", reg):             # a type typed into the tail number box (B737-824)
+        reg = ""
     return {
         "no": n, "date": date, "from": airport_code(first(c[2])), "to": airport_code(first(c[4])),
-        "airline": airline, "flight": fno, "aircraft": first(c[8]), "class": cls,
+        "airline": airline, "flight": fno, "aircraft": first(c[8]), "reg": reg, "class": cls,
         "from_place": " / ".join(c[3]), "to_place": " / ".join(c[5]),
     }
 
@@ -312,7 +316,7 @@ def main():
 
         flights = [{
             "id": f"fm{r['no']:04d}", "date": r["date"], "from": r["from"], "to": r["to"],
-            "airline": namer(r["airline"], r["date"]), "flight": r["flight"], "aircraft": aircraft_name(r["aircraft"]), "cls": r["class"],
+            "airline": namer(r["airline"], r["date"]), "flight": r["flight"], "aircraft": aircraft_name(r["aircraft"]), "reg": r["reg"], "cls": r["class"],
         } for r in recs]
 
         key = lambda f: (f["date"], f["from"], f["to"], f["flight"])
@@ -331,7 +335,7 @@ def main():
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(logbook.seal(flights, lpw, old_doc), ensure_ascii=False, separators=(",", ":")) + "\n")
             SOURCES.mkdir(exist_ok=True)
-            cols = ["no", "date", "from", "to", "airline", "flight", "aircraft", "class", "from_place", "to_place"]
+            cols = ["no", "date", "from", "to", "airline", "flight", "aircraft", "reg", "class", "from_place", "to_place"]
             lines = ["\t".join(cols)] + ["\t".join(str(r[c]).replace("\t", " ") for c in cols) for r in recs]
             (SOURCES / f"{acct}-flightmemory.txt").write_text("\n".join(lines) + "\n", encoding="utf8")
 

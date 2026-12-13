@@ -329,7 +329,7 @@ body { margin: 0; }
         <span class="chip" id="filterChip" hidden><span id="filterLabel"></span><button type="button" id="filterClear" aria-label="Clear filter">&#xd7;</button></span>
       </div>
       <form class="unlock" id="unlockForm" hidden>
-        <span>Dates, flight numbers and classes are private.</span>
+        <span>Dates, flight numbers, tail numbers and classes are private.</span>
         <input type="password" id="unlockPw" placeholder="Password" autocomplete="current-password" aria-label="Logbook password">
         <button class="btn small" type="submit">Unlock</button>
         <span class="err" id="unlockErr" role="alert"></span>
@@ -1006,7 +1006,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = 'b1c0d2f51baa';
+const BUILD = '449d29c9a21b';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
@@ -1155,7 +1155,7 @@ function renderList() {
     route.append(el('span', null, f.from), el('span', 'arrow', '\u2192'), el('span', null, f.to));
     const a = AP.get(f.from), b = AP.get(f.to);
     const where = [a && a.city, b && b.city].filter(Boolean).join(' to ');
-    const meta = el('div', 'f-meta', [f.date, [f.airline, f.flight].filter(Boolean).join(' '), f.aircraft || '', f.cls || ''].filter(Boolean).join(' \u00b7 ') + (f.example ? ' \u00b7 example' : ''));
+    const meta = el('div', 'f-meta', [f.date, [f.airline, f.flight].filter(Boolean).join(' '), [f.aircraft, f.reg].filter(Boolean).join(' '), f.cls || ''].filter(Boolean).join(' \u00b7 ') + (f.example ? ' \u00b7 example' : ''));
     meta.title = meta.textContent;
     route.title = where;                                       // city names on hover; the codes say it in the list
     const right = el('div', 'f-right');
@@ -1283,7 +1283,7 @@ function bind() {
 }
 
 /* ---------- private logbook fields ---------- */
-// Dates, flight numbers and classes are sealed in flights.json (see logbook.py): PBKDF2 gives an AES-CTR key
+// Dates, flight numbers, tail numbers and classes are sealed in flights.json (see logbook.py): PBKDF2 gives an AES-CTR key
 // and an HMAC key; the tag is checked before decrypting. The derived key, never the password, is
 // kept on this device so the logbook stays open on later visits until someone presses Lock.
 let sealed = null;

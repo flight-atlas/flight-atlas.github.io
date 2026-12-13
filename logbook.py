@@ -1,7 +1,7 @@
-"""Seal the private part of a logbook (dates, flight numbers and classes) with a password.
+"""Seal the private part of a logbook (dates, flight numbers, tail numbers and classes) with a password.
 
 The published flights.json keeps what the map needs (route, airline, aircraft) in the clear.
-Dates, flight numbers and classes go into its "sealed" field, which the page opens in the browser once
+Dates, flight numbers, tail numbers and classes go into its "sealed" field, which the page opens in the browser once
 someone types the password.
 
     key   = PBKDF2-HMAC-SHA256(password, salt, ITER) -> 64 bytes: 32 for AES, 32 for HMAC
@@ -20,7 +20,7 @@ import os
 import subprocess
 
 ITER = 600_000
-PRIVATE = ("date", "flight", "cls")
+PRIVATE = ("date", "flight", "reg", "cls")
 b64 = lambda b: base64.b64encode(b).decode()
 
 
