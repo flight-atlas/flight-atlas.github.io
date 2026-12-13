@@ -265,7 +265,16 @@ def airline_namer():
             unknown.add(f"{a} (no match, shown as the code)")
         return a
 
-    return name, unknown
+    def code(a, shown):
+        """The airline's two-letter code: the one logged, or looked up from the name shown."""
+        a = a.strip()
+        if re.fullmatch(r"[A-Z0-9]{2}", a):
+            return a
+        found = {c for c, v in codes.items() for n in ([x[1] for x in v] if isinstance(v, list) else [v])
+                 if aliases.get(n, n) == shown}
+        return found.pop() if len(found) == 1 else ""
+
+    return name, code, unknown
 
 
 # ---------------------------------------------------------------- main
@@ -283,7 +292,7 @@ def main():
         return setup(users, only=KEYCHAIN_SERVICE)
     dry, force = "--dry-run" in args, "--force" in args
 
-    namer, airline_notes = airline_namer()
+    namer, coder, airline_notes = airline_namer()
     summary = []
     for u in users:
         slug, acct = u["slug"], u.get("flightmemory")
@@ -316,8 +325,10 @@ def main():
 
         flights = [{
             "id": f"fm{r['no']:04d}", "date": r["date"], "from": r["from"], "to": r["to"],
-            "airline": namer(r["airline"], r["date"]), "flight": r["flight"], "aircraft": aircraft_name(r["aircraft"]), "reg": r["reg"], "cls": r["class"],
+            "airline": namer(r["airline"], r["date"]), "code": "", "flight": r["flight"], "aircraft": aircraft_name(r["aircraft"]), "reg": r["reg"], "cls": r["class"],
         } for r in recs]
+        for f, r in zip(flights, recs):
+            f["code"] = coder(r["airline"], f["airline"])
 
         key = lambda f: (f["date"], f["from"], f["to"], f["flight"])
         old_keys, new_keys = {key(f) for f in old}, {key(f) for f in flights}

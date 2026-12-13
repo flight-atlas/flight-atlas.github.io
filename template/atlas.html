@@ -1155,7 +1155,7 @@ function renderList() {
     route.append(el('span', null, f.from), el('span', 'arrow', '\u2192'), el('span', null, f.to));
     const a = AP.get(f.from), b = AP.get(f.to);
     const where = [a && a.city, b && b.city].filter(Boolean).join(' to ');
-    const meta = el('div', 'f-meta', [f.date, [f.airline, f.flight].filter(Boolean).join(' '), [f.aircraft, f.reg].filter(Boolean).join(' '), f.cls || ''].filter(Boolean).join(' \u00b7 ') + (f.example ? ' \u00b7 example' : ''));
+    const meta = el('div', 'f-meta', [f.date, f.code && f.flight ? f.code + ' ' + f.flight : [f.airline, f.flight].filter(Boolean).join(' '), [f.aircraft, f.reg].filter(Boolean).join(' '), f.cls || ''].filter(Boolean).join(' \u00b7 ') + (f.example ? ' \u00b7 example' : ''));
     meta.title = meta.textContent;
     route.title = where;                                       // city names on hover; the codes say it in the list
     const right = el('div', 'f-right');

@@ -20,7 +20,7 @@ import os
 import subprocess
 
 ITER = 600_000
-PRIVATE = ("date", "flight", "reg", "cls")
+PRIVATE = ("date", "code", "flight", "reg", "cls")
 b64 = lambda b: base64.b64encode(b).decode()
 
 
