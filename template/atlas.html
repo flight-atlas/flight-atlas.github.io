@@ -160,6 +160,7 @@ form.add { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
 .list-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .list-head .count { color: var(--muted); font-size: 13px; }
+.ro-name { display: block; }
 .unlock { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 6px 0 2px; font-size: 13px; }
 .unlock input { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); width: 11em; }
 .unlock .err { color: #b3261e; }
@@ -1055,7 +1056,10 @@ function showView(h) {
 function readoutForFilter() {
   const fs = flights.filter(filter.test);
   $('#roTitle').textContent = filter.label;
-  $('#roBody').textContent = `${plural(fs.length, 'flight')} \u00b7 ${fmtDist(d3.sum(fs, distOf))}`;
+  const stats = `${plural(fs.length, 'flight')} \u00b7 ${fmtDist(d3.sum(fs, distOf))}`;
+  const ap = filter.ap && AP.get(filter.ap);
+  if (ap && ap.name) $('#roBody').replaceChildren(el('span', 'ro-name', ap.name), stats);   // airport's own name, e.g. Melbourne Tullamarine Airport
+  else $('#roBody').textContent = stats;
 }
 // Frame a route's two ends, going the short way round the globe.
 function zoomToAirports([a, b]) {
