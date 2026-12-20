@@ -1071,6 +1071,7 @@ function nav(h) {
   showView(h);
 }
 function showView(h) {
+  hideTip();   // a tooltip's counts belong to the view it was drawn in; on phones nothing else would hide it
   const i = h.indexOf('='), kind = i < 0 ? '' : h.slice(0, i);
   let v = ''; try { v = decodeURIComponent(h.slice(i + 1)); } catch {}
   if (kind === 'region' && REGIONS.some((r) => r.id === v)) return goRegion(v);
