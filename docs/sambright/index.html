@@ -161,6 +161,9 @@ form.add { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .list-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .list-head .count { color: var(--muted); font-size: 13px; }
 .ro-name { display: block; }
+.ro-links { display: block; margin-top: 2px; }
+.ro-links a { color: var(--accent); text-decoration: none; }
+.ro-links a:hover { text-decoration: underline; }
 .unlock { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 6px 0 2px; font-size: 13px; }
 .unlock input { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); width: 11em; }
 .unlock .err { color: #b3261e; }
@@ -1051,7 +1054,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '4f09e7771d97';
+const BUILD = '1cd171a65d95';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
@@ -1085,8 +1088,9 @@ function showView(h) {
   if ((kind === 'pair' || kind === 'route') && v.split('-').every((c) => AP.has(c))) {
     const [x, y] = v.split('-');
     selectCountry(null, true); markRegion('');
-    if (kind === 'pair') setFilter(`${x} \u21c4 ${y}`, (f) => [f.from, f.to].sort().join('-') === v);
-    else setFilter(`${x} \u2192 ${y}`, (f) => f.from + '-' + f.to === v);
+    const pk = [x, y].sort().join('-');                     // pairs match in either order: #pair=SFO-EWR is EWR ⇄ SFO
+    if (kind === 'pair') setFilter(`${x} \u21c4 ${y}`, (f) => [f.from, f.to].sort().join('-') === pk, undefined, undefined, undefined, { kind, pair: pk });
+    else setFilter(`${x} \u2192 ${y}`, (f) => f.from + '-' + f.to === v, undefined, undefined, undefined, { kind, from: x, to: y, pair: pk });
     zoomToAirports([AP.get(x), AP.get(y)]);
     return readoutForFilter();
   }
@@ -1105,7 +1109,15 @@ function readoutForFilter() {
   const stats = `${plural(fs.length, 'flight')} \u00b7 ${fmtDist(d3.sum(fs, distOf))}`;
   const ap = filter.ap && AP.get(filter.ap);
   if (ap && ap.name) $('#roBody').replaceChildren(el('span', 'ro-name', ap.name), stats);   // airport's own name, e.g. Melbourne Tullamarine Airport
-  else $('#roBody').textContent = stats;
+  else if (filter.kind === 'route') {                       // one-way page: links to both directions together and to the way back
+    const { from, to, pair } = filter;
+    const both = flights.filter((f) => [f.from, f.to].sort().join('-') === pair).length, back = both - fs.length;
+    const link = (text, h) => { const a = el('a', null, text); a.href = '#' + h; a.addEventListener('click', (e) => { e.preventDefault(); nav(h); }); return a; };
+    const links = el('span', 'ro-links');
+    if (back) links.append(link(`Return: ${to} \u2192 ${from} (${fmtNum(back)})`, `route=${to}-${from}`), ' \u00b7 ');
+    links.append(link(`Both ways (${fmtNum(both)})`, `pair=${from}-${to}`));
+    $('#roBody').replaceChildren(stats, links);
+  } else $('#roBody').textContent = stats;
 }
 // Frame a route's two ends, going the short way round the globe.
 function zoomToAirports([a, b]) {
@@ -1117,8 +1129,8 @@ function zoomToAirports([a, b]) {
 }
 
 /* ---------- filter + list ---------- */
-function setFilter(label, test, ap, fromRegion, apTest) {
-  filter = { label, test, ap, fromRegion, apTest };
+function setFilter(label, test, ap, fromRegion, apTest, extra) {
+  filter = { label, test, ap, fromRegion, apTest, ...extra };
   $('#filterLabel').textContent = label;
   $('#filterChip').hidden = false;
   drawFlights(); renderList();
@@ -1181,8 +1193,12 @@ function renderTops() {
     (r) => nav('airline=' + encodeURIComponent(r.key)));
   fillTop('#topAircraft', topTen(fs.map((f) => ({ key: (f.aircraft || '').trim(), label: (f.aircraft || '').trim() }))), fs.length || 1,
     (r) => nav('aircraft=' + encodeURIComponent(r.key)));
-  fillTop('#topRoutes', topTen(fs.map((f) => ({ key: f.from + '-' + f.to, label: f.from + ' \u2192 ' + f.to }))), fs.length || 1,
-    (r) => nav('route=' + r.key));
+  // Routes are ranked as pairs (EWR ⇄ SFO counts both directions); on a pair's or route's own page, by direction.
+  const oneWay = filter && (filter.kind === 'pair' || filter.kind === 'route');
+  fillTop('#topRoutes', topTen(fs.map((f) => {
+    const [a, b] = oneWay ? [f.from, f.to] : [f.from, f.to].sort();
+    return { key: a + '-' + b, label: a + (oneWay ? ' \u2192 ' : ' \u21c4 ') + b };
+  })), fs.length || 1, (r) => nav((oneWay ? 'route=' : 'pair=') + r.key));
 }
 
 function renderList() {
