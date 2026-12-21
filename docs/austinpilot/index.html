@@ -1054,7 +1054,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '1cd171a65d95';
+const BUILD = '107d8c8a0496';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
@@ -1196,7 +1196,8 @@ function renderTops() {
   // Routes are ranked as pairs (EWR ⇄ SFO counts both directions); on a pair's or route's own page, by direction.
   const oneWay = filter && (filter.kind === 'pair' || filter.kind === 'route');
   fillTop('#topRoutes', topTen(fs.map((f) => {
-    const [a, b] = oneWay ? [f.from, f.to] : [f.from, f.to].sort();
+    let [a, b] = oneWay ? [f.from, f.to] : [f.from, f.to].sort();
+    if (!oneWay && filter && filter.ap === b) [a, b] = [b, a];   // on an airport's page its pairs start with it: AUS ⇄ ATL
     return { key: a + '-' + b, label: a + (oneWay ? ' \u2192 ' : ' \u21c4 ') + b };
   })), fs.length || 1, (r) => nav((oneWay ? 'route=' : 'pair=') + r.key));
 }

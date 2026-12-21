@@ -1196,7 +1196,8 @@ function renderTops() {
   // Routes are ranked as pairs (EWR ⇄ SFO counts both directions); on a pair's or route's own page, by direction.
   const oneWay = filter && (filter.kind === 'pair' || filter.kind === 'route');
   fillTop('#topRoutes', topTen(fs.map((f) => {
-    const [a, b] = oneWay ? [f.from, f.to] : [f.from, f.to].sort();
+    let [a, b] = oneWay ? [f.from, f.to] : [f.from, f.to].sort();
+    if (!oneWay && filter && filter.ap === b) [a, b] = [b, a];   // on an airport's page its pairs start with it: AUS ⇄ ATL
     return { key: a + '-' + b, label: a + (oneWay ? ' \u2192 ' : ' \u21c4 ') + b };
   })), fs.length || 1, (r) => nav((oneWay ? 'route=' : 'pair=') + r.key));
 }
