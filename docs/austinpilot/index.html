@@ -401,7 +401,7 @@ const HUBS = {
   "Aloha Airlines": 'HNL',
   "Amaszonas": 'VVI LPB',
   "America West Airlines": 'PHX LAS CMH',
-  "American Airlines": 'DFW CLT ORD MIA PHL PHX DCA JFK LAX LGA',
+  "American Airlines": 'DFW CLT ORD MIA PHL PHX DCA JFK LAX LGA SJU SJC',
   "Asiana": 'ICN GMP',
   "Atlantic Airways": 'FAE',
   "Austrian Airlines": 'VIE',
@@ -1162,7 +1162,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '4e29996facf7';
+const BUILD = '3d9e62411627';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
