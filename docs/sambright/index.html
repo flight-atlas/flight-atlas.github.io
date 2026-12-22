@@ -1054,7 +1054,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = 'c49de7553098';
+const BUILD = 'e4c5831cf6c9';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
@@ -1195,7 +1195,7 @@ function renderTops() {
     (r) => nav('aircraft=' + encodeURIComponent(r.key)));
   // Routes are ranked as pairs (EWR ⇄ SFO counts both directions); on a pair's or route's own page, by direction.
   const oneWay = filter && (filter.kind === 'pair' || filter.kind === 'route');
-  fillTop('#topRoutes', topTen(fs.map((f) => {
+  const pairs = topTen(fs.map((f) => {
     let [a, b] = oneWay ? [f.from, f.to] : [f.from, f.to].sort();
     if (!oneWay && filter && filter.ap === b) [a, b] = [b, a];   // on an airport's page its pairs start with it: AUS ⇄ ATL
     else if (!oneWay && filter && filter.apTest) {                 // in a country or region, its own airport first: JFK ⇄ LHR in the USA, LHR ⇄ JFK in the UK
@@ -1203,7 +1203,14 @@ function renderTops() {
       if (inB && !inA) [a, b] = [b, a];
     }
     return { key: a + '-' + b, label: a + (oneWay ? ' \u2192 ' : ' \u21c4 ') + b };
-  })), fs.length || 1, (r) => nav((oneWay ? 'route=' : 'pair=') + r.key));
+  }));
+  // A pair flown only one way gets that way's arrow: AUS → ATL, or AUS ← ATL, keeping the order above.
+  const flown = new Set(fs.map((f) => f.from + '-' + f.to));
+  if (!oneWay) for (const r of pairs) {
+    const [a, b] = r.key.split('-'), out = flown.has(a + '-' + b), back = flown.has(b + '-' + a);
+    if (out !== back) r.label = a + (out ? ' \u2192 ' : ' \u2190 ') + b;
+  }
+  fillTop('#topRoutes', pairs, fs.length || 1, (r) => nav((oneWay ? 'route=' : 'pair=') + r.key));
 }
 
 function renderList() {
