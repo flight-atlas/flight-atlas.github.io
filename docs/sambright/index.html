@@ -396,7 +396,7 @@ const HUBS = {
   "Air Serbia": 'BEG',
   "Air Tahiti Nui": 'PPT',
   "AirTran Airways": 'ATL MCO MKE BWI',
-  "Alaska Airlines": 'SEA PDX ANC SFO LAX',
+  "Alaska Airlines": 'SEA PDX ANC SFO LAX SAN',
   "All Nippon Airways": 'HND NRT KIX',
   "Aloha Airlines": 'HNL',
   "Amaszonas": 'VVI LPB',
@@ -438,7 +438,7 @@ const HUBS = {
   "Icelandair": 'KEF',
   "InterCaribbean Airways": 'PLS',
   "Jet Airways": 'BOM DEL',
-  "JetBlue": 'JFK BOS FLL MCO',
+  "JetBlue": 'JFK BOS FLL MCO HPN',
   "Jetstar Asia": 'SIN',
   "KLM": 'AMS',
   "Kenya Airways": 'NBO',
@@ -1162,7 +1162,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '3d9e62411627';
+const BUILD = '70691448cbdf';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
