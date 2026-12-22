@@ -378,6 +378,114 @@ const REGIONS = [
 // stays out of the Caribbean even though it sits inside the Caribbean's map frame.
 // 'na' has no menu entry; it only puts the US, Canada and others on the Americas side below.
 // Airports that serve one metro area: their labels merge into one ("EWR/JFK/LGA") where the dots overlap.
+// Airline hubs (main bases for airlines without hubs), biggest first; defunct airlines keep their old ones.
+// On an airline's page its hubs come first in pairs.
+const HUBS = {
+  "Aer Lingus": 'DUB SNN ORK',
+  "Aeroflot": 'SVO',
+  "Aeromexico": 'MEX GDL MTY',
+  "Air Arabia Abu Dhabi": 'AUH',
+  "Air Canada": 'YYZ YUL YVR YYC',
+  "Air China": 'PEK PKX CTU PVG',
+  "Air Dolomiti": 'VRN MUC',
+  "Air Europa": 'MAD',
+  "Air France": 'CDG ORY',
+  "Air Madagascar": 'TNR',
+  "Air Namibia": 'WDH',
+  "Air New Zealand": 'AKL CHC WLG',
+  "Air Serbia": 'BEG',
+  "Air Tahiti Nui": 'PPT',
+  "AirTran Airways": 'ATL MCO MKE BWI',
+  "Alaska Airlines": 'SEA PDX ANC SFO LAX',
+  "All Nippon Airways": 'HND NRT KIX',
+  "Aloha Airlines": 'HNL',
+  "Amaszonas": 'VVI LPB',
+  "America West Airlines": 'PHX LAS CMH',
+  "American Airlines": 'DFW CLT ORD MIA PHL PHX DCA JFK LAX LGA',
+  "Asiana": 'ICN GMP',
+  "Atlantic Airways": 'FAE',
+  "Austrian Airlines": 'VIE',
+  "Avianca": 'BOG SAL LIM UIO GYE',
+  "Azores Airlines": 'PDL',
+  "Azul": 'VCP CNF REC',
+  "BMI British Midland": 'LHR EMA',
+  "Bangkok Airways": 'BKK USM',
+  "Boliviana de Aviacion": 'VVI CBB LPB',
+  "British Airways": 'LHR LGW LCY',
+  "Brussels Airlines": 'BRU',
+  "Cape Air": 'BOS SJU STT HYA',
+  "Caribbean Airlines": 'POS KIN',
+  "Cathay Dragon": 'HKG',
+  "Cathay Pacific": 'HKG',
+  "Cayman Airways": 'GCM',
+  "Cebgo": 'CEB MNL',
+  "Cebu Pacific": 'MNL CEB',
+  "China Eastern Airlines": 'PVG SHA KMG XIY',
+  "Condor": 'FRA MUC DUS',
+  "Continental Airlines": 'IAH EWR CLE GUM',
+  "Croatia Airlines": 'ZAG SPU',
+  "Delta Air Lines": 'ATL DTW MSP SLC JFK LGA LAX SEA BOS',
+  "EgyptAir": 'CAI',
+  "Emirates": 'DXB',
+  "Ethiopian Airlines": 'ADD',
+  "Etihad Airways": 'AUH',
+  "Fiji Airways": 'NAN',
+  "Firefly": 'SZB PEN',
+  "Frontier Airlines": 'DEN',
+  "Garuda Indonesia": 'CGK DPS',
+  "Iberia": 'MAD',
+  "Iberia Express": 'MAD',
+  "Icelandair": 'KEF',
+  "InterCaribbean Airways": 'PLS',
+  "Jet Airways": 'BOM DEL',
+  "JetBlue": 'JFK BOS FLL MCO',
+  "Jetstar Asia": 'SIN',
+  "KLM": 'AMS',
+  "Kenya Airways": 'NBO',
+  "Korean Air": 'ICN GMP',
+  "LATAM": 'SCL LIM GRU BOG UIO',
+  "LOT": 'WAW',
+  "Lao Airlines": 'VTE',
+  "Lufthansa": 'FRA MUC',
+  "Lufthansa City Airlines": 'MUC FRA',
+  "Mokulele Airlines": 'OGG',
+  "Morris Air": 'SLC',
+  "Nok Air": 'DMK',
+  "Northwest Airlines": 'MSP DTW MEM NRT',
+  "Norwegian Air Shuttle": 'OSL ARN CPH HEL',
+  "Oman Air": 'MCT',
+  "One-Two-GO Airlines": 'DMK',
+  "Peruvian Airlines": 'LIM',
+  "Porter Airlines": 'YTZ',
+  "Portugalia": 'LIS OPO',
+  "Qantas": 'SYD MEL BNE PER',
+  "Qatar Airways": 'DOH',
+  "Ryanair": 'DUB STN',
+  "S7 Airlines": 'OVB DME',
+  "SAS": 'CPH ARN OSL',
+  "SWISS": 'ZRH GVA',
+  "SilkAir": 'SIN',
+  "Singapore Airlines": 'SIN',
+  "South African Airways": 'JNB',
+  "Southwest Airlines": 'DAL HOU MDW BWI DEN LAS PHX OAK',
+  "TAG Airlines": 'GUA',
+  "TAM Airlines": 'GRU CGH',
+  "TAP Air Portugal": 'LIS OPO',
+  "TUIfly": 'HAJ',
+  "Thai Airways": 'BKK',
+  "Trans World Airlines": 'STL JFK',
+  "Turkish Airlines": 'IST',
+  "US Airways": 'CLT PHL PHX PIT DCA',
+  "United Airlines": 'ORD DEN IAH EWR SFO IAD LAX GUM',
+  "Vietnam Airlines": 'HAN SGN',
+  "Virgin America": 'SFO LAX',
+  "Virgin Atlantic": 'LHR LGW MAN',
+  "Virgin Australia": 'BNE SYD MEL',
+  "Wings Air": 'CGK',
+  "Wizz Air Abu Dhabi": 'AUH',
+  "easyJet": 'LGW LTN',
+  "easyJet Switzerland": 'GVA BSL',
+};
 const METROS = [
   'EWR JFK LGA HPN ISP SWF', 'SFO SJC OAK', 'LAX LGB SNA BUR ONT', 'ORD MDW', 'IAH HOU', 'DFW DAL', 'DCA IAD BWI',
   'MIA FLL', 'DEN DENX', 'YYZ YTZ', 'LHR LGW LTN STN LCY', 'CDG ORY', 'SVO DME VKO', 'TXL SXF BER', 'IST SAW ISL',
@@ -1054,7 +1162,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = 'e4c5831cf6c9';
+const BUILD = '4e29996facf7';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
@@ -1096,7 +1204,7 @@ function showView(h) {
   }
   if (kind === 'airline' || kind === 'aircraft') {
     selectCountry(null, true); markRegion('');
-    setFilter(v, (f) => (f[kind] || '').trim() === v);
+    setFilter(v, (f) => (f[kind] || '').trim() === v, undefined, undefined, undefined, { kind });
     return readoutForFilter();
   }
   goRegion('world');
@@ -1201,6 +1309,9 @@ function renderTops() {
     else if (!oneWay && filter && filter.apTest) {                 // in a country or region, its own airport first: JFK ⇄ LHR in the USA, LHR ⇄ JFK in the UK
       const inA = AP.has(a) && filter.apTest(AP.get(a)), inB = AP.has(b) && filter.apTest(AP.get(b));
       if (inB && !inA) [a, b] = [b, a];
+    } else if (!oneWay && filter && filter.kind === 'airline') {   // on an airline's page its hubs first, the bigger hub first: IAH ⇄ AUS, EWR ⇄ SFO on United
+      const h = (HUBS[filter.label] || '').split(' '), ia = h.indexOf(a), ib = h.indexOf(b);
+      if (ib >= 0 && (ia < 0 || ib < ia)) [a, b] = [b, a];
     }
     return { key: a + '-' + b, label: a + (oneWay ? ' \u2192 ' : ' \u21c4 ') + b };
   }));
