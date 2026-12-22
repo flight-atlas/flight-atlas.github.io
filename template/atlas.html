@@ -1198,6 +1198,10 @@ function renderTops() {
   fillTop('#topRoutes', topTen(fs.map((f) => {
     let [a, b] = oneWay ? [f.from, f.to] : [f.from, f.to].sort();
     if (!oneWay && filter && filter.ap === b) [a, b] = [b, a];   // on an airport's page its pairs start with it: AUS ⇄ ATL
+    else if (!oneWay && filter && filter.apTest) {                 // in a country or region, its own airport first: JFK ⇄ LHR in the USA, LHR ⇄ JFK in the UK
+      const inA = AP.has(a) && filter.apTest(AP.get(a)), inB = AP.has(b) && filter.apTest(AP.get(b));
+      if (inB && !inA) [a, b] = [b, a];
+    }
     return { key: a + '-' + b, label: a + (oneWay ? ' \u2192 ' : ' \u21c4 ') + b };
   })), fs.length || 1, (r) => nav((oneWay ? 'route=' : 'pair=') + r.key));
 }
