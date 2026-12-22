@@ -680,7 +680,7 @@ function pickCountry(e, name) {
   if (d) { nav('airport=' + d.ap.code); return; }
   if (name) { nav('country=' + encodeURIComponent(name)); return; }
   const r = touch && routeNear(e);
-  if (r) nav('pair=' + r.key);
+  if (r) nav('pair=' + pairOrder(r.a, r.b).join('-'));
 }
 svg.on('pointerup.pick', (e) => {
   const p = pick; pick = null;
@@ -781,9 +781,9 @@ function drawFlights() {
   gHits.selectAll('path').data(routes, (d) => d.key).join('path')
     .attr('class', 'route-hit')
     .attr('d', (d) => path(lineOf(d)))
-    .on('mousemove', (e, d) => showTip(e, null, null, `<b>${d.a} \u21c4 ${d.b}</b><br>${fmtDist(d.km)} \u00b7 ${visits(d, 'flight')}`))
+    .on('mousemove', (e, d) => { const [a, b] = pairOrder(d.a, d.b); showTip(e, null, null, `<b>${a} \u21c4 ${b}</b><br>${fmtDist(d.km)} \u00b7 ${visits(d, 'flight')}`); })
     .on('mouseleave', hideTip)
-    .on('click', (e, d) => nav('pair=' + d.key));
+    .on('click', (e, d) => nav('pair=' + pairOrder(d.a, d.b).join('-')));
   apRows = airportsData();
   gAps.selectAll('circle').data(apRows, (d) => d.ap.code).join('circle')
     .attr('class', (d) => 'ap' + (filter && !d.match ? (d.dest ? ' dest' : ' dim') : '') + (filter && filter.ap === d.ap.code ? ' on' : ''))
@@ -1291,6 +1291,20 @@ function fillTop(id, rows, total, onPick) {
     ol.append(li);
   });
 }
+// The order a pair's two airports are shown in, for the current selection. Used by the Top ten and by
+// the map's route lines (their tooltip and the pair page a tap opens), so all three agree.
+function pairOrder(x, y) {
+  let [a, b] = [x, y].sort();
+  if (filter && filter.ap === b) [a, b] = [b, a];               // on an airport's page its pairs start with it: AUS ⇄ ATL
+  else if (filter && filter.apTest) {                            // in a country or region, its own airport first: JFK ⇄ LHR in the USA, LHR ⇄ JFK in the UK
+    const inA = AP.has(a) && filter.apTest(AP.get(a)), inB = AP.has(b) && filter.apTest(AP.get(b));
+    if (inB && !inA) [a, b] = [b, a];
+  } else if (filter && filter.kind === 'airline') {              // on an airline's page its hubs first, the bigger hub first: JNB ⇄ CPT on SAA, IAH ⇄ AUS on United
+    const h = (HUBS[filter.label] || '').split(' '), ia = h.indexOf(a), ib = h.indexOf(b);
+    if (ib >= 0 && (ia < 0 || ib < ia)) [a, b] = [b, a];
+  }
+  return [a, b];
+}
 function renderTops() {
   const fs = flights.filter((f) => !filter || filter.test(f));
   $('#topsScope').textContent = filter ? `${filter.label} \u00b7 ${plural(fs.length, 'flight')}` : `All ${plural(fs.length, 'flight')}`;
@@ -1304,15 +1318,7 @@ function renderTops() {
   // Routes are ranked as pairs (EWR ⇄ SFO counts both directions); on a pair's or route's own page, by direction.
   const oneWay = filter && (filter.kind === 'pair' || filter.kind === 'route');
   const pairs = topTen(fs.map((f) => {
-    let [a, b] = oneWay ? [f.from, f.to] : [f.from, f.to].sort();
-    if (!oneWay && filter && filter.ap === b) [a, b] = [b, a];   // on an airport's page its pairs start with it: AUS ⇄ ATL
-    else if (!oneWay && filter && filter.apTest) {                 // in a country or region, its own airport first: JFK ⇄ LHR in the USA, LHR ⇄ JFK in the UK
-      const inA = AP.has(a) && filter.apTest(AP.get(a)), inB = AP.has(b) && filter.apTest(AP.get(b));
-      if (inB && !inA) [a, b] = [b, a];
-    } else if (!oneWay && filter && filter.kind === 'airline') {   // on an airline's page its hubs first, the bigger hub first: IAH ⇄ AUS, EWR ⇄ SFO on United
-      const h = (HUBS[filter.label] || '').split(' '), ia = h.indexOf(a), ib = h.indexOf(b);
-      if (ib >= 0 && (ia < 0 || ib < ia)) [a, b] = [b, a];
-    }
+    const [a, b] = oneWay ? [f.from, f.to] : pairOrder(f.from, f.to);
     return { key: a + '-' + b, label: a + (oneWay ? ' \u2192 ' : ' \u21c4 ') + b };
   }));
   // A pair flown only one way gets that way's arrow: AUS → ATL, or AUS ← ATL, keeping the order above.
