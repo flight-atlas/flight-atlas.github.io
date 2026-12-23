@@ -1162,7 +1162,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = 'f900d6584e21';
+const BUILD = '35f179358f88';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
@@ -1197,8 +1197,8 @@ function showView(h) {
     const [x, y] = v.split('-');
     selectCountry(null, true); markRegion('');
     const pk = [x, y].sort().join('-');                     // pairs match in either order: #pair=SFO-EWR is EWR ⇄ SFO
-    if (kind === 'pair') setFilter(`${x} \u21c4 ${y}`, (f) => [f.from, f.to].sort().join('-') === pk, undefined, undefined, undefined, { kind, pair: pk });
-    else setFilter(`${x} \u2192 ${y}`, (f) => f.from + '-' + f.to === v, undefined, undefined, undefined, { kind, from: x, to: y, pair: pk });
+    if (kind === 'pair') setFilter(`${x} \u21c4 ${y}`, (f) => [f.from, f.to].sort().join('-') === pk, undefined, undefined, undefined, { kind, pair: pk, first: x });
+    else setFilter(`${x} \u2192 ${y}`, (f) => f.from + '-' + f.to === v, undefined, undefined, undefined, { kind, from: x, to: y, pair: pk, first: x });
     zoomToAirports([AP.get(x), AP.get(y)]);
     return readoutForFilter();
   }
@@ -1295,7 +1295,7 @@ function fillTop(id, rows, total, onPick) {
 // the map's route lines (their tooltip and the pair page a tap opens), so all three agree.
 function pairOrder(x, y) {
   let [a, b] = [x, y].sort();
-  if (filter && filter.ap === b) [a, b] = [b, a];               // on an airport's page its pairs start with it: AUS ⇄ ATL
+  if (filter && (filter.ap || filter.first) === b) [a, b] = [b, a];   // on an airport's page its pairs start with it (AUS ⇄ ATL); on a pair's or route's, as titled
   else if (filter && filter.apTest) {                            // in a country or region, its own airport first: JFK ⇄ LHR in the USA, LHR ⇄ JFK in the UK
     const inA = AP.has(a) && filter.apTest(AP.get(a)), inB = AP.has(b) && filter.apTest(AP.get(b));
     if (inB && !inA) [a, b] = [b, a];
@@ -1343,7 +1343,8 @@ function renderList() {
   for (const f of shown) {
     const li = el('li');
     const route = el('div', 'f-route');
-    route.append(el('span', null, f.from), el('span', 'arrow', '\u2192'), el('span', null, f.to));
+    const [x, y] = pairOrder(f.from, f.to);                    // same order as the Top ten; the arrow gives the direction flown
+    route.append(el('span', null, x), el('span', 'arrow', x === f.from ? '\u2192' : '\u2190'), el('span', null, y));
     const a = AP.get(f.from), b = AP.get(f.to);
     const where = [a && a.city, b && b.city].filter(Boolean).join(' to ');
     const meta = el('div', 'f-meta', [f.date, f.code && f.flight ? f.code + ' ' + f.flight : [f.airline, f.flight].filter(Boolean).join(' '), [f.aircraft, f.reg].filter(Boolean).join(' '), f.cls || ''].filter(Boolean).join(' \u00b7 ') + (f.example ? ' \u00b7 example' : ''));
