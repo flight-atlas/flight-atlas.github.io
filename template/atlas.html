@@ -1269,10 +1269,10 @@ function renderStats() {
   $('#exampleNote').hidden = !flights.some((f) => f.example);
 }
 
-function topTen(items) {
+function topTen(items, first) {   // first: a key that wins ties (the airport whose page this is)
   const m = new Map();
   for (const it of items) { if (!it.key) continue; const r = m.get(it.key) || { ...it, n: 0 }; r.n++; m.set(it.key, r); }
-  return [...m.values()].sort((a, b) => b.n - a.n || String(a.key).localeCompare(String(b.key))).slice(0, 10);
+  return [...m.values()].sort((a, b) => b.n - a.n || (b.key === first) - (a.key === first) || String(a.key).localeCompare(String(b.key))).slice(0, 10);
 }
 function fillTop(id, rows, total, onPick) {
   const ol = $(id); ol.replaceChildren();
@@ -1330,7 +1330,7 @@ function renderTops() {
   $('#topsScope').textContent = filter ? `${filter.label} \u00b7 ${plural(fs.length, 'flight')}` : `All ${plural(fs.length, 'flight')}`;
   const visits = [];
   for (const f of fs) for (const c of [f.from, f.to]) { const a = AP.get(c); if (filter && filter.apTest && !(a && filter.apTest(a))) continue; visits.push({ key: c, code: c, label: a ? (a.city || a.name) : '' }); }
-  fillTop('#topAirports', topTen(visits), visits.length || 1, (r) => nav('airport=' + r.code));
+  fillTop('#topAirports', topTen(visits, filter && filter.ap), visits.length || 1, (r) => nav('airport=' + r.code));
   fillTop('#topAirlines', topTen(fs.map((f) => ({ key: (f.airline || '').trim(), label: (f.airline || '').trim() }))), fs.length || 1,
     (r) => nav('airline=' + encodeURIComponent(r.key)));
   fillTop('#topAircraft', topTen(fs.map((f) => ({ key: (f.aircraft || '').trim(), label: (f.aircraft || '').trim() }))), fs.length || 1,
