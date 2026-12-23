@@ -467,7 +467,7 @@ const HUBS = {
   "SilkAir": 'SIN',
   "Singapore Airlines": 'SIN',
   "South African Airways": 'JNB',
-  "Southwest Airlines": 'DAL HOU MDW BWI DEN LAS PHX OAK',
+  "Southwest Airlines": 'DAL HOU MDW BWI DEN LAS PHX OAK STL',
   "TAG Airlines": 'GUA',
   "TAM Airlines": 'GRU CGH',
   "TAP Air Portugal": 'LIS OPO',
@@ -1162,7 +1162,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = 'f7067a873a95';
+const BUILD = 'ea7e135222f2';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
