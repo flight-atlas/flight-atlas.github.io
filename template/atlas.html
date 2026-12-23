@@ -1291,28 +1291,32 @@ function fillTop(id, rows, total, onPick) {
     ol.append(li);
   });
 }
-// The order a pair's two airports are shown in, for the current selection. Used by the Top ten and by
-// the map's route lines (their tooltip and the pair page a tap opens), so all three agree.
-// On an aircraft's page a pair's hub depends on the airline: a logbook row uses its own flight's airline,
-// while the Top ten and map lines (one entry for all of a pair's flights) use the airline that flew it most.
+// The order a pair's two airports are shown in, for the current selection. Used by the Top ten, the
+// logbook and the map's route lines (their tooltip and the pair page a tap opens), so they all agree.
+//  1. On an airport's page, that airport first (AUS ⇄ ATL); on a pair's or route's page, as titled.
+//  2. In a country or region, its own airport first (LHR ⇄ JFK in the UK), when only one end is inside.
+//  3. Otherwise, the airline's hub first, the bigger hub first (IAH ⇄ AUS on United, FRA ← BIO in the world).
+//     That's the page's airline on an airline's page; elsewhere a logbook row uses its own flight's airline,
+//     and the Top ten and map lines (one entry for all of a pair's flights) the airline that flew it most here.
+//  4. Failing all that, alphabetical.
 function pairAirline(x, y) {
-  if (!filter || filter.kind !== 'aircraft') return;
   const n = new Map();
-  for (const f of flights) if (((f.from === x && f.to === y) || (f.from === y && f.to === x)) && filter.test(f)) n.set(f.airline, (n.get(f.airline) || 0) + 1);
+  for (const f of flights) if (((f.from === x && f.to === y) || (f.from === y && f.to === x)) && (!filter || filter.test(f))) n.set(f.airline, (n.get(f.airline) || 0) + 1);
   let best, most = 0;
   for (const [al, c] of n) if (c > most) { best = al; most = c; }
   return best;
 }
-function pairOrder(x, y, airline = pairAirline(x, y)) {
+function pairOrder(x, y, airline) {
   let [a, b] = [x, y].sort();
-  if (filter && (filter.ap || filter.first) === b) [a, b] = [b, a];   // on an airport's page its pairs start with it (AUS ⇄ ATL); on a pair's or route's, as titled
-  else if (filter && filter.apTest) {                            // in a country or region, its own airport first: JFK ⇄ LHR in the USA, LHR ⇄ JFK in the UK
+  const first = filter && (filter.ap || filter.first);
+  if (first) return first === b ? [b, a] : [a, b];
+  if (filter && filter.apTest) {
     const inA = AP.has(a) && filter.apTest(AP.get(a)), inB = AP.has(b) && filter.apTest(AP.get(b));
-    if (inB && !inA) [a, b] = [b, a];
-  } else if (filter && (filter.kind === 'airline' || filter.kind === 'aircraft')) {   // on an airline's page its hubs first, the bigger hub first: JNB ⇄ CPT on SAA, IAH ⇄ AUS on United
-    const h = (HUBS[filter.kind === 'airline' ? filter.label : airline] || '').split(' '), ia = h.indexOf(a), ib = h.indexOf(b);
-    if (ib >= 0 && (ia < 0 || ib < ia)) [a, b] = [b, a];
+    if (inA !== inB) return inB ? [b, a] : [a, b];
   }
+  const al = filter && filter.kind === 'airline' ? filter.label : airline || pairAirline(x, y);
+  const h = (HUBS[al] || '').split(' '), ia = h.indexOf(a), ib = h.indexOf(b);
+  if (ib >= 0 && (ia < 0 || ib < ia)) [a, b] = [b, a];
   return [a, b];
 }
 function renderTops() {
@@ -1356,7 +1360,7 @@ function renderList() {
   for (const f of shown) {
     const li = el('li');
     const route = el('div', 'f-route');
-    const [x, y] = pairOrder(f.from, f.to, f.airline);         // same order as the Top ten (on an aircraft's page, by this flight's airline); the arrow gives the direction flown
+    const [x, y] = pairOrder(f.from, f.to, f.airline);         // same order as the Top ten, but by this flight's own airline; the arrow gives the direction flown
     route.append(el('span', null, x), el('span', 'arrow', x === f.from ? '\u2192' : '\u2190'), el('span', null, y));
     const a = AP.get(f.from), b = AP.get(f.to);
     const where = [a && a.city, b && b.city].filter(Boolean).join(' to ');
