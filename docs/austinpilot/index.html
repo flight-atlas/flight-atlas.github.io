@@ -407,7 +407,7 @@ const HUBS = {
   "Austrian Airlines": 'VIE',
   "Avianca": 'BOG SAL LIM UIO GYE',
   "Azores Airlines": 'PDL',
-  "Azul": 'VCP CNF REC',
+  "Azul": 'VCP CNF REC GRU',
   "BMI British Midland": 'LHR EMA',
   "Bangkok Airways": 'BKK USM',
   "Boliviana de Aviacion": 'VVI CBB LPB',
@@ -1162,7 +1162,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '372ac184051f';
+const BUILD = 'ddfe57b96116';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
