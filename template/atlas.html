@@ -401,7 +401,7 @@ const HUBS = {
   "Aloha Airlines": 'HNL',
   "Amaszonas": 'VVI LPB',
   "America West Airlines": 'PHX LAS CMH',
-  "American Airlines": 'DFW CLT ORD MIA PHL PHX DCA JFK LAX LGA SJU SJC',
+  "American Airlines": 'DFW CLT ORD MIA PHL PHX DCA JFK LAX LGA SJU SJC STL',
   "Asiana": 'ICN GMP',
   "Atlantic Airways": 'FAE',
   "Austrian Airlines": 'VIE',
@@ -1293,14 +1293,24 @@ function fillTop(id, rows, total, onPick) {
 }
 // The order a pair's two airports are shown in, for the current selection. Used by the Top ten and by
 // the map's route lines (their tooltip and the pair page a tap opens), so all three agree.
-function pairOrder(x, y) {
+// On an aircraft's page a pair's hub depends on the airline: a logbook row uses its own flight's airline,
+// while the Top ten and map lines (one entry for all of a pair's flights) use the airline that flew it most.
+function pairAirline(x, y) {
+  if (!filter || filter.kind !== 'aircraft') return;
+  const n = new Map();
+  for (const f of flights) if (((f.from === x && f.to === y) || (f.from === y && f.to === x)) && filter.test(f)) n.set(f.airline, (n.get(f.airline) || 0) + 1);
+  let best, most = 0;
+  for (const [al, c] of n) if (c > most) { best = al; most = c; }
+  return best;
+}
+function pairOrder(x, y, airline = pairAirline(x, y)) {
   let [a, b] = [x, y].sort();
   if (filter && (filter.ap || filter.first) === b) [a, b] = [b, a];   // on an airport's page its pairs start with it (AUS ⇄ ATL); on a pair's or route's, as titled
   else if (filter && filter.apTest) {                            // in a country or region, its own airport first: JFK ⇄ LHR in the USA, LHR ⇄ JFK in the UK
     const inA = AP.has(a) && filter.apTest(AP.get(a)), inB = AP.has(b) && filter.apTest(AP.get(b));
     if (inB && !inA) [a, b] = [b, a];
-  } else if (filter && filter.kind === 'airline') {              // on an airline's page its hubs first, the bigger hub first: JNB ⇄ CPT on SAA, IAH ⇄ AUS on United
-    const h = (HUBS[filter.label] || '').split(' '), ia = h.indexOf(a), ib = h.indexOf(b);
+  } else if (filter && (filter.kind === 'airline' || filter.kind === 'aircraft')) {   // on an airline's page its hubs first, the bigger hub first: JNB ⇄ CPT on SAA, IAH ⇄ AUS on United
+    const h = (HUBS[filter.kind === 'airline' ? filter.label : airline] || '').split(' '), ia = h.indexOf(a), ib = h.indexOf(b);
     if (ib >= 0 && (ia < 0 || ib < ia)) [a, b] = [b, a];
   }
   return [a, b];
@@ -1317,8 +1327,11 @@ function renderTops() {
     (r) => nav('aircraft=' + encodeURIComponent(r.key)));
   // Routes are ranked as pairs (EWR ⇄ SFO counts both directions); on a pair's or route's own page, by direction.
   const oneWay = filter && (filter.kind === 'pair' || filter.kind === 'route');
+  const order = new Map();
   const pairs = topTen(fs.map((f) => {
-    const [a, b] = oneWay ? [f.from, f.to] : pairOrder(f.from, f.to);
+    const k = [f.from, f.to].sort().join('-');
+    if (!order.has(k)) order.set(k, pairOrder(f.from, f.to));   // once per pair, so its flights share one entry
+    const [a, b] = oneWay ? [f.from, f.to] : order.get(k);
     return { key: a + '-' + b, label: a + (oneWay ? ' \u2192 ' : ' \u21c4 ') + b };
   }));
   // A pair flown only one way gets that way's arrow: AUS → ATL, or AUS ← ATL, keeping the order above.
@@ -1343,7 +1356,7 @@ function renderList() {
   for (const f of shown) {
     const li = el('li');
     const route = el('div', 'f-route');
-    const [x, y] = pairOrder(f.from, f.to);                    // same order as the Top ten; the arrow gives the direction flown
+    const [x, y] = pairOrder(f.from, f.to, f.airline);         // same order as the Top ten (on an aircraft's page, by this flight's airline); the arrow gives the direction flown
     route.append(el('span', null, x), el('span', 'arrow', x === f.from ? '\u2192' : '\u2190'), el('span', null, y));
     const a = AP.get(f.from), b = AP.get(f.to);
     const where = [a && a.city, b && b.city].filter(Boolean).join(' to ');
