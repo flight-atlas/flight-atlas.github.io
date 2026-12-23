@@ -67,7 +67,7 @@ button { cursor: pointer; }
 }
 
 /* Header */
-.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+header.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 .brand { display: flex; align-items: baseline; gap: 10px; }
 .brand h1 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 30px; letter-spacing: .02em; text-transform: uppercase; line-height: 1; }
 .brand h1 span { color: var(--accent); }
@@ -218,7 +218,7 @@ ol.flights { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); colum
 }
 @media (max-width: 600px) {
   .app { gap: 10px; padding-block: 10px; }
-  .top { gap: 8px; }
+  header.top { gap: 8px; }
   .brand h1 { font-size: 22px; }
   .who { font-size: 13px; }
   .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 12px; width: 100%; }
@@ -1162,7 +1162,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = 'abda6f033098';
+const BUILD = '5dcd06640380';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
