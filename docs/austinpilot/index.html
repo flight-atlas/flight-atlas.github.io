@@ -170,11 +170,12 @@ form.add { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 12.5px; }
 .chip button { border: 0; background: transparent; padding: 0 6px; font-size: 14px; color: var(--muted); }
 ol.flights { list-style: none; margin: 0; padding: 0; display: grid; }
-ol.flights li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+ol.flights li { display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 2px 10px; padding: 9px 0; border-top: 1px solid var(--line); }
 .f-route { font-family: var(--f-mono); font-weight: 700; font-size: 16px; letter-spacing: .02em; }
 .f-route .arrow { color: var(--accent); padding: 0 4px; font-weight: 500; }
-.f-meta { grid-column: 1; font-size: 12.5px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.f-right { grid-row: 1 / span 2; grid-column: 2; display: grid; justify-items: end; align-content: center; gap: 2px; }
+.f-meta { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.45; color: var(--muted); min-width: 0; }   /* full width, and wraps: nothing is cut off */
+.f-meta span { display: inline-block; max-width: 100%; }                                                  /* lines break between items, not inside "Economy 29A" */
+.f-right { grid-row: 1; grid-column: 2; display: flex; align-items: baseline; gap: 8px; }
 .f-dist { font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--muted); }
 .f-del { border: 0; background: transparent; color: var(--muted); font-size: 12px; padding: 2px 4px; border-radius: 4px; }
 .f-del:hover { color: var(--danger); }
@@ -187,7 +188,7 @@ details textarea { width: 100%; box-sizing: border-box; min-height: 110px; borde
 
 .col-add, .col-log { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .col-add { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
-ol.flights { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); column-gap: 24px; }
+ol.flights { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); column-gap: 24px; }
 
 /* Top ten */
 .tops { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
@@ -1162,7 +1163,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '579f70f0b07c';
+const BUILD = '77623b8b440a';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
@@ -1370,8 +1371,9 @@ function renderList() {
     route.append(el('span', null, x), el('span', 'arrow', x === f.from ? '\u2192' : '\u2190'), el('span', null, y));
     const a = AP.get(f.from), b = AP.get(f.to);
     const where = [a && a.city, b && b.city].filter(Boolean).join(' to ');
-    const meta = el('div', 'f-meta', [f.date, f.code && f.flight ? f.code + ' ' + f.flight : [f.airline, f.flight].filter(Boolean).join(' '), [f.aircraft, f.reg].filter(Boolean).join(' '), [f.cls, f.seat].filter(Boolean).join(' ')].filter(Boolean).join(' \u00b7 ') + (f.example ? ' \u00b7 example' : ''));
-    meta.title = meta.textContent;
+    const bits = [f.date, f.code && f.flight ? f.code + ' ' + f.flight : [f.airline, f.flight].filter(Boolean).join(' '), [f.aircraft, f.reg].filter(Boolean).join(' '), [f.cls, f.seat].filter(Boolean).join(' '), f.example && 'example'].filter(Boolean);
+    const meta = el('div', 'f-meta');
+    bits.forEach((t, i) => meta.append(i ? ' ' : '', el('span', null, t + (i < bits.length - 1 ? ' \u00b7' : ''))));
     route.title = where;                                       // city names on hover; the codes say it in the list
     const right = el('div', 'f-right');
     const del = el('button', 'f-del', 'Delete');
