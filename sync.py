@@ -27,7 +27,7 @@ import urllib.request
 from pathlib import Path
 
 import logbook
-import seats
+import spreadsheet
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
@@ -181,7 +181,7 @@ def to_record(n, c):
     # "Personal"), so only look before the role: a business trip in economy is not Business class.
     seat_cls = list(itertools.takewhile(lambda p: p.lower() not in ("passenger", "crew", "cockpit", "pilot/cockpit"), c[9]))
     cls = next((CLASSES[s.lower()] for s in seat_cls if s.lower() in CLASSES), "")
-    seat = seats.clean(first(c[9]).split("/")[0])      # "29A/Window"
+    seat = spreadsheet.clean_seat(first(c[9]).split("/")[0])      # "29A/Window"
     # The aircraft cell is the type, then the tail number when one was logged (N518DQ, D-ANRA).
     reg = c[8][1].strip().upper() if len(c[8]) > 1 else ""
     if re.match(r"[AB]\d{3}-", reg):             # a type typed into the tail number box (B737-824)
@@ -331,7 +331,7 @@ def main():
         } for r in recs]
         for f, r in zip(flights, recs):
             f["code"] = coder(r["airline"], f["airline"])
-        seat_notes = seats.fill(flights, slug, SOURCES, old)
+        sheet_notes = spreadsheet.fill(flights, slug, SOURCES, old)
 
         key = lambda f: (f["date"], f["from"], f["to"], f["flight"])
         old_keys, new_keys = {key(f) for f in old}, {key(f) for f in flights}
@@ -340,7 +340,7 @@ def main():
         summary.append((acct, len(flights), plus, minus, changed))
         say(f"  {len(flights)} flights" + (f" (+{plus} new, -{minus} removed)" if plus or minus else "")
             + ("" if changed or plus or minus else ", no changes"))
-        for a in seat_notes:
+        for a in sheet_notes:
             say(f"  ! {a}")
         for a in added:
             say(f"  added airport {a}")
