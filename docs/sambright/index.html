@@ -1119,17 +1119,19 @@ function goRegion(id) {
     $('#roBody').textContent = s.n ? `${plural(s.n, 'flight')} \u00b7 ${plural(s.aps, 'airport')} \u00b7 ${fmtDist(s.km)}` : 'No flights logged yet';
     return;
   }
-  zoomToBox(r.box, r.airports ? 90 : 40);
   if (r.cross) {
     const test = crosses(r.cross), fs = flights.filter(test);
     $('#roTitle').textContent = r.name;
     $('#roBody').textContent = fs.length ? `${plural(fs.length, 'flight')} \u00b7 ${fmtDist(d3.sum(fs, distOf))}` : 'No flights logged here yet';
     setFilter(r.name, test, null, true, undefined, { usFirst: true });
+    if (fs.length) zoomToFlights(fs); else zoomToBox(r.box);
     return;
   }
   const set = r.airports && new Set(r.airports.split(' '));
   const test = set ? (a) => set.has(a.code) : (a) => inRegion(a, r.id);
-  regionStats(r.name, test);
+  const touched = regionStats(r.name, test);
+  if (set && touched.length) zoomToFlights(touched, (r.box[0] + r.box[2]) / 2);   // a metro area: show everywhere flown from it
+  else zoomToBox(r.box, set ? 90 : 40);
   setFilter(r.name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test, { kind: 'region' });
 }
 
@@ -1193,7 +1195,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '8da1c57b7633';
+const BUILD = '7e1d646afa21';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
@@ -1273,6 +1275,35 @@ function fitView(w, s, e, n) {                  // that box with some room aroun
   return boxView([w - pad, Math.max(-85, s - padY), e + pad, Math.min(85, n + padY)], 12);
 }
 
+// West, south, east and north of some airports. The widest gap between neighbouring longitudes is
+// what to leave out; the rest is the span to show.
+function boundsOf(rows) {
+  const lons = rows.map((d) => d.ap.lon).sort((x, y) => x - y), lats = rows.map((d) => d.ap.lat);
+  let gap = -1, w = 0, e = 0;
+  lons.forEach((lon, i) => {
+    const next = i + 1 < lons.length ? lons[i + 1] : lons[0] + 360;
+    if (next - lon > gap) { gap = next - lon; w = next > 180 ? next - 360 : next; e = lon; }
+  });
+  return [w, Math.min(...lats), e, Math.max(...lats)];
+}
+
+// Frame every airport on these flights, and the routes, which can curve far north or south of both ends.
+// "hub" is the longitude they all start or end at, if there is one.
+function zoomToFlights(fs, hub) {
+  const codes = new Set(fs.flatMap((f) => [f.from, f.to]));
+  let [w, south, e, north] = boundsOf(apRows.filter((d) => codes.has(d.ap.code)));
+  if (hub !== undefined && (e - w + 360) % 360 > 240) {   // most of the way round: the whole world with the hub in the middle, so no route is cut at the edge
+    return moveTo(d3.zoomIdentity.translate(xForLon(hub + 360 * Math.round((lonC - hub) / 360), 1), 0));
+  }
+  for (const f of fs) {
+    const p = AP.get(f.from), q = AP.get(f.to);
+    if (!p || !q) continue;
+    const at = d3.geoInterpolate([p.lon, p.lat], [q.lon, q.lat]);
+    for (let t = 0.1; t < 0.95; t += 0.1) { const lat = at(t)[1]; south = Math.min(south, lat); north = Math.max(north, lat); }
+  }
+  moveTo(fitView(w, south, e, north));
+}
+
 // The whole world; "home" is the airport to centre on where it doesn't all fit.
 function zoomToWorld(home) {
   if (SMALL && H > W * 0.8) {
@@ -1297,16 +1328,9 @@ function showSelection() {
   };
   const stay = !strip && !moving && rows.every(onScreen);
   if (stay && !filter.ap) return;
-  // The widest gap between neighbouring longitudes is what to leave out; the rest is the span to show.
-  const lons = rows.map((d) => d.ap.lon).sort((x, y) => x - y);
-  let gap = -1, w = 0, e = 0;
-  lons.forEach((lon, i) => {
-    const next = i + 1 < lons.length ? lons[i + 1] : lons[0] + 360;
-    if (next - lon > gap) { gap = next - lon; w = next > 180 ? next - 360 : next; e = lon; }
-  });
-  if (gap < 180 && !SMALL) return stay ? undefined : zoomToWorld();   // more than half way round: the usual world map (on a phone that hides much of it)
-  const lats = rows.map((d) => d.ap.lat);
-  const view = fitView(w, Math.min(...lats), e, Math.max(...lats));
+  const [w, south, e, north] = boundsOf(rows);
+  if ((e - w + 360) % 360 > 180 && !SMALL) return stay ? undefined : zoomToWorld();   // more than half way round: the usual world map (on a phone that hides much of it)
+  const view = fitView(w, south, e, north);
   if (!stay || view.k > 2 * K) moveTo(view);
 }
 
