@@ -632,13 +632,22 @@ const zoom = d3.zoom().scaleExtent([1, 90]).on('zoom', (e) => {
   if (e.sourceEvent && e.sourceEvent.type !== 'dblclick') markRegion(null);
 });
 zoom.clickDistance(6);                         // a click that wobbles a few pixels (trackpads) is still a click, not a drag
+// Picking a country, airport or route starts a zoom to it. The second press of a double-click, or a trackpad
+// still coasting from a scroll, would stop that zoom partway, so both are ignored while it gets going.
+let wentAt = 0;                                 // time of the last pick that went somewhere
+const justPicked = () => Date.now() - wentAt < 500;
+const plainFilter = zoom.filter();
+zoom.filter((e) => {
+  if (e.type === 'wheel' && moving && Date.now() - wentAt < 1000) { e.preventDefault(); return false; }
+  return !(e.type !== 'wheel' && justPicked()) && plainFilter(e);
+});
 svg.call(zoom);
 // Country clicks are detected by hand: even a tiny pan swaps the country shapes for lighter ones,
 // so the shape under the pointer at press time is gone by release and the browser sends no click.
 let pick = null;
 svg.on('pointerdown.pick', (e) => {
   const d = e.target.__data__, land = e.target.classList.contains('country') && d && d.properties;
-  pick = e.isPrimary && e.button === 0 && (land || e.target.classList.contains('sphere'))   // sea taps can still reach a coastal airport
+  pick = !justPicked() && e.isPrimary && e.button === 0 && (land || e.target.classList.contains('sphere'))   // sea taps can still reach a coastal airport
     ? { x: e.clientX, y: e.clientY, id: e.pointerId, name: land ? d.properties.name : null } : null;
 });
 let picked = 0;                                 // time of the last pick, so the click fallback below doesn't repeat it
@@ -682,10 +691,10 @@ function pickCountry(e, name) {
   picked = Date.now();
   const touch = TOUCH || e.pointerType === 'touch';
   const d = touch && apNear(e.clientX, e.clientY);
-  if (d) { nav('airport=' + d.ap.code); return; }
-  if (name) { nav('country=' + encodeURIComponent(name)); return; }
+  if (d) { wentAt = Date.now(); nav('airport=' + d.ap.code); return; }
+  if (name) { wentAt = Date.now(); nav('country=' + encodeURIComponent(name)); return; }
   const r = touch && routeNear(e);
-  if (r) nav('pair=' + pairOrder(r.a, r.b).join('-'));
+  if (r) wentAt = Date.now(), nav('pair=' + pairOrder(r.a, r.b).join('-'));
 }
 svg.on('pointerup.pick', (e) => {
   const p = pick; pick = null;
@@ -948,7 +957,9 @@ function styleForZoom() {
     const toCentre = ([x0, y0, x1, y1], c) => Math.hypot((x0 + x1) / 2 - c.x, (y0 + y1) / 2 - c.y);
     const out = opts.map((o) => {
       const mine = gap(o.box, own);
-      o.wrongSide = inside.some((c) => toCentre(o.box, c) < toCentre(o.box, own));
+      const theirs = inside.filter((c) => toCentre(o.box, c) < toCentre(o.box, own));
+      o.wrongSide = theirs.length > 0;
+      o.lastResort = theirs.every((c) => rankOf.get(c.code) > rankOf.get(ck));   // only less-visited dots there
       const close = [], cover = new Set(), nearer = new Set();
       for (const c of near) { const m = gap(o.box, c); if (m < 1 || m < mine + 2) { close.push(c); if (m < Math.min(0, mine)) cover.add(c.code); if (m < mine) nearer.add(c.code); } }
       return { o, px, py, close, cover, nearer, text };
@@ -980,18 +991,21 @@ function styleForZoom() {
   function options(d) {
     const ck = d.ap.code;
     if (!optCache.has(ck)) {
-      const out = [];
+      const out = [], spare = [];
       for (const c of spots(d)) {
         if (c.close.some((x) => rank.get(x.code) < rank.get(d.ap.code))) continue;   // never by an earlier (busier) airport's dot
         const prominent = (code) => tier(apOf.get(code)) >= tier(d) && dotOf.get(code).r * 1.5 > rOf(d);
         if ([...c.cover].some(prominent)) continue;               // never over a dot as prominent as ours (CDG's label on LHR's)
-        if (c.o.wrongSide) continue;                              // nor on the side of a dot inside our blob
+        if (c.o.wrongSide && !c.o.lastResort) continue;           // nor on the side of a dot inside our blob
         // nearer another dot is fine if ours is clearly bigger or it's faded; otherwise it must get a label too
         c.needs = [...c.nearer].filter(prominent);
         c.key = ck + ':' + c.o.dx.toFixed(1) + ',' + c.o.dy.toFixed(1);
         c.cost = d3.sum(c.close, (x) => (8 + visitsOf.get(x.code)) * (c.cover.has(x.code) ? 2 : 1)) + (c.o.diag ? Math.min(d.n, 40) : 0) + 30 * c.needs.length;
-        out.push(c);
+        (c.o.wrongSide ? spare : out).push(c);
       }
+      // No good spot at all: name the blob after its busiest airport, on whichever side is free, rather than
+      // leave it blank (EWR/JFK with BOS on top of it, in the Transpacific view on a phone).
+      if (!out.length) out.push(...spare);
       optCache.set(ck, out.sort((x, y) => x.cost - y.cost));
     }
     return optCache.get(ck).filter((c) => !ban.has(c.key));
@@ -1195,7 +1209,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = 'ee1d75c1cfa5';
+const BUILD = 'd7c93ba7debf';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
@@ -1293,7 +1307,9 @@ function zoomToFlights(fs, hub) {
   const codes = new Set(fs.flatMap((f) => [f.from, f.to]));
   let [w, south, e, north] = boundsOf(apRows.filter((d) => codes.has(d.ap.code)));
   if (hub !== undefined && (e - w + 360) % 360 > 240) {   // most of the way round: the whole world with the hub in the middle, so no route is cut at the edge
-    return moveTo(d3.zoomIdentity.translate(xForLon(hub + 360 * Math.round((lonC - hub) / 360), 1), 0));
+    const bar = $('#regions').getBoundingClientRect().bottom - svg.node().getBoundingClientRect().top;
+    const down = Math.max(0, bar + 6 - flat([0, 90])[1]);   // slid down where the region buttons would cover the top
+    return moveTo(d3.zoomIdentity.translate(xForLon(hub + 360 * Math.round((lonC - hub) / 360), 1), down));
   }
   for (const f of fs) {
     const p = AP.get(f.from), q = AP.get(f.to);
