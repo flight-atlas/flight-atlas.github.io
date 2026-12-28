@@ -509,12 +509,17 @@ for (const [id, list] of Object.entries(REGION_COUNTRIES)) for (const cc of list
 const inRegion = (a, id) => a.cc === 'RU' ? id === (a.lon < 60 ? 'eu' : 'eas') : !!CC_REGIONS[a.cc]?.has(id);
 // Sides of an ocean for the Transatlantic and Transpacific categories. Hawaii is on the Americas
 // side, so mainland–Hawaii is not transpacific but Honolulu–Tokyo is. Central and South Asia is
-// on neither side: those flights go either way round.
+// on neither side: from the Americas those flights go either way round, so the shortest path decides
+// (Newark–Mumbai heads east, over the Atlantic side; San Francisco–Delhi heads west, over the Pacific side).
 const SIDES = { am: ['na', 'ca', 'sa'], emea: ['eu', 'af', 'me'], apac: ['eas', 'sea', 'oc'] };
 const onSide = (a, side) => SIDES[side].some((id) => inRegion(a, id));
 const crosses = ([x, y]) => (f) => {
   const a = AP.get(f.from), b = AP.get(f.to);
-  return !!a && !!b && ((onSide(a, x) && onSide(b, y)) || (onSide(a, y) && onSide(b, x)));
+  if (!a || !b) return false;
+  const [p, q] = onSide(a, x) ? [a, b] : [b, a];            // p: the end in the Americas
+  if (!onSide(p, x)) return false;
+  if (inRegion(q, 'csa')) return ((q.lon - p.lon + 360) % 360 < 180 ? 'emea' : 'apac') === y;
+  return onSide(q, y);
 };
 
 let AP = new Map(), CN = {}, AP_LIST = [];
