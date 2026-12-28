@@ -363,13 +363,13 @@ const REGIONS = [
   { id: 'tatl', name: 'Transatlantic', box: [-100, -10, 50, 66], cross: ['am', 'emea'] },
   { id: 'tpac', name: 'Transpacific', box: [95, -45, -65, 62], cross: ['am', 'apac'] },
   { id: 'nyc', name: 'New York', box: [-74.6, 40.4, -72.8, 41.75], airports: 'JFK EWR LGA HPN ISP SWF' },   // a metro area: listed airports only
-  { id: 'us', name: 'USA', box: [-125, 24, -66, 50] },   // framed on the lower 48; Alaska and Hawaii still count
   { id: 'ca', name: 'Mexico, Central America, Caribbean, Bermuda', box: [-117, 7, -59, 33] },
   { id: 'sa', name: 'South America', box: [-82, -56, -34, 13] },
   { id: 'af', name: 'Africa', box: [-20, -36, 52, 38] },
   { id: 'eu', name: 'Europe', box: [-25, 34, 45, 71] },
   { id: 'me', name: 'Middle East', box: [25, 12, 63, 42] },
-  { id: 'csa', name: 'Central and South Asia', box: [46, 5, 98, 56] },
+  { id: 'cas', name: 'Central Asia and Caucasus', box: [38, 35, 88, 56] },
+  { id: 'sas', name: 'South Asia', box: [60, 5, 98, 37] },
   { id: 'eas', name: 'East Asia', box: [95, 18, 150, 55] },
   { id: 'sea', name: 'Southeast Asia', box: [92, -11, 142, 24] },
   { id: 'oc', name: 'Oceania', box: [110, -48, -130, 0] },
@@ -496,10 +496,11 @@ const REGION_COUNTRIES = {
   na: 'US CA MX BM GL PM',
   ca: 'MX BM BZ GT SV HN NI CR PA CU JM HT DO PR VI VG AI AG KN MS GP DM MQ LC VC BB GD TT AW CW BQ SX MF BL KY TC BS',
   sa: 'AR BO BR CL CO EC FK GF GY PY PE SR UY VE',
-  eu: 'AL AD AT BY BE BA BG HR CY CZ DK EE FO FI FR DE GI GR GG HU IS IE IM IT JE XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO SM RS SK SI ES SE CH UA GB VA AX SJ TR GE AM AZ',
+  eu: 'AL AD AT BY BE BA BG HR CY CZ DK EE FO FI FR DE GI GR GG HU IS IE IM IT JE XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO SM RS SK SI ES SE CH UA GB VA AX SJ TR',
   me: 'AE BH IL IQ IR JO KW LB OM PS QA SA SY YE EG TR',   // Egypt and Turkey also stay in Africa and Europe
   af: 'DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU YT MA MZ NA NE NG RE RW SH ST SN SC SL SO ZA SS SD TZ TG TN UG EH ZM ZW',
-  csa: 'KZ KG TJ TM UZ AF BD BT IN MV NP PK LK',
+  cas: 'KZ KG TJ TM UZ GE AM AZ',
+  sas: 'AF BD BT IN MV NP PK LK',
   eas: 'CN HK MO JP KR KP MN TW',
   sea: 'BN KH ID LA MY MM PH SG TH TL VN',
   oc: 'AU NZ FJ PF NC PG SB VU WS TO KI MH FM PW NR TV CK NU WF GU MP AS',
@@ -508,8 +509,8 @@ const CC_REGIONS = {};
 for (const [id, list] of Object.entries(REGION_COUNTRIES)) for (const cc of list.split(' ')) (CC_REGIONS[cc] ||= new Set()).add(id);
 const inRegion = (a, id) => a.cc === 'RU' ? id === (a.lon < 60 ? 'eu' : 'eas') : !!CC_REGIONS[a.cc]?.has(id);
 // Sides of an ocean for the Transatlantic and Transpacific categories. Hawaii is on the Americas
-// side, so mainland–Hawaii is not transpacific but Honolulu–Tokyo is. Central and South Asia is
-// on neither side: from the Americas those flights go either way round, so the shortest path decides
+// side, so mainland–Hawaii is not transpacific but Honolulu–Tokyo is. Central Asia, the Caucasus and
+// South Asia are on neither side: from the Americas those flights go either way round, so the shortest path decides
 // (Newark–Mumbai heads east, over the Atlantic side; San Francisco–Delhi heads west, over the Pacific side).
 const SIDES = { am: ['na', 'ca', 'sa'], emea: ['eu', 'af', 'me'], apac: ['eas', 'sea', 'oc'] };
 const onSide = (a, side) => SIDES[side].some((id) => inRegion(a, id));
@@ -518,7 +519,7 @@ const crosses = ([x, y]) => (f) => {
   if (!a || !b) return false;
   const [p, q] = onSide(a, x) ? [a, b] : [b, a];            // p: the end in the Americas
   if (!onSide(p, x)) return false;
-  if (inRegion(q, 'csa')) return ((q.lon - p.lon + 360) % 360 < 180 ? 'emea' : 'apac') === y;
+  if (inRegion(q, 'cas') || inRegion(q, 'sas')) return ((q.lon - p.lon + 360) % 360 < 180 ? 'emea' : 'apac') === y;
   return onSide(q, y);
 };
 
@@ -1120,9 +1121,9 @@ function goRegion(id) {
     return;
   }
   const set = r.airports && new Set(r.airports.split(' '));
-  const test = set ? (a) => set.has(a.code) : id === 'us' ? (a) => a.cc === 'US' : (a) => inRegion(a, r.id);
+  const test = set ? (a) => set.has(a.code) : (a) => inRegion(a, r.id);
   regionStats(r.name, test);
-  setFilter(r.name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test, { kind: 'region', region: id });
+  setFilter(r.name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test, { kind: 'region' });
 }
 
 function selectCountry(feat, silent) {
@@ -1160,7 +1161,7 @@ function selectCountry(feat, silent) {
   for (const d of apRows) if (ccs.has(d.ap.cc) || inside(d.ap)) members.add(d.ap.code);
   const test = (a) => members.has(a.code);
   regionStats(name, test);
-  setFilter(name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test, { kind: 'country', region: name === 'United States of America' ? 'us' : null });
+  setFilter(name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test, { kind: 'country', us: name === 'United States of America' });
 }
 
 /* ---------- stay current ----------
@@ -1189,7 +1190,7 @@ function showView(h) {
   hideTip();   // a tooltip's counts belong to the view it was drawn in; on phones nothing else would hide it
   const i = h.indexOf('='), kind = i < 0 ? '' : h.slice(0, i);
   let v = ''; try { v = decodeURIComponent(h.slice(i + 1)); } catch {}
-  if (kind === 'region' && (v === 'cas' || v === 'sas')) v = 'csa';   // old links, from when these were two regions
+  if (h === 'region=us') return showView('country=United States of America');   // old links, from when the USA was in the region menu
   if (kind === 'region' && REGIONS.some((r) => r.id === v)) return goRegion(v);
   if (kind === 'country' && fineByName.has(v)) return selectCountry(fineByName.get(v));
   if (kind === 'airport' && AP.has(v)) {
@@ -1300,7 +1301,7 @@ function fillTop(id, rows, total, onPick) {
 // logbook and the map's route lines (their tooltip and the pair page a tap opens), so they all agree.
 //  1. On an airport's page, that airport first (AUS ⇄ ATL); on a pair's or route's page, as titled.
 //  2. In a country or region, its own airport first (LHR ⇄ JFK in the UK), when only one end is inside.
-//  3. On the World and USA pages (the region or the country), a home airport first (HOME, earlier ones first): AUS ⇄ EWR, EWR ⇄ SFO.
+//  3. On the World and USA pages, a home airport first (HOME, earlier ones first): AUS ⇄ EWR, EWR ⇄ SFO.
 //  4. Otherwise, the airline's hub first, the bigger hub first (IAH ⇄ AUS on United, FRA ← BIO in the world).
 //     That's the page's airline on an airline's page; elsewhere a logbook row uses its own flight's airline,
 //     and the Top ten and map lines (one entry for all of a pair's flights) the airline that flew it most here.
@@ -1321,7 +1322,7 @@ function pairOrder(x, y, airline) {
     const inA = AP.has(a) && filter.apTest(AP.get(a)), inB = AP.has(b) && filter.apTest(AP.get(b));
     if (inA !== inB) return inB ? [b, a] : [a, b];
   }
-  if (!filter || filter.region === 'us') {
+  if (!filter || filter.us) {
     const ia = HOME.indexOf(a), ib = HOME.indexOf(b);
     if (ia >= 0 || ib >= 0) return ib >= 0 && (ia < 0 || ib < ia) ? [b, a] : [a, b];
   }
