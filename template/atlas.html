@@ -1060,7 +1060,8 @@ function showTip(e, _h, plain, html) {
 function hideTip() { tip.hidden = true; }
 
 /* ---------- zooming to places ---------- */
-function zoomToBox([w, s, e, n], maxK = 40) {
+const zoomToBox = (box, maxK) => moveTo(boxView(box, maxK));
+function boxView([w, s, e, n], maxK = 40) {   // the zoom that frames a box
   if (e < w) e += 360;                         // box crosses the date line
   let lon = (w + e) / 2;
   lon += 360 * Math.round((lonC - lon) / 360); // go the short way round
@@ -1070,8 +1071,7 @@ function zoomToBox([w, s, e, n], maxK = 40) {
   const y0 = flat([0, n])[1], y1 = flat([0, s])[1], dy = Math.max(1, y1 - y0);
   const k = Math.max(1, Math.min(maxK, 0.86 / Math.max(dx / W, dy / (H - 60))));
   const cy = (y0 + y1) / 2 - 22 / k;
-  const t = d3.zoomIdentity.translate(xForLon(lon, k), H / 2 - k * cy).scale(k);
-  moveTo(t);
+  return d3.zoomIdentity.translate(xForLon(lon, k), H / 2 - k * cy).scale(k);
 }
 let moving = 0, moves = 0;                     // the zoom still under way, 0 when the map is at rest
 function moveTo(t) {
@@ -1194,6 +1194,7 @@ function showView(h) {
     const a = AP.get(v);
     selectCountry(null, true); markRegion('');
     setFilter(`${v} \u00b7 ${a.city || a.name}`, (f) => f.from === v || f.to === v, v);
+    showSelection();
     return readoutForFilter();
   }
   if ((kind === 'pair' || kind === 'route') && v.split('-').every((c) => AP.has(c))) {
@@ -1235,12 +1236,12 @@ function readoutForFilter() {
 function zoomToAirports([a, b]) {
   let w = Math.min(a.lon, b.lon), e = Math.max(a.lon, b.lon);
   if (e - w > 180) [w, e] = [e, w];             // shorter across the date line
-  zoomToFit(w, Math.min(a.lat, b.lat), e, Math.max(a.lat, b.lat));
+  moveTo(fitView(w, Math.min(a.lat, b.lat), e, Math.max(a.lat, b.lat)));
 }
-function zoomToFit(w, s, e, n) {                // that box with some room around it
+function fitView(w, s, e, n) {                  // that box with some room around it
   if (e < w) e += 360;                          // before padding, which could push e past w and hide the crossing
   const span = e - w, pad = Math.max(2, span * 0.12), padY = Math.max(2, (n - s) * 0.12);
-  zoomToBox([w - pad, Math.max(-85, s - padY), e + pad, Math.min(85, n + padY)], 12);
+  return boxView([w - pad, Math.max(-85, s - padY), e + pad, Math.min(85, n + padY)], 12);
 }
 
 // The whole world; "home" is the airport to centre on where it doesn't all fit.
@@ -1255,7 +1256,8 @@ function zoomToWorld(home) {
     moveTo(d3.zoomIdentity.translate(xForLon(lon0, 1), 0));
   }
 }
-// After picking an airline or aircraft: if any of its airports is off the screen, move the map to fit them all.
+// After picking an airport, airline or aircraft: if any of the airports flown to is off the screen, move the
+// map to fit them all. For an airport, also zoom in when they'd be bunched up in a small part of the map.
 function showSelection() {
   const rows = apRows.filter((d) => d.match);
   if (!rows.length) return;
@@ -1264,7 +1266,8 @@ function showSelection() {
     const [px, py] = projection([ap.lon, ap.lat]), x = W / 2 + K * (px - CX), y = TY + K * py;
     return x >= 0 && x <= W && y >= 0 && y <= H;
   };
-  if (!strip && !moving && rows.every(onScreen)) return;
+  const stay = !strip && !moving && rows.every(onScreen);
+  if (stay && !filter.ap) return;
   // The widest gap between neighbouring longitudes is what to leave out; the rest is the span to show.
   const lons = rows.map((d) => d.ap.lon).sort((x, y) => x - y);
   let gap = -1, w = 0, e = 0;
@@ -1272,9 +1275,10 @@ function showSelection() {
     const next = i + 1 < lons.length ? lons[i + 1] : lons[0] + 360;
     if (next - lon > gap) { gap = next - lon; w = next > 180 ? next - 360 : next; e = lon; }
   });
-  if (gap < 180 && !SMALL) return zoomToWorld();   // more than half way round: the usual world map (on a phone that hides much of it)
+  if (gap < 180 && !SMALL) return stay ? undefined : zoomToWorld();   // more than half way round: the usual world map (on a phone that hides much of it)
   const lats = rows.map((d) => d.ap.lat);
-  zoomToFit(w, Math.min(...lats), e, Math.max(...lats));
+  const view = fitView(w, Math.min(...lats), e, Math.max(...lats));
+  if (!stay || view.k > 2 * K) moveTo(view);
 }
 
 /* ---------- filter + list ---------- */
