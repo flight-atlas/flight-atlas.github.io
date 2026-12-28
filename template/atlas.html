@@ -1117,7 +1117,7 @@ function goRegion(id) {
     const test = crosses(r.cross), fs = flights.filter(test);
     $('#roTitle').textContent = r.name;
     $('#roBody').textContent = fs.length ? `${plural(fs.length, 'flight')} \u00b7 ${fmtDist(d3.sum(fs, distOf))}` : 'No flights logged here yet';
-    setFilter(r.name, test, null, true);
+    setFilter(r.name, test, null, true, undefined, { usFirst: true });
     return;
   }
   const set = r.airports && new Set(r.airports.split(' '));
@@ -1301,6 +1301,7 @@ function fillTop(id, rows, total, onPick) {
 // logbook and the map's route lines (their tooltip and the pair page a tap opens), so they all agree.
 //  1. On an airport's page, that airport first (AUS ⇄ ATL); on a pair's or route's page, as titled.
 //  2. In a country or region, its own airport first (LHR ⇄ JFK in the UK), when only one end is inside.
+//     On Transatlantic and Transpacific, the US airport first (EWR ⇄ LHR).
 //  3. On the World and USA pages, a home airport first (HOME, earlier ones first): AUS ⇄ EWR, EWR ⇄ SFO.
 //  4. Otherwise, the airline's hub first, the bigger hub first (IAH ⇄ AUS on United, FRA ← BIO in the world).
 //     That's the page's airline on an airline's page; elsewhere a logbook row uses its own flight's airline,
@@ -1321,6 +1322,10 @@ function pairOrder(x, y, airline) {
   if (filter && filter.apTest) {
     const inA = AP.has(a) && filter.apTest(AP.get(a)), inB = AP.has(b) && filter.apTest(AP.get(b));
     if (inA !== inB) return inB ? [b, a] : [a, b];
+  }
+  if (filter && filter.usFirst) {
+    const usA = AP.get(a)?.cc === 'US', usB = AP.get(b)?.cc === 'US';
+    if (usA !== usB) return usB ? [b, a] : [a, b];
   }
   if (!filter || filter.us) {
     const ia = HOME.indexOf(a), ib = HOME.indexOf(b);
