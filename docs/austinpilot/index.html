@@ -1164,9 +1164,9 @@ function selectCountry(feat, silent) {
   const test = (a) => members.has(a.code);
   // Frame the largest piece of land, widened to what lies close around it: the other main islands
   // (Japan, New Zealand) and the country's airports, but not far-off places,
-  // except in WHOLE countries: the Galapagos, the Azores and the Aleutians belong in the view.
+  // except in WHOLE countries: the Galapagos, the Azores, Okinawa and the Aleutians belong in the view.
   const NEAR = 7, ROOM = 0.5;                  // degrees
-  const whole = ['Ecuador', 'Portugal', 'Alaska'].includes(name);
+  const whole = ['Ecuador', 'Portugal', 'Japan', 'Alaska'].includes(name);
   let [[w, s0], [e, n0]] = d3.geoBounds(largest);
   if (e < w) e += 360;
   const mid = (w + e) / 2, box = [w, s0, e, n0];
@@ -1195,7 +1195,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '7e1d646afa21';
+const BUILD = 'ee1d75c1cfa5';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
