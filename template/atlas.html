@@ -1307,9 +1307,7 @@ function zoomToFlights(fs, hub) {
   const codes = new Set(fs.flatMap((f) => [f.from, f.to]));
   let [w, south, e, north] = boundsOf(apRows.filter((d) => codes.has(d.ap.code)));
   if (hub !== undefined && (e - w + 360) % 360 > 240) {   // most of the way round: the whole world with the hub in the middle, so no route is cut at the edge
-    const bar = $('#regions').getBoundingClientRect().bottom - svg.node().getBoundingClientRect().top;
-    const down = Math.max(0, bar + 6 - flat([0, 90])[1]);   // slid down where the region buttons would cover the top
-    return moveTo(d3.zoomIdentity.translate(xForLon(hub + 360 * Math.round((lonC - hub) / 360), 1), down));
+    return moveTo(wholeWorld(hub));
   }
   for (const f of fs) {
     const p = AP.get(f.from), q = AP.get(f.to);
@@ -1320,6 +1318,13 @@ function zoomToFlights(fs, hub) {
   moveTo(fitView(w, south, e, north));
 }
 
+// The whole globe with this longitude in the middle, slid down where the region buttons would cover the Arctic routes.
+function wholeWorld(lon) {
+  const bar = $('#regions').getBoundingClientRect().bottom - svg.node().getBoundingClientRect().top;
+  const down = Math.max(0, bar + 6 - flat([0, 90])[1]);
+  return d3.zoomIdentity.translate(xForLon(lon + 360 * Math.round((lonC - lon) / 360), 1), down);
+}
+
 // The whole world; "home" is the airport to centre on where it doesn't all fit.
 function zoomToWorld(home) {
   if (SMALL && H > W * 0.8) {
@@ -1328,8 +1333,7 @@ function zoomToWorld(home) {
     const lon = home ? home.lon : 0;
     zoomToBox([lon - 55, -48, lon + 55, 72], 3);
   } else {
-    const lon0 = 360 * Math.round(lonC / 360);
-    moveTo(d3.zoomIdentity.translate(xForLon(lon0, 1), 0));
+    moveTo(wholeWorld(0));
   }
 }
 // After picking an airport, airline or aircraft: if any of the airports flown to is off the screen, move the
