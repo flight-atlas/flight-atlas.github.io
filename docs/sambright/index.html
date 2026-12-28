@@ -1098,7 +1098,9 @@ function boxView([w, s, e, n], maxK = 40) {   // the zoom that frames a box
   return d3.zoomIdentity.translate(xForLon(lon, k), H / 2 - k * cy).scale(k);
 }
 let moving = 0, moves = 0;                     // the zoom still under way, 0 when the map is at rest
+let opening = true;                            // the page's first view appears in place; only later ones glide
 function moveTo(t) {
+  if (opening) { svg.call(zoom.transform, t); clearTimeout(fineTimer); redraw(geoFine); return; }
   const id = moving = ++moves, done = () => { if (moving === id) moving = 0; };
   svg.transition().duration(reduced ? 0 : 900).ease(d3.easeCubicInOut).on('end interrupt cancel', done).call(zoom.transform, t);
 }
@@ -1209,7 +1211,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '564cdfff68ff';
+const BUILD = 'c504e234d313';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
@@ -1702,7 +1704,9 @@ async function boot() {
   }
   if (saveEl.dataset.state === 'idle' && saveEl.textContent === 'Loading\u2026') setSave('saved', 'Saved');
   size(); renderStats(); renderList();
+  if (!SMALL) moveTo(wholeWorld(0));           // where views that keep the map as it is start from
   showView(curHash());
+  opening = false;
   checkVersion();
   window.addEventListener('popstate', () => showView(curHash()));
 }
