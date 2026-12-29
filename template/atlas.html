@@ -1109,7 +1109,7 @@ function clearBand() {
   const top = svg.node().getBoundingClientRect().top;
   return [$('#regions').getBoundingClientRect().bottom - top, $('#readout').getBoundingClientRect().top - top];
 }
-function boxView([w, s, e, n], maxK = 40, fill) {   // the zoom that frames a box ("fill": behind the info box too)
+function boxView([w, s, e, n], maxK = 40) {   // the zoom that frames a box
   if (e < w) e += 360;                         // box crosses the date line
   let lon = (w + e) / 2;
   lon += 360 * Math.round((lonC - lon) / 360); // go the short way round
@@ -1117,7 +1117,7 @@ function boxView([w, s, e, n], maxK = 40, fill) {   // the zoom that frames a bo
   const span = Math.min(359.9, e - w);
   const dx = Math.max(1, flat([span / 2, latW])[0] - flat([-span / 2, latW])[0]);
   const y0 = flat([0, n])[1], y1 = flat([0, s])[1], dy = Math.max(1, y1 - y0);
-  if (SMALL && !fill) {
+  if (SMALL) {
     const [top, bottom] = clearBand();
     const k = Math.max(1, Math.min(maxK, 0.86 / (dx / W), 0.94 * (bottom - top) / dy));
     return d3.zoomIdentity.translate(xForLon(lon, k), (top + bottom) / 2 - k * (y0 + y1) / 2).scale(k);
@@ -1157,11 +1157,11 @@ function goRegion(id) {
   selectCountry(null, true);
   markRegion(id);
   if (id === 'world') {
-    zoomToWorld(d3.greatest(apRows, (d) => d.n)?.ap);
     clearFilter();
     const s = totals();
     $('#roTitle').textContent = 'World';
     $('#roBody').textContent = s.n ? `${plural(s.n, 'flight')} \u00b7 ${plural(s.aps, 'airport')} \u00b7 ${fmtDist(s.km)}` : 'No flights logged yet';
+    zoomToWorld(d3.greatest(apRows, (d) => d.n)?.ap);   // last, as the map is framed around the info box
     return;
   }
   if (r.cross) {
@@ -1363,7 +1363,7 @@ function zoomToWorld(home) {
     // Tall phone screen: the whole world would be a thin strip, so fill the height instead,
     // centred on the most-visited airport. Swipe sideways to go round the globe.
     const lon = home ? home.lon : 0;
-    moveTo(boxView([lon - 55, -48, lon + 55, 72], 3, true));
+    zoomToBox([lon - 55, -56, lon + 55, 84], 3);   // from Punta Arenas up to the Arctic routes
   } else {
     moveTo(wholeWorld(0));
   }
