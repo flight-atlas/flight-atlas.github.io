@@ -657,6 +657,7 @@ let picked = 0;                                 // time of the last pick, so the
 // lands on the country (or sea) underneath. On touch screens such a tap first looks for an airport dot or
 // label within a fingertip's reach and goes there instead; the nearest edge wins, highlighted first.
 const REACH = 14;
+const SMALL_ISLE = 20000 / 6371 ** 2;          // 20,000 km², in steradians
 function apNear(x, y) {
   let best = null, bestScore = Infinity;
   const consider = (code, r) => {
@@ -687,16 +688,32 @@ function routeNear(e) {
       if (dist < bestDist) { best = d; bestDist = dist; }
     }
   });
-  return best;
+  return best && { route: best, dist: bestDist };
+}
+// Countries made up of small islands (the Maldives, Fiji, Hawaii) are often drawn as specks too small to hit,
+// so a press at sea can also reach the nearest of those within "reach" pixels.
+let isleLands = null;
+function isleNear(e, reach) {
+  const largest = (f) => d3.max(f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates], (c) => d3.geoArea({ type: 'Polygon', coordinates: c }));
+  isleLands ||= geoFine.countries.filter((f) => largest(f) < SMALL_ISLE)
+    .map((f) => ({ name: f.properties.name, points: (f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates]).flatMap((c) => c[0]) }));
+  const [x, y] = d3.pointer(e, root.node());
+  let best = null, bestDist = reach / K;
+  for (const { name, points } of isleLands) for (const p of points) {
+    const [px, py] = projection(p), dist = Math.hypot(px - x, py - y);
+    if (dist < bestDist) { best = name; bestDist = dist; }
+  }
+  return best && { name: best, dist: bestDist };
 }
 function pickCountry(e, name) {
   picked = Date.now();
   const touch = TOUCH || e.pointerType === 'touch';
   const d = touch && apNear(e.clientX, e.clientY);
   if (d) { wentAt = Date.now(); nav('airport=' + d.ap.code); return; }
+  const r = !name && touch && routeNear(e), isle = !name && isleNear(e, touch ? REACH : 5);
+  if (isle && !(r && r.dist < isle.dist)) name = isle.name;
   if (name) { wentAt = Date.now(); nav('country=' + encodeURIComponent(name)); return; }
-  const r = touch && routeNear(e);
-  if (r) wentAt = Date.now(), nav('pair=' + pairOrder(r.a, r.b).join('-'));
+  if (r) wentAt = Date.now(), nav('pair=' + pairOrder(r.route.a, r.route.b).join('-'));
 }
 svg.on('pointerup.pick', (e) => {
   const p = pick; pick = null;
@@ -1205,7 +1222,7 @@ function selectCountry(feat, silent) {
   };
   // With no big mainland (largest island under about 20,000 km²: Fiji, French Polynesia), every island counts,
   // except specks far from the rest (Rotuma). Elsewhere, a country in two halves (Malaysia) shows both.
-  const isles = largest.area < 20000 / 6371 ** 2;
+  const isles = largest.area < SMALL_ISLE;
   for (const g of pieces) {
     const share = g.area / largest.area, reach = whole ? Infinity : share < 0.005 ? (isles ? 3 : 0) : isles || share > 0.5 ? Infinity : NEAR;
     const [[w1, s1], [e1, n1]] = d3.geoBounds(g), lo = near(w1);
@@ -1223,7 +1240,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '0358f61627a7';
+const BUILD = 'd6fa192e5455';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
