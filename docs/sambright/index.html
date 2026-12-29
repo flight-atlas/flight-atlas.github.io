@@ -1092,6 +1092,7 @@ function styleForZoom() {
 
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function showTip(e, _h, plain, html) {
+  if (TOUCH) return;                           // a tap also sends a mouse move, and the tip would stay, covering the map; the info box says it all
   const r = wrap.getBoundingClientRect();
   if (html) tip.innerHTML = html; else tip.textContent = plain;
   tip.hidden = false;
@@ -1150,7 +1151,7 @@ function regionStats(name, apTest) {
 function markRegion(id) {
   document.querySelectorAll('#regions button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
   const sel = $('#regionSelect'); if (sel) sel.value = REGIONS.some((r) => r.id === id) ? id : '';
-  if (id === null) { $('#roTitle').textContent = 'Custom view'; $('#roBody').textContent = 'Pick a region, or click a country to zoom to it'; }
+  if (id === null && !filter) { $('#roTitle').textContent = 'Custom view'; $('#roBody').textContent = 'Pick a region, or click a country to zoom to it'; }
 }
 function goRegion(id) {
   const r = REGIONS.find((x) => x.id === id);
@@ -1240,7 +1241,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '7d3c164f49cf';
+const BUILD = '0774fa3be8c8';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
