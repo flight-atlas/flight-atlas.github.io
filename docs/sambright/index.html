@@ -1221,7 +1221,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = '6595c38f12bc';
+const BUILD = '2aeafe161a8a';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;
@@ -1331,9 +1331,10 @@ function zoomToFlights(fs, hub) {
 }
 
 // The whole globe with this longitude in the middle, slid down where the region buttons would cover the Arctic routes.
+// On a phone, where it is a short strip, it sits midway between the region menu and the info box.
 function wholeWorld(lon) {
-  const bar = $('#regions').getBoundingClientRect().bottom - svg.node().getBoundingClientRect().top;
-  const down = Math.max(0, bar + 6 - flat([0, 90])[1]);
+  const [bar, box] = clearBand(), north = flat([0, 90])[1], south = flat([0, -90])[1];
+  const down = Math.max(SMALL ? (bar + box - north - south) / 2 : 0, bar + 6 - north);
   return d3.zoomIdentity.translate(xForLon(lon + 360 * Math.round((lonC - lon) / 360), 1), down);
 }
 

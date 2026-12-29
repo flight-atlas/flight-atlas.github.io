@@ -1331,9 +1331,10 @@ function zoomToFlights(fs, hub) {
 }
 
 // The whole globe with this longitude in the middle, slid down where the region buttons would cover the Arctic routes.
+// On a phone, where it is a short strip, it sits midway between the region menu and the info box.
 function wholeWorld(lon) {
-  const bar = $('#regions').getBoundingClientRect().bottom - svg.node().getBoundingClientRect().top;
-  const down = Math.max(0, bar + 6 - flat([0, 90])[1]);
+  const [bar, box] = clearBand(), north = flat([0, 90])[1], south = flat([0, -90])[1];
+  const down = Math.max(SMALL ? (bar + box - north - south) / 2 : 0, bar + 6 - north);
   return d3.zoomIdentity.translate(xForLon(lon + 360 * Math.round((lonC - lon) / 360), 1), down);
 }
 
