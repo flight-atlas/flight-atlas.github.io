@@ -1085,7 +1085,12 @@ function hideTip() { tip.hidden = true; }
 
 /* ---------- zooming to places ---------- */
 const zoomToBox = (box, maxK) => moveTo(boxView(box, maxK));
-function boxView([w, s, e, n], maxK = 40) {   // the zoom that frames a box
+// The part of the map's height left clear on a phone, where the region menu and the info box each run nearly full width.
+function clearBand() {
+  const top = svg.node().getBoundingClientRect().top;
+  return [$('#regions').getBoundingClientRect().bottom - top, $('#readout').getBoundingClientRect().top - top];
+}
+function boxView([w, s, e, n], maxK = 40, fill) {   // the zoom that frames a box ("fill": behind the info box too)
   if (e < w) e += 360;                         // box crosses the date line
   let lon = (w + e) / 2;
   lon += 360 * Math.round((lonC - lon) / 360); // go the short way round
@@ -1093,6 +1098,11 @@ function boxView([w, s, e, n], maxK = 40) {   // the zoom that frames a box
   const span = Math.min(359.9, e - w);
   const dx = Math.max(1, flat([span / 2, latW])[0] - flat([-span / 2, latW])[0]);
   const y0 = flat([0, n])[1], y1 = flat([0, s])[1], dy = Math.max(1, y1 - y0);
+  if (SMALL && !fill) {
+    const [top, bottom] = clearBand();
+    const k = Math.max(1, Math.min(maxK, 0.86 / (dx / W), 0.94 * (bottom - top) / dy));
+    return d3.zoomIdentity.translate(xForLon(lon, k), (top + bottom) / 2 - k * (y0 + y1) / 2).scale(k);
+  }
   const k = Math.max(1, Math.min(maxK, 0.86 / Math.max(dx / W, dy / (H - 60))));
   const cy = (y0 + y1) / 2 - 22 / k;
   return d3.zoomIdentity.translate(xForLon(lon, k), H / 2 - k * cy).scale(k);
@@ -1203,8 +1213,8 @@ function selectCountry(feat, silent) {
     const x = near(ap.lon), out = x < box[0] || x > box[2] || ap.lat < box[1] || ap.lat > box[3];
     if (out) widen(x - ROOM, ap.lat - ROOM, x + ROOM, ap.lat + ROOM, whole ? Infinity : NEAR);
   }
+  regionStats(name, test);                     // first, as the map is framed around the info box
   zoomToBox([w, s0, e, n0], 60);
-  regionStats(name, test);
   setFilter(name, (f) => { const a = AP.get(f.from), b = AP.get(f.to); return (a && test(a)) || (b && test(b)); }, null, true, test, { kind: 'country', us: inUS });
 }
 
@@ -1241,8 +1251,8 @@ function showView(h) {
     const a = AP.get(v);
     selectCountry(null, true); markRegion('');
     setFilter(`${v} \u00b7 ${a.city || a.name}`, (f) => f.from === v || f.to === v, v);
-    showSelection();
-    return readoutForFilter();
+    readoutForFilter();
+    return showSelection();
   }
   if ((kind === 'pair' || kind === 'route') && v.split('-').every((c) => AP.has(c))) {
     const [x, y] = v.split('-');
@@ -1250,14 +1260,14 @@ function showView(h) {
     const pk = [x, y].sort().join('-');                     // pairs match in either order: #pair=SFO-EWR is EWR ⇄ SFO
     if (kind === 'pair') setFilter(`${x} \u21c4 ${y}`, (f) => [f.from, f.to].sort().join('-') === pk, undefined, undefined, undefined, { kind, pair: pk, first: x });
     else setFilter(`${x} \u2192 ${y}`, (f) => f.from + '-' + f.to === v, undefined, undefined, undefined, { kind, from: x, to: y, pair: pk, first: x });
-    zoomToAirports([AP.get(x), AP.get(y)]);
-    return readoutForFilter();
+    readoutForFilter();
+    return zoomToAirports([AP.get(x), AP.get(y)]);
   }
   if (kind === 'airline' || kind === 'aircraft') {
     selectCountry(null, true); markRegion('');
     setFilter(v, (f) => (f[kind] || '').trim() === v, undefined, undefined, undefined, { kind });
-    showSelection();
-    return readoutForFilter();
+    readoutForFilter();
+    return showSelection();
   }
   goRegion('world');
 }
@@ -1333,7 +1343,7 @@ function zoomToWorld(home) {
     // Tall phone screen: the whole world would be a thin strip, so fill the height instead,
     // centred on the most-visited airport. Swipe sideways to go round the globe.
     const lon = home ? home.lon : 0;
-    zoomToBox([lon - 55, -48, lon + 55, 72], 3);
+    moveTo(boxView([lon - 55, -48, lon + 55, 72], 3, true));
   } else {
     moveTo(wholeWorld(0));
   }
@@ -1344,9 +1354,10 @@ function showSelection() {
   const rows = apRows.filter((d) => d.match);
   if (!rows.length) return;
   const strip = SMALL && K < 1.5;                // a phone's opening view, before any zoom: a thin strip of world
+  const [top, bottom] = SMALL ? clearBand() : [0, H];
   const onScreen = ({ ap }) => {
     const [px, py] = projection([ap.lon, ap.lat]), x = W / 2 + K * (px - CX), y = TY + K * py;
-    return x >= 0 && x <= W && y >= 0 && y <= H;
+    return x >= 0 && x <= W && y >= top && y <= bottom;
   };
   const stay = !strip && !moving && rows.every(onScreen);
   if (stay && !filter.ap) return;
