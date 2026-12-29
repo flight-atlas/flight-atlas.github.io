@@ -119,6 +119,8 @@ header.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px
 .grat { fill: none; stroke: var(--grat); stroke-width: .6; vector-effect: non-scaling-stroke; }
 .country { fill: var(--land); stroke: none; cursor: pointer; }
 .country:hover { fill: var(--land-hover); }
+.country.specks { stroke: var(--land); stroke-width: 1.4; vector-effect: non-scaling-stroke; }   /* islands under a pixel wide would vanish */
+.country.specks:hover { stroke: var(--land-hover); }
 .country.sel { fill: color-mix(in srgb, var(--accent) 16%, var(--land)); stroke: var(--accent); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .borders { fill: none; stroke: var(--border); stroke-width: .7; vector-effect: non-scaling-stroke; pointer-events: none; }
 .route { fill: none; stroke: var(--route); stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .85; pointer-events: none; }
@@ -736,7 +738,7 @@ function redraw(g) {
     gBase.append('path').attr('class', 'sphere');
     gBase.append('path').attr('class', 'grat');
     gBase.selectAll('path.country').data(geoFine.countries).join('path')
-      .attr('class', (d) => 'country' + (selectedCountry && d.properties.name === selectedCountry.properties.name ? ' sel' : ''))
+      .attr('class', (d) => 'country' + (d.properties.name === 'Maldives' ? ' specks' : '') + (selectedCountry && d.properties.name === selectedCountry.properties.name ? ' sel' : ''))
       .on('mousemove', (e, d) => showTip(e, null, d.properties.name))
       .on('mouseleave', hideTip);
     gBase.append('path').attr('class', 'borders');
@@ -1221,7 +1223,7 @@ function selectCountry(feat, silent) {
 /* ---------- stay current ----------
    Browsers may reuse this page for up to 10 minutes after an update. On load, ask (uncached) which
    version is published; if it's newer than this copy, reload once to get it. */
-const BUILD = 'c8e7fb7c88ff';
+const BUILD = '0358f61627a7';
 function checkVersion() {
   fetch('../version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (!v || !v.build || v.build === BUILD) return;

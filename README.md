@@ -55,4 +55,4 @@ If nothing changed it says so and publishes nothing. Options:
 
 After that, every `git push` updates the site.
 
-Map data: Natural Earth via world-atlas; airports from OurAirports (public domain).
+Map data: Natural Earth via world-atlas (1:50m, with the Maldives from the 1:10m map, as the 1:50m one has only two of its islands); airports from OurAirports (public domain).
